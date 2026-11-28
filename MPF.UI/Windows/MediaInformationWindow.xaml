@@ -9,7 +9,7 @@
                         mc:Ignorable="d"
                         Title="{DynamicResource MediaInformationTitleString}"
                         Width="700"
-                        MaxHeight="700"
+                        MaxHeight="750"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
                         ResizeMode="CanMinimize"
@@ -27,7 +27,7 @@
             BorderBrush="Gray"
             BorderThickness="2">
         <StackPanel Orientation="Vertical"
-                    MaxHeight="650">
+                    MaxHeight="700">
             <Grid Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
