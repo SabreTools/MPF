@@ -47,7 +47,7 @@ namespace MPF.Processors
             {
                 // Dual-layer discs have the same size and layerbreak
                 if (size == 8511160320)
-                    info.DiscIdentifiers.Layerbreak = 2084960;
+                    info.DiscIdentifiers.Layerbreak1 = 2084960;
             }
 
             // Get BCA information, if available

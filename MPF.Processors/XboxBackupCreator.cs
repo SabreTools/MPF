@@ -45,7 +45,7 @@ namespace MPF.Processors
 
             // Get Layerbreak from .dvd file if possible
             if (GetLayerbreak($"{basePath}.dvd", out long layerbreak))
-                info.DiscIdentifiers.Layerbreak = layerbreak;
+                info.DiscIdentifiers.Layerbreak1 = layerbreak;
 
             // Look for read errors
             if (GetReadErrors(logPath, out long readErrors))

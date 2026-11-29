@@ -40,7 +40,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="SabreTools.RedumpLib" Version="3.7.0" />
+        <PackageReference Include="SabreTools.RedumpLib" Version="3.7.1" />
     </ItemGroup>
 
 </Project>

@@ -90,7 +90,7 @@ namespace MPF.Processors
                 long size = datafile?.Game?[0]?.Rom?[0]?.Size ?? 0;
 
                 if (layerbreak1 is not null && layerbreak1 * 2048 < size)
-                    info.DiscIdentifiers.Layerbreak = layerbreak1.Value;
+                    info.DiscIdentifiers.Layerbreak1 = layerbreak1.Value;
 
                 if (layerbreak2 is not null && layerbreak2 * 2048 < size)
                     info.DiscIdentifiers.Layerbreak2 = layerbreak2.Value;

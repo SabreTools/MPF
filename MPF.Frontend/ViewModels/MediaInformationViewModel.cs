@@ -914,7 +914,7 @@ namespace MPF.Frontend.ViewModels
                             return true;
 
                         // Double-layer discs
-                        else if (SubmissionInfo?.DiscIdentifiers.Layerbreak != default(long))
+                        else if (SubmissionInfo?.DiscIdentifiers.Layerbreak1 != default(long))
                             return true;
 
                         // Single-layer discs
@@ -993,7 +993,7 @@ namespace MPF.Frontend.ViewModels
                             return true;
 
                         // Double-layer discs
-                        else if (SubmissionInfo?.DiscIdentifiers.Layerbreak != default(long))
+                        else if (SubmissionInfo?.DiscIdentifiers.Layerbreak1 != default(long))
                             return false;
 
                         // Single-layer discs
@@ -1072,7 +1072,7 @@ namespace MPF.Frontend.ViewModels
                             return false;
 
                         // Double-layer discs
-                        else if (SubmissionInfo?.DiscIdentifiers.Layerbreak != default(long))
+                        else if (SubmissionInfo?.DiscIdentifiers.Layerbreak1 != default(long))
                             return false;
 
                         // Single-layer discs
@@ -1220,10 +1220,10 @@ namespace MPF.Frontend.ViewModels
         {
             get
             {
-                if (SubmissionInfo.DiscIdentifiers.Layerbreak == default)
+                if (SubmissionInfo.DiscIdentifiers.Layerbreak1 == default)
                     return null;
 
-                return SubmissionInfo.DiscIdentifiers.Layerbreak.ToString();
+                return SubmissionInfo.DiscIdentifiers.Layerbreak1.ToString();
             }
         }
 

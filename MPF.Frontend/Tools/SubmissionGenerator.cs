@@ -652,7 +652,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
                 || mediaType == PhysicalMediaType.XGD)
             {
                 // If we have a single-layer disc
-                if (info.DiscIdentifiers.Layerbreak == default)
+                if (info.DiscIdentifiers.Layerbreak1 == default)
                 {
                     info.RingCodes.Layer0MasteringCode = string.Empty;
                     info.RingCodes.Layer0MasteringSID = string.Empty;
@@ -737,7 +737,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
             else if (mediaType == PhysicalMediaType.NintendoWiiOpticalDisc)
             {
                 // If we have a single-layer disc
-                if (info.DiscIdentifiers.Layerbreak == default)
+                if (info.DiscIdentifiers.Layerbreak1 == default)
                 {
                     info.RingCodes.Layer0MasteringCode = string.Empty;
                     info.RingCodes.Layer0MasteringSID = string.Empty;
@@ -770,7 +770,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
             else if (mediaType == PhysicalMediaType.NintendoWiiUOpticalDisc)
             {
                 // If we have a single-layer disc
-                if (info.DiscIdentifiers.Layerbreak == default)
+                if (info.DiscIdentifiers.Layerbreak1 == default)
                 {
                     info.RingCodes.Layer0MasteringCode = string.Empty;
                     info.RingCodes.Layer0MasteringSID = string.Empty;

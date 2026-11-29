@@ -44,6 +44,7 @@
 - Remove obsolete IRD creation after dump option
 - Shuffle serials and barcodes to different UI section
 - Remove a couple of recently-added TODOs
+- Update RedumpLib to 3.7.1
 
 ### 3.12.0 (2026-11-23)
 

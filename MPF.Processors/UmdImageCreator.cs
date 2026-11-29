@@ -51,7 +51,7 @@ namespace MPF.Processors
                 info.DumpMetadata.ContentsSpecialFields[SiteCode.Patches] = $"PSP Firmware {firmwareVersion}";
 
                 if (!string.IsNullOrEmpty(layer))
-                    info.DiscIdentifiers.Layerbreak = long.Parse(layer ?? "-1");
+                    info.DiscIdentifiers.Layerbreak1 = long.Parse(layer ?? "-1");
             }
 
             // Fill in the volume labels

@@ -157,7 +157,7 @@ namespace MPF.Processors
                 // If we have a dual-layer disc
                 else
                 {
-                    info.DiscIdentifiers.Layerbreak = long.Parse(layerbreak);
+                    info.DiscIdentifiers.Layerbreak1 = long.Parse(layerbreak);
                 }
 
                 // TODO: Investigate XGD disc outputs

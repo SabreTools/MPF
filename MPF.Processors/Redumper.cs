@@ -198,7 +198,7 @@ namespace MPF.Processors
                 // Deal with the layerbreaks
                 if (GetLayerbreaks($"{basePath}.log", out var layerbreak1, out var layerbreak2, out var layerbreak3))
                 {
-                    info.DiscIdentifiers.Layerbreak = !string.IsNullOrEmpty(layerbreak1) ? long.Parse(layerbreak1) : default;
+                    info.DiscIdentifiers.Layerbreak1 = !string.IsNullOrEmpty(layerbreak1) ? long.Parse(layerbreak1) : default;
                     info.DiscIdentifiers.Layerbreak2 = !string.IsNullOrEmpty(layerbreak2) ? long.Parse(layerbreak2) : default;
                     info.DiscIdentifiers.Layerbreak3 = !string.IsNullOrEmpty(layerbreak3) ? long.Parse(layerbreak3) : default;
                 }

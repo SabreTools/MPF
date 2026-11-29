@@ -669,7 +669,7 @@ namespace MPF.Frontend
 
             // Write the JSON output
             resultProgress.Report(ResultEventArgs.Neutral($"Writing submission information JSON file..."));
-            bool jsonSuccess = submissionInfo.WriteOutputData(outputDirectory, filenameSuffix);
+            bool jsonSuccess = submissionInfo.WriteToJson(outputDirectory, filenameSuffix);
             if (jsonSuccess)
                 resultProgress.Report(ResultEventArgs.Success("Writing complete!"));
             else
