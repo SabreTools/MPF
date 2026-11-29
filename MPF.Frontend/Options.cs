@@ -159,7 +159,6 @@ namespace MPF.Frontend
 
             Processing.AddFilenameSuffix = source.Processing.AddFilenameSuffix;
             Processing.CompressLogFiles = source.Processing.CompressLogFiles;
-            Processing.CreateIRDAfterDumping = source.Processing.CreateIRDAfterDumping;
             Processing.DeleteUnnecessaryFiles = source.Processing.DeleteUnnecessaryFiles;
             Processing.ShowDiscEjectReminder = source.Processing.ShowDiscEjectReminder;
         }
@@ -551,12 +550,6 @@ namespace MPF.Frontend
         /// </summary>
         /// <remarks>Version 1 and greater</remarks>
         public bool CompressLogFiles { get; set; } = true;
-
-        /// <summary>
-        /// Create a PS3 IRD file after dumping PS3 BD-ROM discs
-        /// </summary>
-        /// <remarks>Version 1 and greater</remarks>
-        public bool CreateIRDAfterDumping { get; set; } = false;
 
         /// <summary>
         /// Delete unnecessary files to reduce space

@@ -706,27 +706,6 @@ namespace MPF.Frontend
                     resultProgress.Report(ResultEventArgs.Failure(deleteResult));
             }
 
-            // Create PS3 IRD, if required
-            if (_options.Processing.CreateIRDAfterDumping && _system == PhysicalSystem.SonyPlayStation3 && mediaType == PhysicalMediaType.BluRay)
-            {
-                resultProgress.Report(ResultEventArgs.Neutral("Creating IRD... please wait!"));
-
-                // Try to extract the CRC-32
-                _ = ProcessingTool.GetISOHashValues(submissionInfo?.DumpMetadata?.Dat, out _, out var crc32, out _, out _);
-
-                bool irdCreateSuccess = await IRDTool.WriteIRD(OutputPath,
-                    submissionInfo?.DiscIdentifiers?.DiscKey,
-                    submissionInfo?.DiscIdentifiers?.DiscID,
-                    submissionInfo?.DumpMetadata?.PIC,
-                    submissionInfo?.DiscIdentifiers.Layerbreak,
-                    crc32);
-
-                if (irdCreateSuccess)
-                    resultProgress.Report(ResultEventArgs.Success("IRD created!"));
-                else
-                    resultProgress.Report(ResultEventArgs.Failure("Failed to create IRD"));
-            }
-
             resultProgress.Report(ResultEventArgs.Success("Submission information process complete!"));
             return ResultEventArgs.Success();
         }

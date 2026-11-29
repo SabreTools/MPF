@@ -332,7 +332,7 @@
                                     <Grid ColumnDefinitions="*,*"
                                           ColumnSpacing="16"
                                           RowSpacing="4"
-                                          RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                          RowDefinitions="Auto,Auto,Auto,Auto">
                                         <CheckBox Grid.Row="0"
                                                   Grid.Column="0"
                                                   Content="{DynamicResource UseRelativePathsCheckBoxString}"
@@ -380,12 +380,6 @@
                                                   Content="{DynamicResource DeleteUnnecessaryFilesCheckBoxString}"
                                                   IsChecked="{Binding DeleteUnnecessaryFiles}"
                                                   ToolTip.Tip="Delete unnecesary output files to reduce space" />
-
-                                        <CheckBox Grid.Row="4"
-                                                  Grid.Column="0"
-                                                  Content="{DynamicResource CreatePS3IRDAfterDumpingCheckBoxString}"
-                                                  IsChecked="{Binding CreateIRDAfterDumping}"
-                                                  ToolTip.Tip="Automatically creates an IRD file after dumping a PS3 disc" />
                                     </Grid>
                                 </StackPanel>
                             </Border>

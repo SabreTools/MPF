@@ -61,7 +61,6 @@ namespace MPF.Check.Features
 
             // Post-Information Options
             Options.Processing.AddFilenameSuffix = false;
-            Options.Processing.CreateIRDAfterDumping = false;
             Options.Processing.CompressLogFiles = false;
             Options.Processing.DeleteUnnecessaryFiles = false;
         }
@@ -150,8 +149,6 @@ namespace MPF.Check.Features
             Console.WriteLine("Check Options:");
             Console.WriteLine("-u, --use <program>            Override configured dumping program name [REQUIRED]");
             Console.WriteLine("    --load-seed <path>         Load a seed submission JSON for user information");
-            Console.WriteLine("    --create-ird               Create IRD from output files (PS3 only)");
-            Console.WriteLine("    --no-create-ird            Disable create IRD from output files (PS3 only)");
             Console.WriteLine("    --retrieve                 Enable retrieving match information from online sources");
             Console.WriteLine("    --no-retrieve              Disable retrieving match information from online sources");
             Console.WriteLine("    --attempt-count            Set web client attempt count (must be greater than 0)");

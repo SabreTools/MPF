@@ -389,7 +389,6 @@ namespace MPF.Frontend.Tools
 
             options.Processing.AddFilenameSuffix = GetBooleanSetting(source, "AddFilenameSuffix", false);
             options.Processing.CompressLogFiles = GetBooleanSetting(source, "CompressLogFiles", true);
-            options.Processing.CreateIRDAfterDumping = GetBooleanSetting(source, "CreateIRDAfterDumping", false);
             options.Processing.DeleteUnnecessaryFiles = GetBooleanSetting(source, "DeleteUnnecessaryFiles", false);
             options.Processing.ShowDiscEjectReminder = GetBooleanSetting(source, "ShowDiscEjectReminder", true);
 
@@ -466,7 +465,6 @@ namespace MPF.Frontend.Tools
                 { "AddFilenameSuffix", options.Processing.AddFilenameSuffix.ToString() },
                 { "CompressLogFiles", options.Processing.CompressLogFiles.ToString() },
                 { "DeleteUnnecessaryFiles", options.Processing.DeleteUnnecessaryFiles.ToString() },
-                { "CreateIRDAfterDumping", options.Processing.CreateIRDAfterDumping.ToString() },
 
                 { "SkipSystemDetection", options.GUI.SkipSystemDetection.ToString() },
 

@@ -90,7 +90,6 @@
     <system:String x:Key="AddFilenameSuffixCheckBoxString">Lägg till filnamnstillägg</system:String>
     <system:String x:Key="CompressLogFilesCheckBoxString">Komprimera loggfiler</system:String>
     <system:String x:Key="DeleteUnnecessaryFilesCheckBoxString">Ta bort onödiga filer</system:String>
-    <system:String x:Key="CreatePS3IRDAfterDumpingCheckBoxString">Skapa PS3 IRD efter dumpning</system:String>
     <system:String x:Key="ProtectionGroupBoxString">Kopieringsskydd</system:String>
     <system:String x:Key="EnableProtectionScanCheckBoxString">Aktivera skyddsskanning</system:String>
     <system:String x:Key="ScanArchiveContentsCheckBoxString">Skanna arkivinnehåll</system:String>

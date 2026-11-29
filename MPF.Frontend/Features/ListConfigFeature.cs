@@ -147,7 +147,6 @@ namespace MPF.Frontend.Features
             Console.WriteLine("Post-Information Options:");
             Console.WriteLine($"  Add Filename Suffix = {options.Processing.AddFilenameSuffix}");
             Console.WriteLine($"  Compress Log Files = {options.Processing.CompressLogFiles}");
-            Console.WriteLine($"  Create IRD After Dumping = {options.Processing.CreateIRDAfterDumping}");
             Console.WriteLine($"  Delete Unnecessary Files = {options.Processing.DeleteUnnecessaryFiles}");
             Console.WriteLine($"  Show Disc Eject Reminder = {options.Processing.ShowDiscEjectReminder}");
             Console.WriteLine();

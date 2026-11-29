@@ -370,7 +370,7 @@
                                   VerticalAlignment="Stretch"
                                   Header="{DynamicResource DumpingGroupBoxString}">
                             <UniformGrid Columns="2"
-                                         Rows="5">
+                                         Rows="4">
                                 <CheckBox VerticalAlignment="Center"
                                           Content="{DynamicResource UseRelativePathsCheckBoxString}"
                                           IsChecked="{Binding UseRelativePaths}"
@@ -417,12 +417,6 @@
                                           Content="{DynamicResource DeleteUnnecessaryFilesCheckBoxString}"
                                           IsChecked="{Binding DeleteUnnecessaryFiles}"
                                           ToolTip="Delete unnecesary output files to reduce space"
-                                          Margin="0,4"/>
-
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource CreatePS3IRDAfterDumpingCheckBoxString}"
-                                          IsChecked="{Binding CreateIRDAfterDumping}"
-                                          ToolTip="Automatically creates an IRD file after dumping a PS3 disc"
                                           Margin="0,4"/>
                             </UniformGrid>
                         </GroupBox>

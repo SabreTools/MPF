@@ -139,12 +139,6 @@
                                     <controls:UserInput Label="{DynamicResource CompatibleOSInputString}"
                                                         Text="{Binding CompatibleOS, Mode=TwoWay}"
                                                         IsVisible="{Binding CompatibleOSVisible}" />
-                                    <controls:UserInput Label="Disc Key"
-                                                        Text="{Binding DiscKey, Mode=TwoWay}"
-                                                        IsVisible="{Binding DiscKeyVisible}" />
-                                    <controls:UserInput Label="Disc ID"
-                                                        Text="{Binding InternalDiscID, Mode=TwoWay}"
-                                                        IsVisible="{Binding InternalDiscIDVisible}" />
                                     <controls:UserInput Label="{DynamicResource ProtectionInputString}"
                                                         ToolTip.Tip="CAUTION: Only edit if you know what you are doing!"
                                                         Text="{Binding Protection, Mode=TwoWay}"
@@ -525,6 +519,9 @@
                                                     IsReadOnly="True"
                                                     Text="{Binding Layerbreak3, Mode=OneWay}"
                                                     IsVisible="{Binding Layerbreak3Visible}" />
+                                <controls:UserInput Label="Disc Key"
+                                                    Text="{Binding DiscKey, Mode=OneWay}"
+                                                    IsVisible="{Binding DiscKeyVisible}" />
                                 <controls:UserInput Label="Disc Offset"
                                                     IsReadOnly="True"
                                                     Text="{Binding WriteOffset, Mode=OneWay}"
@@ -562,6 +559,9 @@
                                                     Enter="True"
                                                     TextWrapping="Wrap"
                                                     IsVisible="{Binding HeaderVisible}" />
+                                <controls:UserInput Label="Internal Disc ID"
+                                                    Text="{Binding InternalDiscID, Mode=OneWay}"
+                                                    IsVisible="{Binding InternalDiscIDVisible}" />
                                 <controls:UserInput Label="Internal Names"
                                                     IsReadOnly="True"
                                                     Text="{Binding InternalName, Mode=OneWay}"

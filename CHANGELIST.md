@@ -41,6 +41,7 @@
 - Make media information windows a bit taller
 - Sync scroll viewer setup between UI frameworks
 - Better support automatic site processing
+- Remove obsolete IRD creation after dump option
 
 ### 3.12.0 (2026-11-23)
 

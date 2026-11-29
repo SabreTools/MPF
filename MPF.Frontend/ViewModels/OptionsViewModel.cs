@@ -143,17 +143,6 @@ namespace MPF.Frontend.ViewModels
             }
         }
 
-        /// <inheritdoc cref="ProcessingSettings.CreateIRDAfterDumping"/>
-        public bool CreateIRDAfterDumping
-        {
-            get => Options.Processing.CreateIRDAfterDumping;
-            set
-            {
-                Options.Processing.CreateIRDAfterDumping = value;
-                TriggerPropertyChanged(nameof(CreateIRDAfterDumping));
-            }
-        }
-
         /// <inheritdoc cref="GuiSettings.DefaultInterfaceLanguage"/>
         public InterfaceLanguage DefaultInterfaceLanguage
         {

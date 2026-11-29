@@ -29,9 +29,6 @@ namespace MPF.Check.Features
         private const string _attemptCountName = "attempt-count";
         internal readonly Int32Input AttemptCountInput = new(_attemptCountName, "--attempt-count", "Set web client attempt count (must be greater than 0)");
 
-        private const string _createIrdName = "create-ird";
-        internal readonly FlagInput CreateIrdInput = new(_createIrdName, "--create-ird", "Create IRD from output files (PS3 only)");
-
         private const string _deleteName = "delete";
         internal readonly FlagInput DeleteInput = new(_deleteName, ["-d", "--delete"], "Enable unnecessary file deletion");
 
@@ -46,9 +43,6 @@ namespace MPF.Check.Features
 
         private const string _noArchivesName = "no-archives";
         internal readonly FlagInput NoArchivesInput = new(_noArchivesName, "--no-archives", "Disable scanning archives (requires --scan)");
-
-        private const string _noCreateIrdName = "no-create-ird";
-        internal readonly FlagInput NoCreateIrdInput = new(_noCreateIrdName, "--no-create-ird", "Disable create IRD from output files (PS3 only)");
 
         private const string _noDebugProtectionName = "no-debug-protection";
         internal readonly FlagInput NoDebugProtectionInput = new(_noDebugProtectionName, "--no-debug-protection", "Disable debug protection information (requires --scan)");
@@ -105,8 +99,6 @@ namespace MPF.Check.Features
         {
             Add(UseInput);
             Add(LoadSeedInput);
-            Add(CreateIrdInput);
-            Add(NoCreateIrdInput);
             Add(RetrieveInput);
             Add(NoRetrieveInput);
             Add(AttemptCountInput);
@@ -166,7 +158,6 @@ namespace MPF.Check.Features
 
                 // Post-Information Options
                 Options.Processing.AddFilenameSuffix = false;
-                Options.Processing.CreateIRDAfterDumping = false;
                 Options.Processing.CompressLogFiles = false;
                 Options.Processing.DeleteUnnecessaryFiles = false;
             }
@@ -188,12 +179,6 @@ namespace MPF.Check.Features
                 // Include seed info file
                 else if (LoadSeedInput.ProcessInput(args, ref index))
                     Seed = Builder.CreateFromFile(LoadSeedInput.Value);
-
-                // Create IRD from output files (PS3 only)
-                else if (CreateIrdInput.ProcessInput(args, ref index))
-                    Options.Processing.CreateIRDAfterDumping = true;
-                else if (NoCreateIrdInput.ProcessInput(args, ref index))
-                    Options.Processing.CreateIRDAfterDumping = false;
 
                 // Retrieve online match information
                 else if (RetrieveInput.ProcessInput(args, ref index))

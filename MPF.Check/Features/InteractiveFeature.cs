@@ -56,7 +56,6 @@ namespace MPF.Check.Features
 
                 // Post-Information Options
                 Options.Processing.AddFilenameSuffix = false;
-                Options.Processing.CreateIRDAfterDumping = false;
                 Options.Processing.CompressLogFiles = false;
                 Options.Processing.DeleteUnnecessaryFiles = false;
             }
@@ -83,19 +82,18 @@ namespace MPF.Check.Features
             Console.WriteLine($"1) Set system (Currently '{System?.Name ?? string.Empty}')");
             Console.WriteLine($"2) Set dumping program (Currently '{Options.InternalProgram.LongName()}')");
             Console.WriteLine($"3) Set seed path (Currently '{Seed}')");
-            Console.WriteLine($"4) Create IRD (Currently '{Options.Processing.CreateIRDAfterDumping}')");
-            Console.WriteLine($"5) Attempt online matches (Currently '{Options.Processing.InternetAccess.RetrieveMatchInformation}')");
-            Console.WriteLine($"6) Web client attempt count (Currently '{Options.Processing.InternetAccess.AttemptCount}')");
-            Console.WriteLine($"7) Web client timeout in seconds (Currently '{Options.Processing.InternetAccess.TimeoutSeconds}')");
-            Console.WriteLine($"8) Pull all information (Currently '{Options.Processing.InternetAccess.PullAllInformation}')");
-            Console.WriteLine($"9) Set device path (Currently '{DevicePath}')");
-            Console.WriteLine($"A) Scan for protection (Currently '{scan}')");
-            Console.WriteLine($"B) Scan archives for protection (Currently '{enableArchives}')");
-            Console.WriteLine($"C) Debug protection scan output (Currently '{enableDebug}')");
-            Console.WriteLine($"D) Hide drive letters in protection output (Currently '{hideDriveLetters}')");
-            Console.WriteLine($"E) Hide filename suffix (Currently '{Options.Processing.AddFilenameSuffix}')");
-            Console.WriteLine($"F) Compress logs (Currently '{Options.Processing.CompressLogFiles}')");
-            Console.WriteLine($"G) Delete unnecessary files (Currently '{Options.Processing.DeleteUnnecessaryFiles}')");
+            Console.WriteLine($"4) Attempt online matches (Currently '{Options.Processing.InternetAccess.RetrieveMatchInformation}')");
+            Console.WriteLine($"5) Web client attempt count (Currently '{Options.Processing.InternetAccess.AttemptCount}')");
+            Console.WriteLine($"6) Web client timeout in seconds (Currently '{Options.Processing.InternetAccess.TimeoutSeconds}')");
+            Console.WriteLine($"7) Pull all information (Currently '{Options.Processing.InternetAccess.PullAllInformation}')");
+            Console.WriteLine($"8) Set device path (Currently '{DevicePath}')");
+            Console.WriteLine($"9) Scan for protection (Currently '{scan}')");
+            Console.WriteLine($"A) Scan archives for protection (Currently '{enableArchives}')");
+            Console.WriteLine($"B) Debug protection scan output (Currently '{enableDebug}')");
+            Console.WriteLine($"C) Hide drive letters in protection output (Currently '{hideDriveLetters}')");
+            Console.WriteLine($"D) Hide filename suffix (Currently '{Options.Processing.AddFilenameSuffix}')");
+            Console.WriteLine($"E) Compress logs (Currently '{Options.Processing.CompressLogFiles}')");
+            Console.WriteLine($"F) Delete unnecessary files (Currently '{Options.Processing.DeleteUnnecessaryFiles}')");
             Console.WriteLine();
             Console.WriteLine($"Q) Exit the program");
             Console.WriteLine($"X) Start checking");
@@ -111,46 +109,42 @@ namespace MPF.Check.Features
                 case "3":
                     goto seedPath;
                 case "4":
-                    Options.Processing.CreateIRDAfterDumping = !Options.Processing.CreateIRDAfterDumping;
-                    goto root;
-                case "5":
                     Options.Processing.InternetAccess.RetrieveMatchInformation = !Options.Processing.InternetAccess.RetrieveMatchInformation;
                     goto root;
-                case "6":
+                case "5":
                     goto attemptCount;
-                case "7":
+                case "6":
                     goto timeoutSeconds;
-                case "8":
+                case "7":
                     Options.Processing.InternetAccess.PullAllInformation = !Options.Processing.InternetAccess.PullAllInformation;
                     goto root;
-                case "9":
+                case "8":
                     goto mountedPath;
+                case "9":
+                    scan = !scan;
+                    goto root;
                 case "a":
                 case "A":
-                    scan = !scan;
+                    enableArchives = !enableArchives;
                     goto root;
                 case "b":
                 case "B":
-                    enableArchives = !enableArchives;
+                    enableDebug = !enableDebug;
                     goto root;
                 case "c":
                 case "C":
-                    enableDebug = !enableDebug;
+                    hideDriveLetters = !hideDriveLetters;
                     goto root;
                 case "d":
                 case "D":
-                    hideDriveLetters = !hideDriveLetters;
+                    Options.Processing.AddFilenameSuffix = !Options.Processing.AddFilenameSuffix;
                     goto root;
                 case "e":
                 case "E":
-                    Options.Processing.AddFilenameSuffix = !Options.Processing.AddFilenameSuffix;
+                    Options.Processing.CompressLogFiles = !Options.Processing.CompressLogFiles;
                     goto root;
                 case "f":
                 case "F":
-                    Options.Processing.CompressLogFiles = !Options.Processing.CompressLogFiles;
-                    goto root;
-                case "g":
-                case "G":
                     Options.Processing.DeleteUnnecessaryFiles = !Options.Processing.DeleteUnnecessaryFiles;
                     goto root;
 
