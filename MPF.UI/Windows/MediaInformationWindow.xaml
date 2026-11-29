@@ -246,11 +246,6 @@
                                             </ComboBox.ItemTemplate>
                                         </ComboBox>
                                     </Grid>
-
-                                    <controls:UserInput Label="{DynamicResource SerialInputString}"
-                                                        Text="{Binding DiscSerials, Mode=TwoWay}"/>
-                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
-                                                        Text="{Binding Barcodes, Mode=TwoWay}"/>
                                 </StackPanel>
                             </GroupBox>
 
@@ -262,10 +257,18 @@
                                       HorizontalAlignment="Stretch"
                                       VerticalAlignment="Stretch">
                                 <StackPanel Orientation="Vertical">
+                                    <!-- TODO: Rename to "Disc Serials" and translate -->
+                                    <controls:UserInput Label="{DynamicResource SerialInputString}"
+                                                        Text="{Binding DiscSerials, Mode=TwoWay}"/>
+                                    <!-- TODO: Rename to "Barcodes" and translate -->
+                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
+                                                        Text="{Binding Barcodes, Mode=TwoWay}"/>
                                     <controls:UserInput Label="{DynamicResource VersionInputString}"
                                                         Text="{Binding Version, Mode=TwoWay}"/>
+                                    <!-- TODO: Rename to "Editions" and translate -->
                                     <controls:UserInput Label="{DynamicResource EditionInputString}"
                                                         Text="{Binding Editions, Mode=TwoWay}"/>
+                                    <!-- TODO: Rename to "Editions (non-Latin)" and translate -->
                                     <controls:UserInput Label="{DynamicResource EditionNonLatinInputString}"
                                                         Text="{Binding EditionNonLatin, Mode=TwoWay}"/>
                                 </StackPanel>

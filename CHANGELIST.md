@@ -42,6 +42,7 @@
 - Sync scroll viewer setup between UI frameworks
 - Better support automatic site processing
 - Remove obsolete IRD creation after dump option
+- Shuffle serials and barcodes to different UI section
 
 ### 3.12.0 (2026-11-23)
 
