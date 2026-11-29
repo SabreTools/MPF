@@ -39,6 +39,7 @@
 - Update RedumpLib to 3.7.0
 - Add disc tags label machine translations
 - Make media information windows a bit taller
+- Sync scroll viewer setup between UI frameworks
 
 ### 3.12.0 (2026-11-23)
 

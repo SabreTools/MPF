@@ -113,7 +113,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="500">
+                                  MaxHeight="600">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource CommonMediaInfoGroupBoxString}"
                                       Margin="5"
@@ -280,7 +280,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="500">
+                                  MaxHeight="600">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource ExtrasGroupBoxString}"
                                       Margin="5"
@@ -425,7 +425,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="500">
+                                  MaxHeight="600">
                         <GroupBox Margin="5"
                                   Padding="5"
                                   BorderThickness="1"
@@ -538,7 +538,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="500">
+                                  MaxHeight="600">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource Layer0InfoGroupBoxString}"
                                       Margin="5"
@@ -666,7 +666,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="500">
+                                  MaxHeight="600">
                         <GroupBox Margin="5"
                                   Padding="5"
                                   BorderThickness="1"
