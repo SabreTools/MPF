@@ -93,18 +93,15 @@
                                 <StackPanel Spacing="4">
                                     <TextBlock Text="{DynamicResource VersionsAndEditionGroupBoxString}"
                                                FontWeight="Bold" />
-                                    <!-- TODO: Rename to "Disc Serials" and translate -->
+                                    <!-- TODO: Rename to "Disc Serial" and translate -->
                                     <controls:UserInput Label="{DynamicResource SerialInputString}"
                                                         Text="{Binding DiscSerials, Mode=TwoWay}" />
-                                    <!-- TODO: Rename to "Barcodes" and translate -->
                                     <controls:UserInput Label="{DynamicResource BarcodeInputString}"
                                                         Text="{Binding Barcodes, Mode=TwoWay}" />
                                     <controls:UserInput Label="{DynamicResource VersionInputString}"
                                                         Text="{Binding Version, Mode=TwoWay}" />
-                                    <!-- TODO: Rename to "Editions" and translate -->
                                     <controls:UserInput Label="{DynamicResource EditionInputString}"
                                                         Text="{Binding Editions, Mode=TwoWay}" />
-                                    <!-- TODO: Rename to "Editions (non-Latin)" and translate -->
                                     <controls:UserInput Label="{DynamicResource EditionNonLatinInputString}"
                                                         Text="{Binding EditionNonLatin, Mode=TwoWay}" />
                                 </StackPanel>

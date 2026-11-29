@@ -43,6 +43,7 @@
 - Better support automatic site processing
 - Remove obsolete IRD creation after dump option
 - Shuffle serials and barcodes to different UI section
+- Remove a couple of recently-added TODOs
 
 ### 3.12.0 (2026-11-23)
 
