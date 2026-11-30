@@ -531,10 +531,11 @@ namespace MPF.Frontend.Tools
 
                 // Next best case for SafeDisc 2+: A full SafeDisc version is found from the "SafeDisc SRV Tool APP".
                 else if (foundProtections.Exists(p => Regex.IsMatch(p, @"SafeDisc [0-9]\.[0-9]{2}\.[0-9]{3}", RegexOptions.Compiled)
-                        && p.Contains("Macrovision Protected Application")
-                        && p.Contains("SRV Tool APP")))
+                        && p.Contains("SRV Tool APP"))
+                    && foundProtections.Exists(p => p.StartsWith("Macrovision Protected Application")))
                 {
                     foundProtections = foundProtections.FindAll(p => !p.StartsWith("Macrovision Protection File"))
+                        .FindAll(p => !p.StartsWith("Macrovision Protected Application"))
                         .FindAll(p => !p.StartsWith("Macrovision Security Driver"))
                         .FindAll(p => p != "SafeDisc")
                         .FindAll(p => !p.StartsWith("Macrovision Protected Application [Version Expunged]"))
@@ -552,14 +553,14 @@ namespace MPF.Frontend.Tools
                     && foundProtections.Exists(p => p == "SafeDisc 3+ (DVD)"))
                 {
                     foundProtections = foundProtections.FindAll(p => !p.StartsWith("Macrovision Protection File"))
-                    .FindAll(p => !p.StartsWith("Macrovision Protected Application [Version Expunged]"))
-                    .FindAll(p => !p.StartsWith("Macrovision Security Driver"))
-                    .FindAll(p => !Regex.IsMatch(p, @"SafeDisc [1-2]\.[0-9]{2}\.[0-9]{3}\+", RegexOptions.Compiled))
-                    .FindAll(p => !Regex.IsMatch(p, @"SafeDisc [1-2]\.[0-9]{2}\.[0-9]{3}-[1-2]\.[0-9]{2}\.[0-9]{3}", RegexOptions.Compiled))
-                    .FindAll(p => p != "SafeDisc")
-                    .FindAll(p => p != "SafeDisc 1/Lite")
-                    .FindAll(p => p != "SafeDisc 2+");
-                }
+                        .FindAll(p => !p.StartsWith("Macrovision Protected Application [Version Expunged]"))
+                        .FindAll(p => !p.StartsWith("Macrovision Security Driver"))
+                        .FindAll(p => !Regex.IsMatch(p, @"SafeDisc [1-2]\.[0-9]{2}\.[0-9]{3}\+", RegexOptions.Compiled))
+                        .FindAll(p => !Regex.IsMatch(p, @"SafeDisc [1-2]\.[0-9]{2}\.[0-9]{3}-[1-2]\.[0-9]{2}\.[0-9]{3}", RegexOptions.Compiled))
+                        .FindAll(p => p != "SafeDisc")
+                        .FindAll(p => p != "SafeDisc 1/Lite")
+                        .FindAll(p => p != "SafeDisc 2+");
+                    }
 
                 // Best case for SafeDisc 1.X: A full SafeDisc version is found that isn't part of a version range.
                 else if (foundProtections.Exists(p => Regex.IsMatch(p, @"SafeDisc 1\.[0-9]{2}\.[0-9]{3}$", RegexOptions.Compiled)
@@ -595,7 +596,7 @@ namespace MPF.Frontend.Tools
                 else if (foundProtections.Exists(p => p.StartsWith("Macrovision Security Driver")))
                 {
                     foundProtections = foundProtections.FindAll(p => !p.StartsWith("Macrovision Protection File"))
-                        .FindAll(p => !p.StartsWith("Macrovision Protected Application [Version Expunged]"))
+                        .FindAll(p => !p.StartsWith("Macrovision Protected Application"))
                         .FindAll(p => !Regex.IsMatch(p, @"SafeDisc [0-9]\.[0-9]{2}\.[0-9]{3}\+", RegexOptions.Compiled))
                         .FindAll(p => !Regex.IsMatch(p, @"SafeDisc 1\.[0-9]{2}\.[0-9]{3}-[0-9]\.[0-9]{2}\.[0-9]{3}", RegexOptions.Compiled))
                         .FindAll(p => p != "SafeDisc")
