@@ -156,12 +156,7 @@ namespace MPF.Frontend.Tools
             info.DumpMetadata.Contents ??= string.Empty;
 
             // Ensure that the layerbreaks array is no longer than expected
-            if (info.DiscIdentifiers.Layerbreak1 == default)
-                info.DiscIdentifiers.Layerbreaks = null;
-            else if (info.DiscIdentifiers.Layerbreak2 == default)
-                info.DiscIdentifiers.Layerbreaks = [info.DiscIdentifiers.Layerbreak1];
-            else if (info.DiscIdentifiers.Layerbreak3 == default)
-                info.DiscIdentifiers.Layerbreaks = [info.DiscIdentifiers.Layerbreak1, info.DiscIdentifiers.Layerbreak2];
+            NormalizeLayerbreakArray(info);
 
             // Set auto-generated submission fields
             info.SubmissionControls.SubmissionComment = $"Submission form seeded with MPF {info.DumpingInfo.FrontendVersion}";
@@ -395,6 +390,63 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
 
         #endregion
 
+        #region Comment and Content Code Helpers
+
+        /// <summary>
+        /// Determine if a comment field exists based on key
+        /// </summary>
+        private static bool CommentFieldExists(SubmissionInfo info, SiteCode key, out string? value)
+        {
+            // Ensure the comments fields exist
+            if (info.DumpMetadata.CommentsSpecialFields is null)
+                info.DumpMetadata.CommentsSpecialFields = [];
+
+            // Check if the field exists
+            if (!info.DumpMetadata.CommentsSpecialFields.TryGetValue(key, out value))
+                return false;
+            if (string.IsNullOrEmpty(value))
+                return false;
+
+            // The value is valid
+            return true;
+        }
+
+        /// <summary>
+        /// Determine if a content field exists based on key
+        /// </summary>
+        private static bool ContentFieldExists(SubmissionInfo info, SiteCode key, out string? value)
+        {
+            // Ensure the contents fields exist
+            if (info.DumpMetadata.ContentsSpecialFields is null)
+                info.DumpMetadata.ContentsSpecialFields = [];
+
+            // Check if the field exists
+            if (!info.DumpMetadata.ContentsSpecialFields.TryGetValue(key, out value))
+                return false;
+            if (string.IsNullOrEmpty(value))
+                return false;
+
+            // The value is valid
+            return true;
+        }
+
+        /// <summary>
+        /// Set a content field if it doesn't already have a value
+        /// </summary>
+        private static void SetContentFieldIfNotExists(SubmissionInfo info, SiteCode key, Drive? drive, Func<Drive?, string?> valueFunc)
+        {
+            // If the field has a valid value, skip
+            if (ContentFieldExists(info, key, out _))
+                return;
+
+            // Set the value
+            string? value = valueFunc(drive);
+            if (value is not null)
+                info.DumpMetadata.ContentsSpecialFields![key] = value;
+        }
+
+        #endregion
+
         #region Helper Functions
 
         /// <summary>
@@ -443,61 +495,15 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
         }
 
         /// <summary>
-        /// Get the dumping program name from the processor
+        /// Get a preformatted string for the PS3 firmware version, if possible
         /// </summary>
-        /// <param name="processor"></param>
-        /// <returns></returns>
-        private static string? GetDumpingProgramFromProcessor(BaseProcessor processor)
+        private static string? FormatPlayStation3FirmwareVersion(Drive? drive)
         {
-            // Map to the internal program
-            InternalProgram? internalProgram = processor switch
-            {
-                Aaru => InternalProgram.Aaru,
-                CleanRip => InternalProgram.CleanRip,
-                DiscImageCreator => InternalProgram.DiscImageCreator,
-                Dreamdump => InternalProgram.Dreamdump,
-                Generic => InternalProgram.Generic,
-                PS3CFW => InternalProgram.PS3CFW,
-                Redumper => InternalProgram.Redumper,
-                UmdImageCreator => InternalProgram.UmdImageCreator,
-                WUDD => InternalProgram.WUDD,
-                XboxBackupCreator => InternalProgram.XboxBackupCreator,
-                _ => null,
-            };
+            string? firmwareVersion = PhysicalTool.GetPlayStation3FirmwareVersion(drive);
+            if (string.IsNullOrEmpty(firmwareVersion))
+                return string.Empty;
 
-            // Use the internal program to map to the name
-            return internalProgram.LongName();
-        }
-
-        /// <summary>
-        /// Simplifies a volume label into uppercase alphanumeric only string
-        /// </summary>
-        /// <param name="labels">Volume label to simplify</param>
-        /// <returns>Simplified volume label, null if empty or invalid</returns>
-        private static string? SimplifyVolumeLabel(string? label)
-        {
-            // Ignore empty labels
-            if (label is null || label.Length == 0)
-                return null;
-
-            // Take only ASCII alphanumeric characters
-            var labelBuilder = new StringBuilder();
-            foreach (char c in label)
-            {
-                if (c >= '0' && c <= '9')
-                    labelBuilder.Append(c);
-                else if (c >= 'A' && c <= 'Z')
-                    labelBuilder.Append(c);
-                else if (c >= 'a' && c <= 'z')
-                    labelBuilder.Append(char.ToUpper(c));
-            }
-
-            // Ignore non-ASCII labels
-            string? simpleLabel = labelBuilder.ToString();
-            if (simpleLabel is null || simpleLabel.Length == 0)
-                return null;
-
-            return simpleLabel;
+            return $"PS3 Firmware {firmwareVersion}";
         }
 
         /// <summary>
@@ -632,6 +638,47 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
                 return null;
 
             return string.Join(", ", [.. volLabels]);
+        }
+
+        /// <summary>
+        /// Get the dumping program name from the processor
+        /// </summary>
+        /// <param name="processor"></param>
+        /// <returns></returns>
+        private static string? GetDumpingProgramFromProcessor(BaseProcessor processor)
+        {
+            // Map to the internal program
+            InternalProgram? internalProgram = processor switch
+            {
+                Aaru => InternalProgram.Aaru,
+                CleanRip => InternalProgram.CleanRip,
+                DiscImageCreator => InternalProgram.DiscImageCreator,
+                Dreamdump => InternalProgram.Dreamdump,
+                Generic => InternalProgram.Generic,
+                PS3CFW => InternalProgram.PS3CFW,
+                Redumper => InternalProgram.Redumper,
+                UmdImageCreator => InternalProgram.UmdImageCreator,
+                WUDD => InternalProgram.WUDD,
+                XboxBackupCreator => InternalProgram.XboxBackupCreator,
+                _ => null,
+            };
+
+            // Use the internal program to map to the name
+            return internalProgram.LongName();
+        }
+
+        /// <summary>
+        /// Normalize the layerbreak array
+        /// </summary>
+        private static void NormalizeLayerbreakArray(SubmissionInfo info)
+        {
+            // Ensure that the layerbreaks array is no longer than expected
+            if (info.DiscIdentifiers.Layerbreak1 == default)
+                info.DiscIdentifiers.Layerbreaks = null;
+            else if (info.DiscIdentifiers.Layerbreak2 == default)
+                info.DiscIdentifiers.Layerbreaks = [info.DiscIdentifiers.Layerbreak1];
+            else if (info.DiscIdentifiers.Layerbreak3 == default)
+                info.DiscIdentifiers.Layerbreaks = [info.DiscIdentifiers.Layerbreak1, info.DiscIdentifiers.Layerbreak2];
         }
 
         /// <summary>
@@ -1131,7 +1178,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
                 info.DiscIdentifiers.DiscKey ??= string.Empty;
                 info.DiscIdentifiers.DiscID ??= string.Empty;
 
-                 if (string.IsNullOrEmpty(info.DiscIdentifiers.InternalSerial))
+                if (string.IsNullOrEmpty(info.DiscIdentifiers.InternalSerial))
                     info.DiscIdentifiers.InternalSerial = PhysicalTool.GetPlayStation3Serial(drive);
 
                 SetVersionIfNotExists(info, drive, PhysicalTool.GetPlayStation3Version);
@@ -1139,7 +1186,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
             }
             else if (system == PhysicalSystem.SonyPlayStation4)
             {
-                 if (string.IsNullOrEmpty(info.DiscIdentifiers.InternalSerial))
+                if (string.IsNullOrEmpty(info.DiscIdentifiers.InternalSerial))
                     info.DiscIdentifiers.InternalSerial = PhysicalTool.GetPlayStation4Serial(drive);
 
                 SetVersionIfNotExists(info, drive, PhysicalTool.GetPlayStation4Version);
@@ -1147,7 +1194,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
             }
             else if (system == PhysicalSystem.SonyPlayStation5)
             {
-                 if (string.IsNullOrEmpty(info.DiscIdentifiers.InternalSerial))
+                if (string.IsNullOrEmpty(info.DiscIdentifiers.InternalSerial))
                     info.DiscIdentifiers.InternalSerial = PhysicalTool.GetPlayStation5Serial(drive);
 
                 SetVersionIfNotExists(info, drive, PhysicalTool.GetPlayStation5Version);
@@ -1164,84 +1211,6 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
             }
 
             return true;
-        }
-
-        /// <summary>
-        /// Get a preformatted string for the PS3 firmware version, if possible
-        /// </summary>
-        private static string? FormatPlayStation3FirmwareVersion(Drive? drive)
-        {
-            string? firmwareVersion = PhysicalTool.GetPlayStation3FirmwareVersion(drive);
-            if (string.IsNullOrEmpty(firmwareVersion))
-                return string.Empty;
-
-            return $"PS3 Firmware {firmwareVersion}";
-        }
-
-        /// <summary>
-        /// Determine if a comment field exists based on key
-        /// </summary>
-        private static bool CommentFieldExists(SubmissionInfo info, SiteCode key, out string? value)
-        {
-            // Ensure the comments fields exist
-            if (info.DumpMetadata.CommentsSpecialFields is null)
-                info.DumpMetadata.CommentsSpecialFields = [];
-
-            // Check if the field exists
-            if (!info.DumpMetadata.CommentsSpecialFields.TryGetValue(key, out value))
-                return false;
-            if (string.IsNullOrEmpty(value))
-                return false;
-
-            // The value is valid
-            return true;
-        }
-
-        /// <summary>
-        /// Determine if a content field exists based on key
-        /// </summary>
-        private static bool ContentFieldExists(SubmissionInfo info, SiteCode key, out string? value)
-        {
-            // Ensure the contents fields exist
-            if (info.DumpMetadata.ContentsSpecialFields is null)
-                info.DumpMetadata.ContentsSpecialFields = [];
-
-            // Check if the field exists
-            if (!info.DumpMetadata.ContentsSpecialFields.TryGetValue(key, out value))
-                return false;
-            if (string.IsNullOrEmpty(value))
-                return false;
-
-            // The value is valid
-            return true;
-        }
-
-        /// <summary>
-        /// Set a content field if it doesn't already have a value
-        /// </summary>
-        private static void SetContentFieldIfNotExists(SubmissionInfo info, SiteCode key, Drive? drive, Func<Drive?, string?> valueFunc)
-        {
-            // If the field has a valid value, skip
-            if (ContentFieldExists(info, key, out _))
-                return;
-
-            // Set the value
-            string? value = valueFunc(drive);
-            if (value is not null)
-                info.DumpMetadata.ContentsSpecialFields![key] = value;
-        }
-
-        /// <summary>
-        /// Set the version if it doesn't already have a value
-        /// </summary>
-        private static void SetVersionIfNotExists(SubmissionInfo info, Drive? drive, Func<Drive?, string?> valueFunc)
-        {
-            // If the version already exists, skip
-            if (!string.IsNullOrEmpty(info.DiscIdentifiers.Version))
-                return;
-
-            // Set the version
-            info.DiscIdentifiers.Version = valueFunc(drive) ?? string.Empty;
         }
 
         /// <summary>
@@ -1263,6 +1232,50 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
             }
 
             return newDict;
+        }
+
+        /// <summary>
+        /// Set the version if it doesn't already have a value
+        /// </summary>
+        private static void SetVersionIfNotExists(SubmissionInfo info, Drive? drive, Func<Drive?, string?> valueFunc)
+        {
+            // If the version already exists, skip
+            if (!string.IsNullOrEmpty(info.DiscIdentifiers.Version))
+                return;
+
+            // Set the version
+            info.DiscIdentifiers.Version = valueFunc(drive) ?? string.Empty;
+        }
+
+        /// <summary>
+        /// Simplifies a volume label into uppercase alphanumeric only string
+        /// </summary>
+        /// <param name="labels">Volume label to simplify</param>
+        /// <returns>Simplified volume label, null if empty or invalid</returns>
+        private static string? SimplifyVolumeLabel(string? label)
+        {
+            // Ignore empty labels
+            if (label is null || label.Length == 0)
+                return null;
+
+            // Take only ASCII alphanumeric characters
+            var labelBuilder = new StringBuilder();
+            foreach (char c in label)
+            {
+                if (c >= '0' && c <= '9')
+                    labelBuilder.Append(c);
+                else if (c >= 'A' && c <= 'Z')
+                    labelBuilder.Append(c);
+                else if (c >= 'a' && c <= 'z')
+                    labelBuilder.Append(char.ToUpper(c));
+            }
+
+            // Ignore non-ASCII labels
+            string? simpleLabel = labelBuilder.ToString();
+            if (simpleLabel is null || simpleLabel.Length == 0)
+                return null;
+
+            return simpleLabel;
         }
 
         #endregion

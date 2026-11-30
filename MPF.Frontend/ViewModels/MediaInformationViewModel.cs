@@ -114,14 +114,8 @@ namespace MPF.Frontend.ViewModels
 
         public string? EditionNonLatin
         {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.EditionNonLatin, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.EditionNonLatin] = value ?? string.Empty;
+            get => SubmissionInfo.DiscIdentifiers.ForeignEditions;
+            set => SubmissionInfo.DiscIdentifiers.ForeignEditions = value;
         }
 
         #endregion
