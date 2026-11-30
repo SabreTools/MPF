@@ -155,6 +155,14 @@ namespace MPF.Frontend.Tools
             info.DumpMetadata.Comments ??= string.Empty;
             info.DumpMetadata.Contents ??= string.Empty;
 
+            // Ensure that the layerbreaks array is no longer than expected
+            if (info.DiscIdentifiers.Layerbreak1 == default)
+                info.DiscIdentifiers.Layerbreaks = null;
+            else if (info.DiscIdentifiers.Layerbreak2 == default)
+                info.DiscIdentifiers.Layerbreaks = [info.DiscIdentifiers.Layerbreak1];
+            else if (info.DiscIdentifiers.Layerbreak3 == default)
+                info.DiscIdentifiers.Layerbreaks = [info.DiscIdentifiers.Layerbreak1, info.DiscIdentifiers.Layerbreak2];
+
             // Set auto-generated submission fields
             info.SubmissionControls.SubmissionComment = $"Submission form seeded with MPF {info.DumpingInfo.FrontendVersion}";
             if (processor is not Redumper)
