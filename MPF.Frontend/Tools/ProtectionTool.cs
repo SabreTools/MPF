@@ -509,10 +509,11 @@ namespace MPF.Frontend.Tools
                 // Best case scenario for SafeDisc 2+: A full SafeDisc version is found in a line starting with "Macrovision Protected Application".
                 // All other SafeDisc detections can be safely scrubbed.
                 if (foundProtections.Exists(p => Regex.IsMatch(p, @"SafeDisc [0-9]\.[0-9]{2}\.[0-9]{3}", RegexOptions.Compiled)
-                        && p.Contains("Macrovision Protected Application")
-                        && !p.Contains("SRV Tool APP")))
+                        && !p.Contains("SRV Tool APP"))
+                    && foundProtections.Exists(p => p.StartsWith("Macrovision Protected Application")))
                 {
                     foundProtections = foundProtections.FindAll(p => !p.StartsWith("Macrovision Protection File"))
+                        .FindAll(p => !p.StartsWith("Macrovision Protected Application"))
                         .FindAll(p => !p.StartsWith("Macrovision Security Driver"))
                         .FindAll(p => !p.Contains("SRV Tool APP"))
                         .FindAll(p => p != "SafeDisc")

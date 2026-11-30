@@ -47,6 +47,7 @@
 - Update RedumpLib to 3.7.1
 - Trim layerbreak array to expected lengths
 - Update RedumpLib to 3.7.2
+- Attempt to fix long-broken Macrovision protection filtering
 
 ### 3.12.0 (2026-11-23)
 

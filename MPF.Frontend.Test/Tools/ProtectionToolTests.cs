@@ -770,7 +770,7 @@ namespace MPF.Frontend.Test.Tools
         }
 
         [Fact]
-        public void SanitizeFoundProtectsion_SafeDisc_MacrovisionSecurityDriver()
+        public void SanitizeFoundProtections_SafeDisc_MacrovisionSecurityDriver()
         {
             List<string> protections =
            [
@@ -781,6 +781,22 @@ namespace MPF.Frontend.Test.Tools
             ];
 
             string expected = "SafeDisc 4.00.002";
+
+            string sanitized = ProtectionTool.SanitizeFoundProtections(protections);
+            Assert.Equal(expected, sanitized);
+        }
+
+        [Fact]
+        public void SanitizeFoundProtections_SafeDisc_MacrovisionProtectedApplication()
+        {
+            List<string> protections =
+            [
+                "Macrovision Protected Application",
+                "SafeDisc 2.80.010",
+                "SafeDisc 2.80.010-2.80.011",
+            ];
+
+            string expected = "SafeDisc 2.80.010";
 
             string sanitized = ProtectionTool.SanitizeFoundProtections(protections);
             Assert.Equal(expected, sanitized);
