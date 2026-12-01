@@ -8,7 +8,7 @@
                         xmlns:coreWindows="clr-namespace:MPF.UI.Windows"
                         mc:Ignorable="d"
                         Title="{DynamicResource MediaInformationTitleString}"
-                        Width="700"
+                        Width="800"
                         MaxHeight="750"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
@@ -344,9 +344,19 @@
                                                         Text="{Binding VETSFBID, Mode=TwoWay}"/>
                                 </StackPanel>
                             </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
 
-                            <GroupBox Header="{DynamicResource PublisherIdentifiersGroupBoxString}"
-                                      Margin="5"
+                 <TabItem Header="{DynamicResource PublisherIdentifiersTabString}"
+                         Style="{DynamicResource CustomTabItemStyle}">
+                    <ScrollViewer CanContentScroll="False"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="600">
+                        <StackPanel Orientation="Vertical">
+                            <GroupBox Margin="5"
                                       Padding="5"
                                       BorderThickness="1"
                                       BorderBrush="LightGray"

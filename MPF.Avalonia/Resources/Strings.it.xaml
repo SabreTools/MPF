@@ -188,7 +188,8 @@
     <x:String x:Key="ProtectionInputString">Protezione</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Extra</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identificatori Fisici</x:String>
-    <x:String x:Key="PublisherIdentifiersGroupBoxString">Identificatori Editore</x:String>
+    <!-- Publisher Identifiers Tab -->
+    <x:String x:Key="PublisherIdentifiersTabString">Identificatori Editore</x:String>
 
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Contenuti</x:String>

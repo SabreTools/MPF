@@ -187,7 +187,8 @@
     <system:String x:Key="ProtectionInputString">プロテクト</system:String>
     <system:String x:Key="ExtrasGroupBoxString">その他</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">物理識別情報</system:String>
-    <system:String x:Key="PublisherIdentifiersGroupBoxString">出版社識別情報</system:String>
+    <!-- Publisher Identifiers Tab -->
+    <system:String x:Key="PublisherIdentifiersTabString">出版社識別情報</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">内容</system:String>
     <!-- Ringcodes Tab -->

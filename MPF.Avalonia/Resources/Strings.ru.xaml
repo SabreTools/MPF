@@ -186,7 +186,8 @@
     <x:String x:Key="ProtectionInputString">Защита</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Дополнительно</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Физические идентификаторы</x:String>
-    <x:String x:Key="PublisherIdentifiersGroupBoxString">Идентификаторы издателя</x:String>
+    <!-- Publisher Identifiers Tab -->
+    <x:String x:Key="PublisherIdentifiersTabString">Идентификаторы издателя</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Содержимое</x:String>
     <!-- Ringcodes Tab -->

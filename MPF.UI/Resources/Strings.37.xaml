@@ -191,7 +191,8 @@
     <system:String x:Key="ProtectionInputString">Pr073c710n</system:String>
     <system:String x:Key="ExtrasGroupBoxString">3x7r4z</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Phyz1c41 1d3n71f13rz</system:String>
-    <system:String x:Key="PublisherIdentifiersGroupBoxString">Pu811zh3r 1d3n71f13rz</system:String>
+    <!-- Publisher Identifiers Tab -->
+    <system:String x:Key="PublisherIdentifiersTabString">Pu811zh3r 1d3n71f13rz</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">C0n73n7z</system:String>
     <!-- Ringcodes Tab -->

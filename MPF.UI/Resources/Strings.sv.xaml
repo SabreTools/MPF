@@ -187,7 +187,8 @@
     <system:String x:Key="ProtectionInputString">Kopieringsskydd</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extra</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Fysiska Identifierare</system:String>
-    <system:String x:Key="PublisherIdentifiersGroupBoxString">Utgivaridentifierare</system:String>
+    <!-- Publisher Identifiers Tab -->
+    <system:String x:Key="PublisherIdentifiersTabString">Utgivaridentifierare</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Innehåll</system:String>
     <!-- Ringcodes Tab -->

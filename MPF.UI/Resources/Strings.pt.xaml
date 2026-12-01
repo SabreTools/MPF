@@ -192,7 +192,8 @@
     <system:String x:Key="ProtectionInputString">Proteção</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extras</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Identificadores físicos</system:String>
-    <system:String x:Key="PublisherIdentifiersGroupBoxString">Identificadores de editores</system:String>
+    <!-- Publisher Identifiers Tab -->
+    <system:String x:Key="PublisherIdentifiersTabString">Identificadores de editores</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Conteúdo</system:String>
     <!-- Ringcodes Tab -->

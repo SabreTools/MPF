@@ -4,7 +4,7 @@
                   xmlns:controls="using:MPF.Avalonia.UserControls"
                   xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.MediaInformationWindow"
-                  Width="700"
+                  Width="800"
                   MaxHeight="750"
                   SizeToContent="Height"
                   CanResize="False"
@@ -176,15 +176,29 @@
                                                         Text="{Binding VETSFBID, Mode=TwoWay}" />
                                 </StackPanel>
                             </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
 
+                <TabItem>
+                    <TabItem.Header>
+                        <TextBlock Text="{DynamicResource PublisherIdentifiersTabString}"
+                                   FontSize="13.75"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,2" />
+                    </TabItem.Header>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="600">
+                        <StackPanel Spacing="6"
+                                    Margin="0,0,4,0">
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     CornerRadius="6"
                                     Background="{DynamicResource PanelBackgroundBrush}">
                                 <StackPanel Spacing="4">
-                                    <TextBlock Text="{DynamicResource PublisherIdentifiersGroupBoxString}"
-                                               FontWeight="Bold" />
                                     <controls:UserInput Label="2K Games ID"
                                                         Text="{Binding TwoKGamesID, Mode=TwoWay}" />
                                     <controls:UserInput Label="Acclaim ID"

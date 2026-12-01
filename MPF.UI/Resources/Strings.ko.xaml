@@ -187,7 +187,8 @@
     <system:String x:Key="ProtectionInputString">보호</system:String>
     <system:String x:Key="ExtrasGroupBoxString">추가</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">물리적 식별자</system:String>
-    <system:String x:Key="PublisherIdentifiersGroupBoxString">게시자 식별자</system:String>
+    <!-- Publisher Identifiers Tab -->
+    <system:String x:Key="PublisherIdentifiersTabString">게시자 식별자</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">내용물</system:String>
     <!-- Ringcodes Tab -->
