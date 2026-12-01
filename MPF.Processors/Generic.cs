@@ -20,8 +20,13 @@ namespace MPF.Processors
         #region BaseProcessor Implementations
 
         /// <inheritdoc/>
-        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename)
-            => null;
+        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename, out bool recordable)
+        {
+            // Assume that all discs are non-recordable
+            recordable = false;
+
+            return null;
+        }
 
         /// <inheritdoc/>
         public override void GenerateSubmissionInfo(SubmissionInfo info, PhysicalMediaType? mediaType, string basePath, bool redumpCompat)

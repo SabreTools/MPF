@@ -15,7 +15,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new CleanRip(PhysicalSystem.NintendoGameCube);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoGameCubeGameDisc, actual);
         }
 
@@ -25,7 +25,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new CleanRip(PhysicalSystem.NintendoWii);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoWiiOpticalDisc, actual);
         }
 
@@ -35,7 +35,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new CleanRip(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 
@@ -45,7 +45,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new CleanRip(PhysicalSystem.NintendoGameCube);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoGameCubeGameDisc, actual);
         }
 
@@ -55,7 +55,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new CleanRip(PhysicalSystem.NintendoWii);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoWiiOpticalDisc, actual);
         }
 
@@ -65,7 +65,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new CleanRip(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 
@@ -75,7 +75,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "CleanRip", "DVD");
             string outputFilename = "test";
             var processor = new CleanRip(PhysicalSystem.NintendoGameCube);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoGameCubeGameDisc, actual);
         }
 
@@ -85,7 +85,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "CleanRip", "DVD");
             string outputFilename = "test";
             var processor = new CleanRip(PhysicalSystem.NintendoWii);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoWiiOpticalDisc, actual);
         }
 
@@ -95,7 +95,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "CleanRip", "DVD");
             string outputFilename = "test";
             var processor = new CleanRip(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 

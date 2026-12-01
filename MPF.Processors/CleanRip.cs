@@ -19,8 +19,11 @@ namespace MPF.Processors
         #region BaseProcessor Implementations
 
         /// <inheritdoc/>
-        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename)
+        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename, out bool recordable)
         {
+            // Assume that all discs are non-recordable
+            recordable = false;
+
             if (System == PhysicalSystem.NintendoGameCube)
                 return PhysicalMediaType.NintendoGameCubeGameDisc;
             else if (System == PhysicalSystem.NintendoWii)

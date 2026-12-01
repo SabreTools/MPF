@@ -50,8 +50,9 @@ namespace MPF.Processors
         /// </summary>
         /// <param name="outputDirectory">Output folder to use as the base path</param>
         /// <param name="outputFilename">Output filename to use as the base path</param>
+        /// <param name="recordable">Indicates if the media type is considered recordable</param>
         /// <returns>PhysicalMediaType that was determined, if possible</returns>
-        public abstract PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename);
+        public abstract PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename, out bool recordable);
 
         /// <summary>
         /// Generate a SubmissionInfo for the output files

@@ -16,7 +16,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new UmdImageCreator(PhysicalSystem.SonyPlayStationPortable);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.UMD, actual);
         }
 
@@ -26,7 +26,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new UmdImageCreator(PhysicalSystem.SonyPlayStationPortable);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.UMD, actual);
         }
 
@@ -36,7 +36,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "UmdImageCreator", "UMD");
             string outputFilename = "test";
             var processor = new UmdImageCreator(PhysicalSystem.SonyPlayStationPortable);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.UMD, actual);
         }
 

@@ -35,8 +35,12 @@ namespace MPF.Processors
         #region BaseProcessor Implementations
 
         /// <inheritdoc/>
-        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename)
+        /// TODO: Determine how to figure out recordable from the CICM
+        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename, out bool recordable)
         {
+            // Set recordable to be false by default
+            recordable = false;
+
             // If the filename is invalid
             if (string.IsNullOrEmpty(outputFilename))
                 return null;

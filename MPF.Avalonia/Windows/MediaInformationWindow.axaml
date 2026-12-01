@@ -660,6 +660,7 @@
                 </TabItem>
             </TabControl>
 
+            <!-- Accept / Cancel -->
             <Border Grid.Row="1"
                     Background="{DynamicResource PanelBackgroundBrush}"
                     BorderBrush="{DynamicResource PanelBorderBrush}"

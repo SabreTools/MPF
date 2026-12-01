@@ -15,7 +15,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new Dreamdump(PhysicalSystem.SegaDreamcast);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.GDROM, actual);
         }
 

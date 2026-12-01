@@ -15,7 +15,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new WUDD(PhysicalSystem.NintendoWiiU);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoWiiUOpticalDisc, actual);
         }
 
@@ -25,7 +25,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new WUDD(PhysicalSystem.NintendoWiiU);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoWiiUOpticalDisc, actual);
         }
 
@@ -35,7 +35,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "WUDD", "NintendoWiiUOpticalDisc");
             string outputFilename = "test";
             var processor = new WUDD(PhysicalSystem.NintendoWiiU);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.NintendoWiiUOpticalDisc, actual);
         }
 

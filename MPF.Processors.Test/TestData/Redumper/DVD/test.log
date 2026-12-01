@@ -1,5 +1,5 @@
 << GetBookType >>
-  book type: DVD-ROM
+  book type: DVD-RAM
 
 << GetDiscType >>
     disc type: INVALID

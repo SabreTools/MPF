@@ -30,6 +30,7 @@ namespace MPF.Frontend.Tools
         /// <param name="drive">Drive object representing the current drive</param>
         /// <param name="system">Currently selected system</param>
         /// <param name="mediaType">Currently selected media type</param>
+        /// <param name="recordable">Indicates if the current media type is recordable</param>
         /// <param name="options">Options object representing user-defined options</param>
         /// <param name="processor">Processor object representing how to process the outputs</param>
         /// <param name="resultProgress">Optional result progress callback</param>
@@ -41,6 +42,7 @@ namespace MPF.Frontend.Tools
             Drive? drive,
             PhysicalSystem? system,
             PhysicalMediaType? mediaType,
+            bool recordable,
             Options options,
             BaseProcessor processor,
             IProgress<ResultEventArgs>? resultProgress = null,
@@ -85,6 +87,12 @@ namespace MPF.Frontend.Tools
 
             // Get specific tool output handling
             processor.GenerateSubmissionInfo(info, mediaType, basePath, options.Processing.MediaInformation.EnableRedumpCompatibility);
+
+            // If recordable, set the appropriate tag
+            if (recordable && info.DiscIdentity.Tags is null)
+                info.DiscIdentity.Tags = [DiscTag.RecordableDisc];
+            else if (recordable && info.DiscIdentity.Tags is not null)
+                info.DiscIdentity.Tags = [.. info.DiscIdentity.Tags, DiscTag.RecordableDisc];
 
             // Get a list of matching IDs for each line in the DAT
             if (!string.IsNullOrEmpty(info.DumpMetadata.Dat))

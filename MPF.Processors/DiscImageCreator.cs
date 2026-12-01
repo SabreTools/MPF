@@ -74,8 +74,11 @@ namespace MPF.Processors
         #region BaseProcessor Implementations
 
         /// <inheritdoc/>
-        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename)
+        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename, out bool recordable)
         {
+            // Set recordable to be false by default
+            recordable = false;
+
             // If the filename is invalid
             if (string.IsNullOrEmpty(outputFilename))
                 return null;
@@ -117,51 +120,104 @@ namespace MPF.Processors
 
                 // HD-DVD
                 if (discType.Contains("HD DVD-ROM"))
+                {
                     return PhysicalMediaType.HDDVD;
+                }
                 else if (discType.Contains("HD DVD-RAM"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.HDDVD;
+                }
                 else if (discType.Contains("HD DVD-R"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.HDDVD;
+                }
 
                 // DVD
                 if (discType.Contains("DVD-ROM"))
+                {
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD-RAM"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD-R"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD-RW"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("Reserved1"))
+                {
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("Reserved2"))
+                {
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD+RW"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD+R"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("Reserved3"))
+                {
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("Reserved4"))
+                {
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD+RW DL"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("DVD+R DL"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.DVD;
+                }
                 else if (discType.Contains("Reserved5"))
+                {
                     return PhysicalMediaType.NintendoWiiOpticalDisc;
+                }
 
                 // Blu-ray
                 if (discType.Contains("BDO"))
+                {
                     return PhysicalMediaType.BluRay;
+                }
                 else if (discType.Contains("BDU"))
+                {
                     return PhysicalMediaType.BluRay;
+                }
                 else if (discType.Contains("BDW"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.BluRay;
+                }
                 else if (discType.Contains("BDR"))
+                {
+                    recordable = true;
                     return PhysicalMediaType.BluRay;
+                }
                 else if (discType.Contains("XG4"))
+                {
                     return PhysicalMediaType.BluRay;
+                }
 
                 // Assume CD-ROM for everything else
                 return PhysicalMediaType.CDROM;

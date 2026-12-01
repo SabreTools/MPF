@@ -17,7 +17,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new DiscImageCreator(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 
@@ -27,7 +27,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new DiscImageCreator(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 
@@ -37,7 +37,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "DiscImageCreator", "BluRay");
             string outputFilename = "test";
             var processor = new DiscImageCreator(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.BluRay, actual);
         }
 
@@ -47,7 +47,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "DiscImageCreator", "CDROM");
             string outputFilename = "test";
             var processor = new DiscImageCreator(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.CDROM, actual);
         }
 
@@ -57,7 +57,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "DiscImageCreator", "DVD");
             string outputFilename = "test";
             var processor = new DiscImageCreator(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.DVD, actual);
         }
 
@@ -67,7 +67,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "DiscImageCreator", "HDDVD");
             string outputFilename = "test";
             var processor = new DiscImageCreator(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.HDDVD, actual);
         }
 

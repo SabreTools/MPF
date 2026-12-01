@@ -590,7 +590,7 @@ namespace MPF.Frontend
             }
 
             // Determine the media type from the processor
-            PhysicalMediaType? mediaType = _processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            PhysicalMediaType? mediaType = _processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out bool recordable);
             if (mediaType is null)
                 return ResultEventArgs.Failure("Could not determine the media type from output files...");
 
@@ -603,6 +603,7 @@ namespace MPF.Frontend
                 _drive,
                 _system,
                 mediaType,
+                recordable,
                 _options,
                 _processor,
                 resultProgress,

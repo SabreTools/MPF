@@ -16,7 +16,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = string.Empty;
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 
@@ -26,7 +26,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = null;
             string outputFilename = "INVALID";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Null(actual);
         }
 
@@ -36,7 +36,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "BluRay");
             string outputFilename = "test";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.BluRay, actual);
         }
 
@@ -46,7 +46,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "BDR");
             string outputFilename = "test";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.BluRay, actual);
         }
 
@@ -56,7 +56,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "CDROM");
             string outputFilename = "test";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.CDROM, actual);
         }
 
@@ -66,7 +66,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "DVD");
             string outputFilename = "test";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.DVD, actual);
         }
 
@@ -76,7 +76,7 @@ namespace MPF.Processors.Test
             string? outputDirectory = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "HDDVD");
             string outputFilename = "test";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
-            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename);
+            var actual = processor.DeterminePhysicalMediaType(outputDirectory, outputFilename, out _);
             Assert.Equal(PhysicalMediaType.HDDVD, actual);
         }
 
@@ -313,18 +313,20 @@ namespace MPF.Processors.Test
         public void GetBookType_Empty_Null()
         {
             string log = string.Empty;
-            bool actual = Redumper.GetBookType(log, out PhysicalMediaType? bookType);
+            bool actual = Redumper.GetBookType(log, out PhysicalMediaType? bookType, out bool recordable);
             Assert.False(actual);
             Assert.Null(bookType);
+            Assert.False(recordable);
         }
 
         [Fact]
         public void GetBookType_Invalid_Null()
         {
             string log = "INVALID";
-            bool actual = Redumper.GetBookType(log, out PhysicalMediaType? bookType);
+            bool actual = Redumper.GetBookType(log, out PhysicalMediaType? bookType, out bool recordable);
             Assert.False(actual);
             Assert.Null(bookType);
+            Assert.False(recordable);
         }
 
         [Fact]
@@ -332,9 +334,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.DVD;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "DVD", "test.log");
-            bool actual = Redumper.GetBookType(log, out PhysicalMediaType? bookType);
+            bool actual = Redumper.GetBookType(log, out PhysicalMediaType? bookType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, bookType);
+            Assert.True(recordable);
         }
 
         #endregion
@@ -435,18 +438,20 @@ namespace MPF.Processors.Test
         public void GetDiscType_Empty_Null()
         {
             string log = string.Empty;
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.False(actual);
             Assert.Null(discType);
+            Assert.False(recordable);
         }
 
         [Fact]
         public void GetDiscType_Invalid_Null()
         {
             string log = "INVALID";
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.False(actual);
             Assert.Null(discType);
+            Assert.False(recordable);
         }
 
         [Fact]
@@ -454,9 +459,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.BluRay;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "BluRay", "test.log");
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, discType);
+            Assert.False(recordable);
         }
 
         [Fact]
@@ -464,9 +470,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.BluRay;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "BluRay-args", "test.log");
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, discType);
+            Assert.False(recordable);
         }
 
         [Fact]
@@ -474,9 +481,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.BluRay;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "BDR", "test.log");
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, discType);
+            Assert.True(recordable);
         }
 
         [Fact]
@@ -484,9 +492,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.CDROM;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "CDROM", "test.log");
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, discType);
+            Assert.False(recordable);
         }
 
         [Fact]
@@ -494,9 +503,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.DVD;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "DVD", "test.log");
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, discType);
+            Assert.False(recordable);
         }
 
         [Fact]
@@ -504,9 +514,10 @@ namespace MPF.Processors.Test
         {
             PhysicalMediaType? expected = PhysicalMediaType.HDDVD;
             string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "HDDVD", "test.log");
-            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType);
+            bool actual = Redumper.GetDiscType(log, out PhysicalMediaType? discType, out bool recordable);
             Assert.True(actual);
             Assert.Equal(expected, discType);
+            Assert.False(recordable);
         }
 
         #endregion
@@ -515,58 +526,59 @@ namespace MPF.Processors.Test
 
         [Theory]
         [MemberData(nameof(GenerateGetDiscTypeFromProfileTestData))]
-        public void GetDiscTypeFromProfileTest(string? profile, PhysicalMediaType? expected)
+        public void GetDiscTypeFromProfileTest(string? profile, PhysicalMediaType? expectedType, bool expectedRecordable)
         {
-            var actual = Redumper.GetDiscTypeFromProfile(profile);
-            Assert.Equal(expected, actual);
+            var actualType = Redumper.GetDiscTypeFromProfile(profile, out bool actualRecordable);
+            Assert.Equal(expectedType, actualType);
+            Assert.Equal(expectedRecordable, actualRecordable);
         }
 
         /// <summary>
         /// Generate a test set for GetDiscTypeFromStringsTest
         /// </summary>
-        public static TheoryData<string?, PhysicalMediaType?> GenerateGetDiscTypeFromProfileTestData()
+        public static TheoryData<string?, PhysicalMediaType?, bool> GenerateGetDiscTypeFromProfileTestData()
         {
-            return new TheoryData<string?, PhysicalMediaType?>
+            return new TheoryData<string?, PhysicalMediaType?, bool>
             {
-                { null, null },
-                { "", null },
-                { "INVALID", null },
-                { "reserved", null },
-                { "non removable disk", null },
-                { "removable disk", null },
-                { "MO erasable", null },
-                { "MO write once", null },
-                { "AS MO", null },
-                { "CD-ROM", PhysicalMediaType.CDROM },
-                { "CD-R", PhysicalMediaType.CDROM },
-                { "CD-RW", PhysicalMediaType.CDROM },
-                { "DVD-ROM", PhysicalMediaType.DVD },
-                { "DVD-R", PhysicalMediaType.DVD },
-                { "DVD-RAM", PhysicalMediaType.DVD },
-                { "DVD-RW RO", PhysicalMediaType.DVD },
-                { "DVD-RW", PhysicalMediaType.DVD },
-                { "DVD-R DL", PhysicalMediaType.DVD },
-                { "DVD-R DL LJR", PhysicalMediaType.DVD },
-                { "DVD+RW", PhysicalMediaType.DVD },
-                { "DVD+R", PhysicalMediaType.DVD },
-                { "DDCD-ROM", PhysicalMediaType.CDROM },
-                { "DDCD-R", PhysicalMediaType.CDROM },
-                { "DDCD-RW", PhysicalMediaType.CDROM },
-                { "DVD+RW DL", PhysicalMediaType.DVD },
-                { "DVD+R DL", PhysicalMediaType.DVD },
-                { "BD-ROM", PhysicalMediaType.BluRay },
-                { "BD-R", PhysicalMediaType.BluRay },
-                { "BD-R RRM", PhysicalMediaType.BluRay },
-                { "BD-RW", PhysicalMediaType.BluRay },
-                { "HD DVD-ROM", PhysicalMediaType.HDDVD },
-                { "HD DVD-R", PhysicalMediaType.HDDVD },
-                { "HD DVD-RAM", PhysicalMediaType.HDDVD },
-                { "HD DVD-RW", PhysicalMediaType.HDDVD },
-                { "HD DVD-R DL", PhysicalMediaType.HDDVD },
-                { "HD DVD-RW DL", PhysicalMediaType.HDDVD },
-                { "NINTENDO", PhysicalMediaType.NintendoWiiOpticalDisc },
-                { "RESERVED5", PhysicalMediaType.NintendoWiiOpticalDisc },
-                { "NON STANDARD", null },
+                { null, null, false },
+                { "", null, false },
+                { "INVALID", null, false },
+                { "reserved", null, false },
+                { "non removable disk", null, false },
+                { "removable disk", null, false },
+                { "MO erasable", null, true },
+                { "MO write once", null, false },
+                { "AS MO", null, false },
+                { "CD-ROM", PhysicalMediaType.CDROM, false },
+                { "CD-R", PhysicalMediaType.CDROM, true },
+                { "CD-RW", PhysicalMediaType.CDROM, true },
+                { "DVD-ROM", PhysicalMediaType.DVD, false },
+                { "DVD-R", PhysicalMediaType.DVD, true },
+                { "DVD-RAM", PhysicalMediaType.DVD, true },
+                { "DVD-RW RO", PhysicalMediaType.DVD, true },
+                { "DVD-RW", PhysicalMediaType.DVD, true },
+                { "DVD-R DL", PhysicalMediaType.DVD, true },
+                { "DVD-R DL LJR", PhysicalMediaType.DVD, true },
+                { "DVD+RW", PhysicalMediaType.DVD, true },
+                { "DVD+R", PhysicalMediaType.DVD, true },
+                { "DDCD-ROM", PhysicalMediaType.CDROM, false },
+                { "DDCD-R", PhysicalMediaType.CDROM, true },
+                { "DDCD-RW", PhysicalMediaType.CDROM, true },
+                { "DVD+RW DL", PhysicalMediaType.DVD, true },
+                { "DVD+R DL", PhysicalMediaType.DVD, true },
+                { "BD-ROM", PhysicalMediaType.BluRay, false },
+                { "BD-R", PhysicalMediaType.BluRay, true },
+                { "BD-R RRM", PhysicalMediaType.BluRay, true },
+                { "BD-RW", PhysicalMediaType.BluRay , true},
+                { "HD DVD-ROM", PhysicalMediaType.HDDVD, false },
+                { "HD DVD-R", PhysicalMediaType.HDDVD, true },
+                { "HD DVD-RAM", PhysicalMediaType.HDDVD, true },
+                { "HD DVD-RW", PhysicalMediaType.HDDVD, true },
+                { "HD DVD-R DL", PhysicalMediaType.HDDVD, true },
+                { "HD DVD-RW DL", PhysicalMediaType.HDDVD, true },
+                { "NINTENDO", PhysicalMediaType.NintendoWiiOpticalDisc, false },
+                { "RESERVED5", PhysicalMediaType.NintendoWiiOpticalDisc, false },
+                { "NON STANDARD", null, false },
             };
         }
 

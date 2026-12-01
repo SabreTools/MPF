@@ -28,8 +28,11 @@ namespace MPF.Processors
         #region BaseProcessor Implementations
 
         /// <inheritdoc/>
-        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename)
+        public override PhysicalMediaType? DeterminePhysicalMediaType(string? outputDirectory, string outputFilename, out bool recordable)
         {
+            // Set recordable to be false by default
+            recordable = false;
+
             // If the filename is invalid
             if (string.IsNullOrEmpty(outputFilename))
                 return null;
@@ -58,17 +61,17 @@ namespace MPF.Processors
             }
 #endif
 
+            // Use the profile, if possible
+            if (GetDiscProfile($"{basePath}.log", out string? discProfile))
+                return GetDiscTypeFromProfile(discProfile, out recordable);
+
             // Use the disc type, if possible
-            if (GetDiscType($"{basePath}.log", out PhysicalMediaType? discType))
+            if (GetDiscType($"{basePath}.log", out PhysicalMediaType? discType, out recordable))
                 return discType;
 
             // Use the book type, if possible
-            if (GetBookType($"{basePath}.log", out PhysicalMediaType? bookType))
+            if (GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out recordable))
                 return bookType;
-
-            // Use the profile, if possible
-            if (GetDiscProfile($"{basePath}.log", out string? discProfile))
-                return GetDiscTypeFromProfile(discProfile);
 
             // The type could not be determined
             return null;
@@ -802,10 +805,10 @@ namespace MPF.Processors
         /// </summary>
         /// <param name="log">Log file location</param>
         /// <returns>True if book type was set, false otherwise</returns>
-        internal static bool GetBookType(string log, out PhysicalMediaType? bookType)
+        internal static bool GetBookType(string log, out PhysicalMediaType? bookType, out bool recordable)
         {
             // Set the default values
-            bookType = null;
+            bookType = null; recordable = false;
 
             // If the file doesn't exist, we can't get the info
             if (string.IsNullOrEmpty(log))
@@ -834,30 +837,31 @@ namespace MPF.Processors
 #endif
 
                     // Set the media type based on the string
-                    bookType = bookTypeStr switch
+                    switch (bookTypeStr)
                     {
-                        "DVD-ROM" => PhysicalMediaType.DVD,
-                        "DVD-RAM" => PhysicalMediaType.DVD,
-                        "DVD-R" => PhysicalMediaType.DVD,
-                        "DVD-RW" => PhysicalMediaType.DVD,
-                        "DVD+RW" => PhysicalMediaType.DVD,
-                        "DVD+R" => PhysicalMediaType.DVD,
-                        "DVD+RW DL" => PhysicalMediaType.DVD,
-                        "DVD+R DL" => PhysicalMediaType.DVD,
+                        case "DVD-ROM": bookType = PhysicalMediaType.DVD; break;
+                        case "DVD-RAM": recordable = true; bookType = PhysicalMediaType.DVD; break;
+                        case "DVD-R": recordable = true; bookType = PhysicalMediaType.DVD; break;
+                        case "DVD-RW": recordable = true; bookType = PhysicalMediaType.DVD; break;
+                        case "DVD+RW": recordable = true; bookType = PhysicalMediaType.DVD; break;
+                        case "DVD+R": recordable = true; bookType = PhysicalMediaType.DVD; break;
+                        case "DVD+RW DL": recordable = true; bookType = PhysicalMediaType.DVD; break;
+                        case "DVD+R DL": recordable = true; bookType = PhysicalMediaType.DVD; break;
 
-                        "HD DVD-ROM" => PhysicalMediaType.HDDVD,
-                        "HD DVD-RAM" => PhysicalMediaType.HDDVD,
-                        "HD DVD-R" => PhysicalMediaType.HDDVD,
+                        case "HD DVD-ROM": bookType = PhysicalMediaType.HDDVD; break;
+                        case "HD DVD-RAM": recordable = true; bookType = PhysicalMediaType.HDDVD; break;
+                        case "HD DVD-R": recordable = true; bookType = PhysicalMediaType.HDDVD; break;
 
-                        "NINTENDO" => PhysicalMediaType.NintendoWiiOpticalDisc, // Also GC
-                        "RESERVED5" => PhysicalMediaType.NintendoWiiOpticalDisc, // Also GC
+                        case "NINTENDO": bookType = PhysicalMediaType.NintendoWiiOpticalDisc; break; // Also GC
+                        case "RESERVED5": bookType = PhysicalMediaType.NintendoWiiOpticalDisc; break; // Also GC
 
-                        "RESERVED1" => null,
-                        "RESERVED2" => null,
-                        "RESERVED3" => null,
-                        "RESERVED4" => null,
-                        _ => null,
-                    };
+                        case "RESERVED1": bookType = null; break;
+                        case "RESERVED2": bookType = null; break;
+                        case "RESERVED3": bookType = null; break;
+                        case "RESERVED4": bookType = null; break;
+                        default: bookType = null; break;
+                    }
+
                     return bookType is not null;
                 }
 
@@ -1040,10 +1044,10 @@ namespace MPF.Processors
         /// </summary>
         /// <param name="log">Log file location</param>
         /// <returns>True if disc type was set, false otherwise</returns>
-        internal static bool GetDiscType(string log, out PhysicalMediaType? discType)
+        internal static bool GetDiscType(string log, out PhysicalMediaType? discType, out bool recordable)
         {
             // Set the default values
-            discType = null;
+            discType = null; recordable = false;
 
             // If the file doesn't exist, we can't get the info
             if (string.IsNullOrEmpty(log))
@@ -1067,7 +1071,7 @@ namespace MPF.Processors
                             case "CD": discType = PhysicalMediaType.CDROM; break;
                             case "DVD": discType = PhysicalMediaType.DVD; break;
                             case "BLURAY": discType = PhysicalMediaType.BluRay; break;
-                            case "BLURAY-R": discType = PhysicalMediaType.BluRay; break;
+                            case "BLURAY-R": recordable = true; discType = PhysicalMediaType.BluRay; break;
                             case "HD-DVD": discType = PhysicalMediaType.HDDVD; break;
                             default: break;
                         }
@@ -1091,15 +1095,16 @@ namespace MPF.Processors
 #endif
 
                     // Set the media type based on the string
-                    discType = discTypeStr switch
+                    switch (discTypeStr)
                     {
-                        "CD" => PhysicalMediaType.CDROM,
-                        "DVD" => PhysicalMediaType.DVD,
-                        "BLURAY" => PhysicalMediaType.BluRay,
-                        "BLURAY-R" => PhysicalMediaType.BluRay,
-                        "HD-DVD" => PhysicalMediaType.HDDVD,
-                        _ => null,
-                    };
+                        case "CD": discType = PhysicalMediaType.CDROM; break;
+                        case "DVD": discType = PhysicalMediaType.DVD; break;
+                        case "BLURAY": discType = PhysicalMediaType.BluRay; break;
+                        case "BLURAY-R": recordable = true; discType = PhysicalMediaType.BluRay; break;
+                        case "HD-DVD": discType = PhysicalMediaType.HDDVD; break;
+                        default: discType = null; break;
+                    }
+
                     return discType is not null;
                 }
 
@@ -1118,66 +1123,69 @@ namespace MPF.Processors
         /// </summary>
         /// <param name="profile">Profile string to check</param>
         /// <returns>Media type on success, null otherwise</returns>
-        internal static PhysicalMediaType? GetDiscTypeFromProfile(string? profile)
+        internal static PhysicalMediaType? GetDiscTypeFromProfile(string? profile, out bool recordable)
         {
-            return profile switch
+            // Set the default values
+            recordable = false;
+
+            switch (profile)
             {
-                "reserved" => null,
-                "non removable disk" => null,
-                "removable disk" => null,
-                "MO erasable" => null,
-                "MO write once" => null,
-                "AS MO" => null,
+                case "reserved": return null;
+                case "non removable disk": return null;
+                case "removable disk": return null;
+                case "MO erasable": recordable = true; return null;
+                case "MO write once": return null;
+                case "AS MO": return null;
 
-                "CD-ROM" => PhysicalMediaType.CDROM,
-                "CD-R" => PhysicalMediaType.CDROM,
-                "CD-RW" => PhysicalMediaType.CDROM,
+                case "CD-ROM": return PhysicalMediaType.CDROM;
+                case "CD-R": recordable = true; return PhysicalMediaType.CDROM;
+                case "CD-RW": recordable = true; return PhysicalMediaType.CDROM;
 
-                "DVD-ROM" => PhysicalMediaType.DVD,
-                "DVD-R" => PhysicalMediaType.DVD,
-                "DVD-RAM" => PhysicalMediaType.DVD,
-                "DVD-RW RO" => PhysicalMediaType.DVD,
-                "DVD-RW" => PhysicalMediaType.DVD,
-                "DVD-R DL" => PhysicalMediaType.DVD,
-                "DVD-R DL LJR" => PhysicalMediaType.DVD,
-                "DVD+RW" => PhysicalMediaType.DVD,
-                "DVD+R" => PhysicalMediaType.DVD,
+                case "DVD-ROM": return PhysicalMediaType.DVD;
+                case "DVD-R": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD-RAM": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD-RW RO": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD-RW": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD-R DL": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD-R DL LJR": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD+RW": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD+R": recordable = true; return PhysicalMediaType.DVD;
 
                 // TODO: DDCD should be a separate type
-                "DDCD-ROM" => PhysicalMediaType.CDROM,
-                "DDCD-R" => PhysicalMediaType.CDROM,
-                "DDCD-RW" => PhysicalMediaType.CDROM,
+                case "DDCD-ROM": return PhysicalMediaType.CDROM;
+                case "DDCD-R": recordable = true; return PhysicalMediaType.CDROM;
+                case "DDCD-RW": recordable = true; return PhysicalMediaType.CDROM;
 
-                "DVD+RW DL" => PhysicalMediaType.DVD,
-                "DVD+R DL" => PhysicalMediaType.DVD,
+                case "DVD+RW DL": recordable = true; return PhysicalMediaType.DVD;
+                case "DVD+R DL": recordable = true; return PhysicalMediaType.DVD;
 
-                "BD-ROM" => PhysicalMediaType.BluRay,
-                "BD-R" => PhysicalMediaType.BluRay,
-                "BD-R RRM" => PhysicalMediaType.BluRay,
-                "BD-RW" => PhysicalMediaType.BluRay,
+                case "BD-ROM": return PhysicalMediaType.BluRay;
+                case "BD-R": recordable = true; return PhysicalMediaType.BluRay;
+                case "BD-R RRM": recordable = true; return PhysicalMediaType.BluRay;
+                case "BD-RW": recordable = true; return PhysicalMediaType.BluRay;
 
-                "HD DVD-ROM" => PhysicalMediaType.HDDVD,
-                "HD DVD-R" => PhysicalMediaType.HDDVD,
-                "HD DVD-RAM" => PhysicalMediaType.HDDVD,
-                "HD DVD-RW" => PhysicalMediaType.HDDVD,
-                "HD DVD-R DL" => PhysicalMediaType.HDDVD,
-                "HD DVD-RW DL" => PhysicalMediaType.HDDVD,
+                case "HD DVD-ROM": return PhysicalMediaType.HDDVD;
+                case "HD DVD-R": recordable = true; return PhysicalMediaType.HDDVD;
+                case "HD DVD-RAM": recordable = true; return PhysicalMediaType.HDDVD;
+                case "HD DVD-RW": recordable = true; return PhysicalMediaType.HDDVD;
+                case "HD DVD-R DL": recordable = true; return PhysicalMediaType.HDDVD;
+                case "HD DVD-RW DL": recordable = true; return PhysicalMediaType.HDDVD;
 
                 // Values from PS3/PS4 OEM drives
-                "PS1 CD-ROM" => PhysicalMediaType.CDROM,
-                "PS2 CD-ROM" => PhysicalMediaType.CDROM,
-                "PS2 DVD-ROM" => PhysicalMediaType.DVD,
-                "PS3 DVD-ROM" => PhysicalMediaType.DVD,
-                "PS3 BD-ROM" => PhysicalMediaType.BluRay,
-                "PS4 BD-ROM" => PhysicalMediaType.BluRay,
+                case "PS1 CD-ROM": return PhysicalMediaType.CDROM;
+                case "PS2 CD-ROM": return PhysicalMediaType.CDROM;
+                case "PS2 DVD-ROM": return PhysicalMediaType.DVD;
+                case "PS3 DVD-ROM": return PhysicalMediaType.DVD;
+                case "PS3 BD-ROM": return PhysicalMediaType.BluRay;
+                case "PS4 BD-ROM": return PhysicalMediaType.BluRay;
 
-                "NON STANDARD" => null,
+                case "NON STANDARD": return null;
 
                 // These were removed at some point
-                "NINTENDO" => PhysicalMediaType.NintendoWiiOpticalDisc, // Maybe also GC?
-                "RESERVED5" => PhysicalMediaType.NintendoWiiOpticalDisc, // Maybe also GC?
+                case "NINTENDO": return PhysicalMediaType.NintendoWiiOpticalDisc; // Maybe also GC?
+                case "RESERVED5": return PhysicalMediaType.NintendoWiiOpticalDisc; // Maybe also GC?
 
-                _ => null,
+                default: return null;
             };
         }
 
