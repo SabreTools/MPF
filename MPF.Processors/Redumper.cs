@@ -63,7 +63,11 @@ namespace MPF.Processors
 
             // Use the profile, if possible
             if (GetDiscProfile($"{basePath}.log", out string? discProfile))
-                return GetDiscTypeFromProfile(discProfile, out recordable);
+            {
+                var profileDiscType = GetDiscTypeFromProfile(discProfile, out recordable);
+                if (profileDiscType is not null)
+                    return profileDiscType;
+            }
 
             // Use the disc type, if possible
             if (GetDiscType($"{basePath}.log", out PhysicalMediaType? discType, out recordable))

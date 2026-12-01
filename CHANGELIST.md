@@ -59,6 +59,7 @@
 - Remove placeholder for non-PVD discs
 - Remove Game Footage site code usage
 - Set recordable disc tag automatically in some cases
+- Fix erroneous early return from last commit
 
 ### 3.12.0 (2026-11-23)
 
