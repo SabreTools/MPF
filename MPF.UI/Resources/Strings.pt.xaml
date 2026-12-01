@@ -184,12 +184,12 @@
     <system:String x:Key="VersionInputString">Versão</system:String>
     <system:String x:Key="EditionInputString">Edição</system:String>
     <system:String x:Key="EditionNonLatinInputString">Edição (não-latim)</system:String>
+    <system:String x:Key="BarcodeInputString">Código de barras</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extras</system:String>
     <system:String x:Key="CommentsInputString">Comentários</system:String>
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Identificadores</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Identificadores físicos</system:String>
-    <system:String x:Key="BarcodeInputString">Código de barras</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Identificadores de editores</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Conteúdo</system:String>

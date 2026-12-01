@@ -5,7 +5,7 @@
                   xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.MediaInformationWindow"
                   Width="750"
-                  MaxHeight="700"
+                  MaxHeight="750"
                   SizeToContent="Height"
                   CanResize="False"
                   Title="{DynamicResource MediaInformationTitleString}">
@@ -16,7 +16,7 @@
     <Border Padding="6,0,6,3">
         <Grid RowDefinitions="*,Auto"
               RowSpacing="6"
-              MaxHeight="700">
+              MaxHeight="750">
             <TabControl HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch">
 
@@ -31,7 +31,7 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
                             <Border Padding="8,5"
@@ -105,6 +105,8 @@
                                                         Text="{Binding Editions, Mode=TwoWay}" />
                                     <controls:UserInput Label="{DynamicResource EditionNonLatinInputString}"
                                                         Text="{Binding EditionNonLatin, Mode=TwoWay}" />
+                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
+                                                        Text="{Binding Barcodes, Mode=TwoWay}" />
                                 </StackPanel>
                             </Border>
 
@@ -138,7 +140,7 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
                             
@@ -256,7 +258,7 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
 
@@ -268,8 +270,6 @@
                                 <StackPanel Spacing="4">
                                     <TextBlock Text="{DynamicResource PhysicalIdentifiersGroupBoxString}"
                                                FontWeight="Bold" />
-                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
-                                                        Text="{Binding Barcodes, Mode=TwoWay}" />
                                     <controls:UserInput Label="Disc Hologram ID (ASP)"
                                                         Text="{Binding DiscHologramIDASP, Mode=TwoWay}"
                                                         IsVisible="{Binding DiscHologramIDASPVisible}" />
@@ -380,7 +380,7 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
                             <Border Padding="8,5"
@@ -514,7 +514,7 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <Border Padding="8,5"
                                 BorderThickness="1"
                                 BorderBrush="{DynamicResource PanelBorderBrush}"

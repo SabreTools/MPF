@@ -184,12 +184,12 @@
     <system:String x:Key="VersionInputString">Версія</system:String>
     <system:String x:Key="EditionInputString">Видання</system:String>
     <system:String x:Key="EditionNonLatinInputString">Видання (не латиниця)</system:String>
+    <system:String x:Key="BarcodeInputString">Штрихкод</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Додатково</system:String>
     <system:String x:Key="CommentsInputString">Коментарі</system:String>
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Ідентифікатори</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Фізичні ідентифікатори</system:String>
-    <system:String x:Key="BarcodeInputString">Штрихкод</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Ідентифікатори видавця</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Вміст</system:String>

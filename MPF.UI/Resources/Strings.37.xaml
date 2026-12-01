@@ -183,12 +183,12 @@
     <system:String x:Key="VersionInputString">V3rz10n</system:String>
     <system:String x:Key="EditionInputString">3d1710n</system:String>
     <system:String x:Key="EditionNonLatinInputString">3d1710n (n0n-1471n)</system:String>
+    <system:String x:Key="BarcodeInputString">84rc0d3</system:String>
     <system:String x:Key="ExtrasGroupBoxString">3x7r4z</system:String>
     <system:String x:Key="CommentsInputString">C0mm3n7z</system:String>
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">1d3n71f13rz</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Phyz1c41 1d3n71f13rz</system:String>
-    <system:String x:Key="BarcodeInputString">84rc0d3</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Pu811zh3r 1d3n71f13rz</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">C0n73n7z</system:String>

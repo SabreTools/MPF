@@ -179,12 +179,12 @@
     <x:String x:Key="VersionInputString">Versione</x:String>
     <x:String x:Key="EditionInputString">Edizione</x:String>
     <x:String x:Key="EditionNonLatinInputString">Edizione (Non Latino)</x:String>
+    <x:String x:Key="BarcodeInputString">Codice a Barre</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Extra</x:String>
     <x:String x:Key="CommentsInputString">Commenti</x:String>
     <!-- Identifiers Tab -->
     <x:String x:Key="IdentifiersTabString">Identificatori</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identificatori Fisici</x:String>
-    <x:String x:Key="BarcodeInputString">Codice a Barre</x:String>
     <x:String x:Key="PublisherIdentifiersGroupBoxString">Identificatori Editore</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Contenuti</x:String>

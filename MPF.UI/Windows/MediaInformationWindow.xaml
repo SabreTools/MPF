@@ -9,7 +9,7 @@
                         mc:Ignorable="d"
                         Title="{DynamicResource MediaInformationTitleString}"
                         Width="750"
-                        MaxHeight="700"
+                        MaxHeight="750"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
                         ResizeMode="CanMinimize"
@@ -27,7 +27,7 @@
             BorderBrush="Gray"
             BorderThickness="2">
         <StackPanel Orientation="Vertical"
-                    MaxHeight="700">
+                    MaxHeight="750">
             <Grid Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
@@ -115,7 +115,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource CommonMediaInfoGroupBoxString}"
                                       Margin="5"
@@ -268,6 +268,8 @@
                                                         Text="{Binding Editions, Mode=TwoWay}"/>
                                     <controls:UserInput Label="{DynamicResource EditionNonLatinInputString}"
                                                         Text="{Binding EditionNonLatin, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
+                                                        Text="{Binding Barcodes, Mode=TwoWay}"/>
                                 </StackPanel>
                             </GroupBox>
 
@@ -298,7 +300,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Orientation="Vertical">
 
                             <!-- Protection -->
@@ -446,7 +448,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource PhysicalIdentifiersGroupBoxString}"
                                       Margin="5"
@@ -456,8 +458,6 @@
                                       HorizontalAlignment="Stretch"
                                       VerticalAlignment="Stretch">
                                 <StackPanel Orientation="Vertical">
-                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
-                                                        Text="{Binding Barcodes, Mode=TwoWay}"/>
                                     <controls:UserInput Label="Disc Hologram ID (ASP)"
                                                         Text="{Binding DiscHologramIDASP, Mode=TwoWay}"
                                                         Visibility="{Binding Path=DiscHologramIDASPVisible, Converter={StaticResource BoolToVis}}"/>
@@ -564,7 +564,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource Layer0InfoGroupBoxString}"
                                       Margin="5"
@@ -693,7 +693,7 @@
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  MaxHeight="600">
+                                  MaxHeight="650">
                         <GroupBox Margin="5"
                                   Padding="5"
                                   BorderThickness="1"

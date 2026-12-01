@@ -179,12 +179,12 @@
     <system:String x:Key="VersionInputString">Version</system:String>
     <system:String x:Key="EditionInputString">Utgåva</system:String>
     <system:String x:Key="EditionNonLatinInputString">Utgåva (icke-latin)</system:String>
+    <system:String x:Key="BarcodeInputString">Streckkod</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extra</system:String>
     <system:String x:Key="CommentsInputString">Kommentarer</system:String>
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Identifierare</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Fysiska Identifierare</system:String>
-    <system:String x:Key="BarcodeInputString">Streckkod</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Utgivaridentifierare</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Innehåll</system:String>

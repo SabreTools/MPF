@@ -178,12 +178,12 @@
     <x:String x:Key="VersionInputString">Version</x:String>
     <x:String x:Key="EditionInputString">Édition</x:String>
     <x:String x:Key="EditionNonLatinInputString">Édition (non-latin)</x:String>
+    <x:String x:Key="BarcodeInputString">Code-barres</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Extras</x:String>
     <x:String x:Key="CommentsInputString">Commentaires</x:String>
     <!-- Identifiers Tab -->
     <x:String x:Key="IdentifiersTabString">Identifiants</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identifiants physiques</x:String>
-    <x:String x:Key="BarcodeInputString">Code-barres</x:String>
     <x:String x:Key="PublisherIdentifiersGroupBoxString">Identifiants de l’éditeur</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Contenu</x:String>

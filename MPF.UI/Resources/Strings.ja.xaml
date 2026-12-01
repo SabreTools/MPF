@@ -179,12 +179,12 @@
     <system:String x:Key="VersionInputString">バージョン</system:String>
     <system:String x:Key="EditionInputString">エディション</system:String>
     <system:String x:Key="EditionNonLatinInputString">エディション（非ラテン文字）</system:String>
+    <system:String x:Key="BarcodeInputString">バーコード</system:String>
     <system:String x:Key="ExtrasGroupBoxString">その他</system:String>
     <system:String x:Key="CommentsInputString">コメント</system:String>
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">識別情報</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">物理識別情報</system:String>
-    <system:String x:Key="BarcodeInputString">バーコード</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">出版社識別情報</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">内容</system:String>

@@ -133,7 +133,7 @@
     <system:String x:Key="RedumperDefaultDriveTypeLabelString">Default Drive Type:</system:String>
     <system:String x:Key="RedumperDefaultDrivePregapStartLabelString">Default Drive Pregap Start:</system:String>
     <!-- Web Access Tab -->
-    <system:String x:Key="InternetAccessTabString">Login Info</system:String>
+    <system:String x:Key="InternetAccessTabString">Internet Access</system:String>
     <system:String x:Key="RetrievalGroupBoxString">Retrieval</system:String>
     <system:String x:Key="RetrieveMatchInformationCheckBoxString">Retrieve Match Information</system:String>
     <system:String x:Key="PullAllInformationCheckBoxString">Pull All Information</system:String>
@@ -185,12 +185,12 @@
     <system:String x:Key="VersionInputString">Version</system:String>
     <system:String x:Key="EditionInputString">Edition</system:String>
     <system:String x:Key="EditionNonLatinInputString">Edition (non-Latin)</system:String>
+    <system:String x:Key="BarcodeInputString">Barcode</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extras</system:String>
     <system:String x:Key="CommentsInputString">Comments</system:String>
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Identifiers</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Physical Identifiers</system:String>
-    <system:String x:Key="BarcodeInputString">Barcode</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Publisher Identifiers</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Contents</system:String>

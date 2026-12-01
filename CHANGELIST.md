@@ -54,6 +54,7 @@
 - Experimental changes around info window organization and layout
 - Address some UI design feedback
 - Visually separate Protections input
+- Barcode goes back to the first tab
 
 ### 3.12.0 (2026-11-23)
 

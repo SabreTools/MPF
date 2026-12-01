@@ -183,12 +183,12 @@
     <x:String x:Key="VersionInputString">Version</x:String>
     <x:String x:Key="EditionInputString">Edition</x:String>
     <x:String x:Key="EditionNonLatinInputString">Edition (Nicht-Latein)</x:String>
+    <x:String x:Key="BarcodeInputString">Barcode</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Extras</x:String>
     <x:String x:Key="CommentsInputString">Kommentare</x:String>
     <!-- Identifiers Tab -->
     <x:String x:Key="IdentifiersTabString">Kennungen</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Physische Kennungen</x:String>
-    <x:String x:Key="BarcodeInputString">Barcode</x:String>
     <x:String x:Key="PublisherIdentifiersGroupBoxString">Publisher-Kennungen</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Inhalt</x:String>
