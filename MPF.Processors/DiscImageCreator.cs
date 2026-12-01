@@ -194,7 +194,7 @@ namespace MPF.Processors
                 info.DumpingInfo.ReportedDiscType = discTypeOrBookType;
 
             // Get the PVD, if it exists
-            info.DumpMetadata.PVD = GetPVD($"{basePath}_mainInfo.txt") ?? "Disc has no PVD";
+            info.DumpMetadata.PVD = GetPVD($"{basePath}_mainInfo.txt");
 
             // Get the Datafile information
             var datafile = ProcessingTool.GetDatafile($"{basePath}.dat");

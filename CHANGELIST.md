@@ -56,6 +56,7 @@
 - Visually separate Protections input
 - Barcode goes back to the first tab
 - Pad room for buttons in info window
+- Remove placeholder for non-PVD discs
 
 ### 3.12.0 (2026-11-23)
 

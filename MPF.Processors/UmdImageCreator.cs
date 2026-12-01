@@ -28,7 +28,7 @@ namespace MPF.Processors
             info.DumpingInfo.DumpingDate = ProcessingTool.GetFileModifiedDate($"{basePath}_disc.txt")?.ToString("yyyy-MM-dd HH:mm:ss");
 
             // Get the PVD, if it exists
-            info.DumpMetadata.PVD = GetPVD($"{basePath}_mainInfo.txt") ?? string.Empty;
+            info.DumpMetadata.PVD = GetPVD($"{basePath}_mainInfo.txt");
 
             // Get the Datafile information
             Datafile? datafile = GenerateDatafile($"{basePath}.iso");

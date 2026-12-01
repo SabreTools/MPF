@@ -98,7 +98,7 @@ namespace MPF.Processors
                 info.DumpingInfo.ReportedDiscType = discTypeOrBookType;
 
             // Get the PVD, if it exists
-            info.DumpMetadata.PVD = GetPVD($"{basePath}.log") ?? "Disc has no PVD";
+            info.DumpMetadata.PVD = GetPVD($"{basePath}.log");
             string? sfsvd = GetSFSVD($"{basePath}.log");
             if (!string.IsNullOrEmpty(sfsvd))
                 info.DumpMetadata.CommentsSpecialFields[SiteCode.HighSierraVolumeDescriptor] = sfsvd!;

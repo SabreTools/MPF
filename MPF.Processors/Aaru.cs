@@ -112,7 +112,7 @@ namespace MPF.Processors
 
             // TODO: Re-enable once PVD generation / finding is fixed
             // Generate / obtain the PVD
-            //info.DumpMetadata.PVD = GeneratePVD(sidecar) ?? "Disc has no PVD";
+            //info.DumpMetadata.PVD = GeneratePVD(sidecar);
 
             // Get the Datafile information
             var datafile = GenerateDatafile(sidecar, basePath);
