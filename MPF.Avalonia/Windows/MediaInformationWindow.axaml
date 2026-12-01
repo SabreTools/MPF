@@ -5,7 +5,7 @@
                   xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.MediaInformationWindow"
                   Width="750"
-                  MaxHeight="750"
+                  MaxHeight="775"
                   SizeToContent="Height"
                   CanResize="False"
                   Title="{DynamicResource MediaInformationTitleString}">

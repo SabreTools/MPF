@@ -9,7 +9,7 @@
                         mc:Ignorable="d"
                         Title="{DynamicResource MediaInformationTitleString}"
                         Width="750"
-                        MaxHeight="750"
+                        MaxHeight="775"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
                         ResizeMode="CanMinimize"
