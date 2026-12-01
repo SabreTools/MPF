@@ -9,6 +9,8 @@ namespace MPF.Frontend.ViewModels
     {
         #region Fields
 
+        #region Common Info Tab
+
         #region Common Media Information
 
         public string? FullyMatchedIDs
@@ -84,21 +86,15 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DiscIdentity.Category = value;
         }
 
+        #endregion
+
+        #region Versions and Editions
+
         public string? DiscSerials
         {
             get => SubmissionInfo.DiscIdentifiers.DiscSerials;
             set => SubmissionInfo.DiscIdentifiers.DiscSerials = value;
         }
-
-        public string? Barcodes
-        {
-            get => SubmissionInfo.DiscIdentifiers.Barcodes;
-            set => SubmissionInfo.DiscIdentifiers.Barcodes = value;
-        }
-
-        #endregion
-
-        #region Versions and Editions
 
         public string? Version
         {
@@ -128,22 +124,11 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DumpMetadata.Comments = value;
         }
 
-        public string? DiscKey
-        {
-            get => SubmissionInfo.DiscIdentifiers.DiscKey;
-            set => SubmissionInfo.DiscIdentifiers.DiscKey = value;
-        }
+        #endregion
 
-        public bool DiscKeyVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.NintendoWiiU
-           || SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation3;
+        #endregion
 
-        public string? InternalDiscID
-        {
-            get => SubmissionInfo.DiscIdentifiers.DiscID;
-            set => SubmissionInfo.DiscIdentifiers.DiscID = value;
-        }
-
-        public bool InternalDiscIDVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation3;
+        #region Contents Tab
 
         public string? Protection
         {
@@ -151,35 +136,159 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DumpMetadata.Protection = value;
         }
 
+        public string? GeneralContent
+        {
+            get => SubmissionInfo.DumpMetadata.Contents;
+            set => SubmissionInfo.DumpMetadata.Contents = value;
+        }
+
+        public string? Applications
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Applications, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Applications] = value ?? string.Empty;
+        }
+
+        public string? Games
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Games, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Games] = value ?? string.Empty;
+        }
+
+        public string? NetYarozeGames
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.NetYarozeGames, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.NetYarozeGames] = value ?? string.Empty;
+        }
+
+        public bool NetYarozeGamesVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation;
+
+        public string? PlayableDemos
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.PlayableDemos, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.PlayableDemos] = value ?? string.Empty;
+        }
+
+        public string? RollingDemos
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.RollingDemos, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.RollingDemos] = value ?? string.Empty;
+        }
+
+        public string? TechDemos
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.TechDemos, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.TechDemos] = value ?? string.Empty;
+        }
+
+        public string? GameFootage
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.GameFootage, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.GameFootage] = value ?? string.Empty;
+        }
+
+        public string? Videos
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Videos, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Videos] = value ?? string.Empty;
+        }
+
+        public string? Patches
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Patches, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Patches] = value ?? string.Empty;
+        }
+
+        public string? Savegames
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Savegames, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Savegames] = value ?? string.Empty;
+        }
+
+        public string? Extras
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Extras, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Extras] = value ?? string.Empty;
+        }
+
         #endregion
+
+        #region Identifiers Tab
 
         #region Physical Identifiers
 
-        public string? BBFCRegistrationNumber
+        public string? Barcodes
         {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.BBFCRegistrationNumber, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.BBFCRegistrationNumber] = value ?? string.Empty;
+            get => SubmissionInfo.DiscIdentifiers.Barcodes;
+            set => SubmissionInfo.DiscIdentifiers.Barcodes = value;
         }
 
-        public string? CoverID
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.CoverID, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.CoverID] = value ?? string.Empty;
-        }
-
-        public string? DiscHologramID
+        public string? DiscHologramIDASP
         {
             get
             {
@@ -190,6 +299,14 @@ namespace MPF.Frontend.ViewModels
             }
             set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.DiscHologramID] = value ?? string.Empty;
         }
+
+        public bool DiscHologramIDASPVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.AudioCD
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.DVDVideo
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.IBMPCcompatible
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.MicrosoftXbox
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.MicrosoftXbox360
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.MicrosoftXboxOne
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.MicrosoftXboxSeriesXS;
 
         public string? DNASDiscID
         {
@@ -203,17 +320,7 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.DNASDiscID] = value ?? string.Empty;
         }
 
-        public string? DiscID
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.DiscID, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.DiscID] = value ?? string.Empty;
-        }
+        public bool DNASDiscIDVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation2;
 
         public string? ISBN
         {
@@ -237,6 +344,51 @@ namespace MPF.Frontend.ViewModels
                 return null;
             }
             set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.ISSN] = value ?? string.Empty;
+        }
+
+        public string? NintendoCoverID
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.CoverID, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.CoverID] = value ?? string.Empty;
+        }
+
+        public bool NintendoCoverIDVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.NintendoGameCube
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.NintendoWii;
+
+        public string? SonyDiscID
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.DiscID, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.DiscID] = value ?? string.Empty;
+        }
+
+        public bool SonyDiscIDVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation2
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation3
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation4
+            || SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation5;
+
+        public string? BBFCRegistrationNumber
+        {
+            get
+            {
+                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.BBFCRegistrationNumber, out var value))
+                    return value;
+
+                return null;
+            }
+            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.BBFCRegistrationNumber] = value ?? string.Empty;
         }
 
         public string? PEGIID
@@ -628,148 +780,6 @@ namespace MPF.Frontend.ViewModels
         }
 
         #endregion
-
-        #region Contents
-
-        public string? GeneralContent
-        {
-            get => SubmissionInfo.DumpMetadata.Contents;
-            set => SubmissionInfo.DumpMetadata.Contents = value;
-        }
-
-        public string? Applications
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Applications, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Applications] = value ?? string.Empty;
-        }
-
-        public string? Games
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Games, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Games] = value ?? string.Empty;
-        }
-
-        public string? NetYarozeGames
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.NetYarozeGames, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.NetYarozeGames] = value ?? string.Empty;
-        }
-
-        public bool NetYarozeGamesVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation;
-
-        public string? PlayableDemos
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.PlayableDemos, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.PlayableDemos] = value ?? string.Empty;
-        }
-
-        public string? RollingDemos
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.RollingDemos, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.RollingDemos] = value ?? string.Empty;
-        }
-
-        public string? TechDemos
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.TechDemos, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.TechDemos] = value ?? string.Empty;
-        }
-
-        public string? GameFootage
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.GameFootage, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.GameFootage] = value ?? string.Empty;
-        }
-
-        public string? Videos
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Videos, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Videos] = value ?? string.Empty;
-        }
-
-        public string? Patches
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Patches, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Patches] = value ?? string.Empty;
-        }
-
-        public string? Savegames
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Savegames, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Savegames] = value ?? string.Empty;
-        }
-
-        public string? Extras
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.Extras, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.Extras] = value ?? string.Empty;
-        }
 
         #endregion
 
@@ -1241,6 +1251,15 @@ namespace MPF.Frontend.ViewModels
 
         public bool WriteOffsetVisible => WriteOffset is not null;
 
+        public string? DiscKey
+        {
+            get => SubmissionInfo.DiscIdentifiers.DiscKey;
+            set => SubmissionInfo.DiscIdentifiers.DiscKey = value;
+        }
+
+        public bool DiscKeyVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.NintendoWiiU
+           || SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation3;
+
         public string? EDC
         {
             get => SubmissionInfo.DiscIdentifiers.EDC is null || SubmissionInfo.DiscIdentifiers.EDC == YesNo.NULL
@@ -1290,6 +1309,14 @@ namespace MPF.Frontend.ViewModels
         }
 
         public bool HeaderVisible => Header is not null;
+
+        public string? InternalDiscID
+        {
+            get => SubmissionInfo.DiscIdentifiers.DiscID;
+            set => SubmissionInfo.DiscIdentifiers.DiscID = value;
+        }
+
+        public bool InternalDiscIDVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation3;
 
         public string? InternalName
         {

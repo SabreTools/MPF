@@ -175,7 +175,6 @@
     <x:String x:Key="RegionsLabelString">Regione</x:String>
     <x:String x:Key="LanguagesLabelString">Lingue</x:String>
     <x:String x:Key="SerialInputString">Seriale</x:String>
-    <x:String x:Key="BarcodeInputString">Codice a Barre</x:String>
     <x:String x:Key="VersionsAndEditionGroupBoxString">Versioni e Edizioni</x:String>
     <x:String x:Key="VersionInputString">Versione</x:String>
     <x:String x:Key="EditionInputString">Edizione</x:String>
@@ -185,6 +184,7 @@
     <!-- Identifiers Tab -->
     <x:String x:Key="IdentifiersTabString">Identificatori</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identificatori Fisici</x:String>
+    <x:String x:Key="BarcodeInputString">Codice a Barre</x:String>
     <x:String x:Key="PublisherIdentifiersGroupBoxString">Identificatori Editore</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Contenuti</x:String>

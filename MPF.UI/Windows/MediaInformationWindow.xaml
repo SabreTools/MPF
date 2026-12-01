@@ -9,7 +9,7 @@
                         mc:Ignorable="d"
                         Title="{DynamicResource MediaInformationTitleString}"
                         Width="750"
-                        MaxHeight="750"
+                        MaxHeight="700"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
                         ResizeMode="CanMinimize"
@@ -262,8 +262,6 @@
                                     <!-- TODO: Rename to "Disc Serial" and translate -->
                                     <controls:UserInput Label="{DynamicResource SerialInputString}"
                                                         Text="{Binding DiscSerials, Mode=TwoWay}"/>
-                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
-                                                        Text="{Binding Barcodes, Mode=TwoWay}"/>
                                     <controls:UserInput Label="{DynamicResource VersionInputString}"
                                                         Text="{Binding Version, Mode=TwoWay}"/>
                                     <controls:UserInput Label="{DynamicResource EditionInputString}"
@@ -433,20 +431,26 @@
                                       HorizontalAlignment="Stretch"
                                       VerticalAlignment="Stretch">
                                 <StackPanel Orientation="Vertical">
-                                    <controls:UserInput Label="BBFC Reg. No."
-                                                        Text="{Binding BBFCRegistrationNumber, Mode=TwoWay}"/>
-                                    <controls:UserInput Label="Cover ID"
-                                                        Text="{Binding CoverID, Mode=TwoWay}"/>
-                                    <controls:UserInput Label="Disc Hologram ID"
-                                                        Text="{Binding DiscHologramID, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="{DynamicResource BarcodeInputString}"
+                                                        Text="{Binding Barcodes, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Disc Hologram ID (ASP)"
+                                                        Text="{Binding DiscHologramIDASP, Mode=TwoWay}"
+                                                        Visibility="{Binding Path=DiscHologramIDASPVisible, Converter={StaticResource BoolToVis}}"/>
                                     <controls:UserInput Label="DNAS Disc ID"
-                                                        Text="{Binding DNASDiscID, Mode=TwoWay}"/>
-                                    <controls:UserInput Label="Disc ID"
-                                                        Text="{Binding DiscID, Mode=TwoWay}"/>
+                                                        Text="{Binding DNASDiscID, Mode=TwoWay}"
+                                                        Visibility="{Binding Path=DNASDiscIDVisible, Converter={StaticResource BoolToVis}}"/>
                                     <controls:UserInput Label="ISBN"
                                                         Text="{Binding ISBN, Mode=TwoWay}"/>
                                     <controls:UserInput Label="ISSN"
                                                         Text="{Binding ISSN, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Nintendo Cover ID"
+                                                        Text="{Binding NintendoCoverID, Mode=TwoWay}"
+                                                        Visibility="{Binding Path=NintendoCoverIDVisible, Converter={StaticResource BoolToVis}}"/>
+                                    <controls:UserInput Label="Sony Disc ID"
+                                                        Text="{Binding SonyDiscID, Mode=TwoWay}"
+                                                        Visibility="{Binding Path=SonyDiscIDVisible, Converter={StaticResource BoolToVis}}"/>
+                                    <controls:UserInput Label="BBFC Reg. No."
+                                                        Text="{Binding BBFCRegistrationNumber, Mode=TwoWay}"/>
                                     <controls:UserInput Label="PEGI ID"
                                                         Text="{Binding PEGIID, Mode=TwoWay}"/>
                                     <controls:UserInput Label="VET/SFB ID"

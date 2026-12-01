@@ -178,7 +178,6 @@
     <x:String x:Key="RegionsLabelString">R3910n</x:String>
     <x:String x:Key="LanguagesLabelString">14n9u493z</x:String>
     <x:String x:Key="SerialInputString">z3r141</x:String>
-    <x:String x:Key="BarcodeInputString">84rc0d3</x:String>
     <x:String x:Key="VersionsAndEditionGroupBoxString">V3rz10n 4nd 3d1710nz</x:String>
     <x:String x:Key="VersionInputString">V3rz10n</x:String>
     <x:String x:Key="EditionInputString">3d1710n</x:String>
@@ -188,6 +187,7 @@
     <!-- Identifiers Tab -->
     <x:String x:Key="IdentifiersTabString">1d3n71f13rz</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Phyz1c41 1d3n71f13rz</x:String>
+    <x:String x:Key="BarcodeInputString">84rc0d3</x:String>
     <x:String x:Key="PublisherIdentifiersGroupBoxString">Pu811zh3r 1d3n71f13rz</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">C0n73n7z</x:String>

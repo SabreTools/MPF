@@ -180,7 +180,6 @@
     <system:String x:Key="RegionsLabelString">Регіон</system:String>
     <system:String x:Key="LanguagesLabelString">Мови</system:String>
     <system:String x:Key="SerialInputString">Серійний код</system:String>
-    <system:String x:Key="BarcodeInputString">Штрихкод</system:String>
     <system:String x:Key="VersionsAndEditionGroupBoxString">Версія і видання</system:String>
     <system:String x:Key="VersionInputString">Версія</system:String>
     <system:String x:Key="EditionInputString">Видання</system:String>
@@ -190,6 +189,7 @@
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Ідентифікатори</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Фізичні ідентифікатори</system:String>
+    <system:String x:Key="BarcodeInputString">Штрихкод</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Ідентифікатори видавця</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Вміст</system:String>

@@ -56,7 +56,7 @@ If using alongside an application like MPF.UI or MPF.CLI, the genereated configu
 
 MPF.UI, MPF.Avalonia, MPF.CLI, and MPF.Check have the same system requirements for running, with the exception that MPF.UI is Windows-only.
 
-- [Supported OS versions for .NET 10](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)
+- [Supported OS versions for .NET 11](https://github.com/dotnet/core/blob/main/release-notes/11.0/supported-os.md)
   - Requires [.NET 11.0 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) if built without bundled runtime
 
 Ensure that your operating system and runtimes are as up-to-date as possible, since some features may rely on those updates.

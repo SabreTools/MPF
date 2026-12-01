@@ -175,7 +175,6 @@
     <system:String x:Key="RegionsLabelString">Region</system:String>
     <system:String x:Key="LanguagesLabelString">Språk</system:String>
     <system:String x:Key="SerialInputString">Serienummer</system:String>
-    <system:String x:Key="BarcodeInputString">Streckkod</system:String>
     <system:String x:Key="VersionsAndEditionGroupBoxString">Version och Utgåvor</system:String>
     <system:String x:Key="VersionInputString">Version</system:String>
     <system:String x:Key="EditionInputString">Utgåva</system:String>
@@ -185,6 +184,7 @@
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Identifierare</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Fysiska Identifierare</system:String>
+    <system:String x:Key="BarcodeInputString">Streckkod</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Utgivaridentifierare</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Innehåll</system:String>

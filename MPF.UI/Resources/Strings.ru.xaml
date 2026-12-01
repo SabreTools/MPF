@@ -175,7 +175,6 @@
     <system:String x:Key="RegionsLabelString">Регион</system:String>
     <system:String x:Key="LanguagesLabelString">Языки</system:String>
     <system:String x:Key="SerialInputString">Серийный номер</system:String>
-    <system:String x:Key="BarcodeInputString">Штрихкод</system:String>
     <system:String x:Key="VersionsAndEditionGroupBoxString">Версии и издания</system:String>
     <system:String x:Key="VersionInputString">Версия</system:String>
     <system:String x:Key="EditionInputString">Издание</system:String>
@@ -185,6 +184,7 @@
     <!-- Identifiers Tab -->
     <system:String x:Key="IdentifiersTabString">Идентификаторлар</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Физические идентификаторы</system:String>
+    <system:String x:Key="BarcodeInputString">Штрихкод</system:String>
     <system:String x:Key="PublisherIdentifiersGroupBoxString">Идентификаторы издателя</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Содержимое</system:String>

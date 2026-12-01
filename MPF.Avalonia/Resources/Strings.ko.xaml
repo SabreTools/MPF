@@ -174,7 +174,6 @@
     <x:String x:Key="RegionsLabelString">지역</x:String>
     <x:String x:Key="LanguagesLabelString">언어 (문자)</x:String>
     <x:String x:Key="SerialInputString">시리얼</x:String>
-    <x:String x:Key="BarcodeInputString">바코드</x:String>
     <x:String x:Key="VersionsAndEditionGroupBoxString">버전 및 에디션</x:String>
     <x:String x:Key="VersionInputString">버전</x:String>
     <x:String x:Key="EditionInputString">에디션</x:String>
@@ -184,6 +183,7 @@
     <!-- Identifiers Tab -->
     <x:String x:Key="IdentifiersTabString">식별자</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">물리적 식별자</x:String>
+    <x:String x:Key="BarcodeInputString">바코드</x:String>
     <x:String x:Key="PublisherIdentifiersGroupBoxString">게시자 식별자</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">내용물</x:String>
