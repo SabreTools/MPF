@@ -57,6 +57,7 @@
 - Barcode goes back to the first tab
 - Pad room for buttons in info window
 - Remove placeholder for non-PVD discs
+- Remove Game Footage site code usage
 
 ### 3.12.0 (2026-11-23)
 

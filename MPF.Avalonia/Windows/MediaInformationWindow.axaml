@@ -214,11 +214,6 @@
                                                         TextWrapping="Wrap" />
 
                                     <!-- Video -->
-                                    <controls:UserInput Label="Game Footage"
-                                                        Text="{Binding GameFootage, Mode=TwoWay}"
-                                                        TextHeight="75"
-                                                        Enter="True"
-                                                        TextWrapping="Wrap" />
                                     <controls:UserInput Label="Videos"
                                                         Text="{Binding Videos, Mode=TwoWay}"
                                                         TextHeight="75"

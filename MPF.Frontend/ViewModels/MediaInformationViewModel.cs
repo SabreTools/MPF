@@ -216,18 +216,6 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.TechDemos] = value ?? string.Empty;
         }
 
-        public string? GameFootage
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.ContentsSpecialFields.TryGetValue(SiteCode.GameFootage, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.ContentsSpecialFields[SiteCode.GameFootage] = value ?? string.Empty;
-        }
-
         public string? Videos
         {
             get

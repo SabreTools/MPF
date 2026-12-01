@@ -403,12 +403,6 @@
                                                         Text="{Binding TechDemos, Mode=TwoWay}"/>
 
                                     <!-- Video -->
-                                    <controls:UserInput Label="Game Footage"
-                                                        TextHeight="50"
-                                                        Enter="True"
-                                                        TextWrapping="Wrap"
-                                                        VerticalContentAlignmentValue="Top"
-                                                        Text="{Binding GameFootage, Mode=TwoWay}"/>
                                     <controls:UserInput Label="Videos"
                                                         TextHeight="50"
                                                         Enter="True"
