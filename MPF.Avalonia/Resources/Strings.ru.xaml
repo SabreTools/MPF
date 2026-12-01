@@ -179,16 +179,15 @@
     <x:String x:Key="VersionInputString">Версия</x:String>
     <x:String x:Key="EditionInputString">Издание</x:String>
     <x:String x:Key="EditionNonLatinInputString">Издание (нелатиницей)</x:String>
-    <!-- Additional Info Tab -->
-    <x:String x:Key="AdditionalInfoTabString">Доп. информация</x:String>
-    <x:String x:Key="CommentsInputString">Комментарии</x:String>
-    <x:String x:Key="ProtectionInputString">Защита</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Дополнительно</x:String>
+    <x:String x:Key="CommentsInputString">Комментарии</x:String>
+    <!-- Identifiers Tab -->
+    <x:String x:Key="IdentifiersTabString">Идентификаторлар</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Физические идентификаторы</x:String>
-    <!-- Publisher Identifiers Tab -->
-    <x:String x:Key="PublisherIdentifiersTabString">Идентификаторы издателя</x:String>
+    <x:String x:Key="PublisherIdentifiersGroupBoxString">Идентификаторы издателя</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Содержимое</x:String>
+    <x:String x:Key="ProtectionInputString">Защита</x:String>
     <!-- Ringcodes Tab -->
     <x:String x:Key="RingcodesTabString">Кольцевые коды</x:String>
     <x:String x:Key="Layer0InfoGroupBoxString">L0</x:String>

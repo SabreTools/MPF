@@ -180,16 +180,15 @@
     <system:String x:Key="VersionInputString">Version</system:String>
     <system:String x:Key="EditionInputString">Utgåva</system:String>
     <system:String x:Key="EditionNonLatinInputString">Utgåva (icke-latin)</system:String>
-    <!-- Additional Info Tab -->
-    <system:String x:Key="AdditionalInfoTabString">Ytterligare info</system:String>
-    <system:String x:Key="CommentsInputString">Kommentarer</system:String>
-    <system:String x:Key="ProtectionInputString">Kopieringsskydd</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extra</system:String>
+    <system:String x:Key="CommentsInputString">Kommentarer</system:String>
+    <!-- Identifiers Tab -->
+    <system:String x:Key="IdentifiersTabString">Identifierare</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Fysiska Identifierare</system:String>
-    <!-- Publisher Identifiers Tab -->
-    <system:String x:Key="PublisherIdentifiersTabString">Utgivaridentifierare</system:String>
+    <system:String x:Key="PublisherIdentifiersGroupBoxString">Utgivaridentifierare</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Innehåll</system:String>
+    <system:String x:Key="ProtectionInputString">Kopieringsskydd</system:String>
     <!-- Ringcodes Tab -->
     <system:String x:Key="RingcodesTabString">Ringkoder</system:String>
     <system:String x:Key="Layer0InfoGroupBoxString">L0 Info</system:String>

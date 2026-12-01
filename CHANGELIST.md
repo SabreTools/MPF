@@ -51,6 +51,7 @@
 - Fix tests broken by previous commit
 - Publisher identifiers to their own tab
 - Remove CompatibleOS site tag usage
+- Experimental changes around info window organization and layout
 
 ### 3.12.0 (2026-11-23)
 

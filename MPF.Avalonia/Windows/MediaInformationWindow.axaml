@@ -4,7 +4,7 @@
                   xmlns:controls="using:MPF.Avalonia.UserControls"
                   xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.MediaInformationWindow"
-                  Width="800"
+                  Width="750"
                   MaxHeight="750"
                   SizeToContent="Height"
                   CanResize="False"
@@ -18,6 +18,8 @@
               RowSpacing="6">
             <TabControl HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch">
+
+                <!-- Common Info Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource CommonInfoTabString}"
@@ -106,23 +108,7 @@
                                                         Text="{Binding EditionNonLatin, Mode=TwoWay}" />
                                 </StackPanel>
                             </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
 
-                <TabItem>
-                    <TabItem.Header>
-                        <TextBlock Text="{DynamicResource AdditionalInfoTabString}"
-                                   FontSize="13.75"
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,2" />
-                    </TabItem.Header>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="600">
-                        <StackPanel Spacing="6"
-                                    Margin="0,0,4,0">
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -136,132 +122,13 @@
                                                         TextHeight="90"
                                                         Enter="True"
                                                         TextWrapping="Wrap" />
-                                    <controls:UserInput Label="{DynamicResource ProtectionInputString}"
-                                                        ToolTip.Tip="CAUTION: Only edit if you know what you are doing!"
-                                                        Text="{Binding Protection, Mode=TwoWay}"
-                                                        TextHeight="90"
-                                                        Enter="True"
-                                                        TextWrapping="Wrap" />
-                                </StackPanel>
-                            </Border>
-
-                            <Border Padding="8,5"
-                                    BorderThickness="1"
-                                    BorderBrush="{DynamicResource PanelBorderBrush}"
-                                    CornerRadius="6"
-                                    Background="{DynamicResource PanelBackgroundBrush}">
-                                <StackPanel Spacing="4">
-                                    <TextBlock Text="{DynamicResource PhysicalIdentifiersGroupBoxString}"
-                                               FontWeight="Bold" />
-                                    <controls:UserInput Label="BBFC Reg. No."
-                                                        Text="{Binding BBFCRegistrationNumber, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Cover ID"
-                                                        Text="{Binding CoverID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Disc Hologram ID"
-                                                        Text="{Binding DiscHologramID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="DNAS Disc ID"
-                                                        Text="{Binding DNASDiscID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Disc ID"
-                                                        Text="{Binding DiscID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="ISBN"
-                                                        Text="{Binding ISBN, Mode=TwoWay}" />
-                                    <controls:UserInput Label="ISSN"
-                                                        Text="{Binding ISSN, Mode=TwoWay}" />
-                                    <controls:UserInput Label="PEGI ID"
-                                                        Text="{Binding PEGIID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="VET/SFB ID"
-                                                        Text="{Binding VETSFBID, Mode=TwoWay}" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
 
-                <TabItem>
-                    <TabItem.Header>
-                        <TextBlock Text="{DynamicResource PublisherIdentifiersTabString}"
-                                   FontSize="13.75"
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,2" />
-                    </TabItem.Header>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="600">
-                        <StackPanel Spacing="6"
-                                    Margin="0,0,4,0">
-                            <Border Padding="8,5"
-                                    BorderThickness="1"
-                                    BorderBrush="{DynamicResource PanelBorderBrush}"
-                                    CornerRadius="6"
-                                    Background="{DynamicResource PanelBackgroundBrush}">
-                                <StackPanel Spacing="4">
-                                    <controls:UserInput Label="2K Games ID"
-                                                        Text="{Binding TwoKGamesID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Acclaim ID"
-                                                        Text="{Binding AcclaimID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Accolade ID"
-                                                        Text="{Binding AccoladeID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Activision ID"
-                                                        Text="{Binding ActivisionID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Bandai ID"
-                                                        Text="{Binding BandaiID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Bethesda ID"
-                                                        Text="{Binding BethesdaID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="CD Projekt ID"
-                                                        Text="{Binding CDProjektID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Disney Interactive ID"
-                                                        Text="{Binding DisneyInteractiveID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Eidos ID"
-                                                        Text="{Binding EidosID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Electronic Arts ID"
-                                                        Text="{Binding ElectronicArtsID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Fox Interactive ID"
-                                                        Text="{Binding FoxInteractiveID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="GT Interactive ID"
-                                                        Text="{Binding GTInteractiveID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Interplay ID"
-                                                        Text="{Binding InterplayID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="JASRAC ID"
-                                                        Text="{Binding JASRACID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="King Records ID"
-                                                        Text="{Binding KingRecordsID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Koei ID"
-                                                        Text="{Binding KoeiID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Konami ID"
-                                                        Text="{Binding KonamiID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="LucasArts ID"
-                                                        Text="{Binding LucasArtsID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Microsoft ID"
-                                                        Text="{Binding MicrosoftID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Nagano ID"
-                                                        Text="{Binding NaganoID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Namco ID"
-                                                        Text="{Binding NamcoID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Nippon Ichi Software ID"
-                                                        Text="{Binding NipponIchiSoftwareID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Origin ID"
-                                                        Text="{Binding OriginID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Pony Canyon ID"
-                                                        Text="{Binding PonyCanyonID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Sega ID"
-                                                        Text="{Binding SegaID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Selen ID"
-                                                        Text="{Binding SelenID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Sierra ID"
-                                                        Text="{Binding SierraID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Taito ID"
-                                                        Text="{Binding TaitoID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Ubisoft ID"
-                                                        Text="{Binding UbisoftID, Mode=TwoWay}" />
-                                    <controls:UserInput Label="Valve ID"
-                                                        Text="{Binding ValveID, Mode=TwoWay}" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
+                <!-- Contents Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource ContentsTabString}"
@@ -280,6 +147,13 @@
                                 Background="{DynamicResource PanelBackgroundBrush}"
                                 Margin="0,0,4,0">
                             <StackPanel Spacing="4">
+                                <controls:UserInput Label="{DynamicResource ProtectionInputString}"
+                                                    ToolTip.Tip="CAUTION: Only edit if you know what you are doing!"
+                                                    Text="{Binding Protection, Mode=TwoWay}"
+                                                    TextHeight="90"
+                                                    Enter="True"
+                                                    TextWrapping="Wrap" />
+
                                 <controls:UserInput Label="General"
                                                     Text="{Binding GeneralContent, Mode=TwoWay}"
                                                     TextHeight="75"
@@ -356,6 +230,125 @@
                     </ScrollViewer>
                 </TabItem>
 
+                <!-- Identifiers Tab -->
+                <TabItem>
+                    <TabItem.Header>
+                        <TextBlock Text="{DynamicResource IdentifiersTabString}"
+                                   FontSize="13.75"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,2" />
+                    </TabItem.Header>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="600">
+                        <StackPanel Spacing="6"
+                                    Margin="0,0,4,0">
+
+                            <Border Padding="8,5"
+                                    BorderThickness="1"
+                                    BorderBrush="{DynamicResource PanelBorderBrush}"
+                                    CornerRadius="6"
+                                    Background="{DynamicResource PanelBackgroundBrush}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{DynamicResource PhysicalIdentifiersGroupBoxString}"
+                                               FontWeight="Bold" />
+                                    <controls:UserInput Label="BBFC Reg. No."
+                                                        Text="{Binding BBFCRegistrationNumber, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Cover ID"
+                                                        Text="{Binding CoverID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Disc Hologram ID"
+                                                        Text="{Binding DiscHologramID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="DNAS Disc ID"
+                                                        Text="{Binding DNASDiscID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Disc ID"
+                                                        Text="{Binding DiscID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="ISBN"
+                                                        Text="{Binding ISBN, Mode=TwoWay}" />
+                                    <controls:UserInput Label="ISSN"
+                                                        Text="{Binding ISSN, Mode=TwoWay}" />
+                                    <controls:UserInput Label="PEGI ID"
+                                                        Text="{Binding PEGIID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="VET/SFB ID"
+                                                        Text="{Binding VETSFBID, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Padding="8,5"
+                                    BorderThickness="1"
+                                    BorderBrush="{DynamicResource PanelBorderBrush}"
+                                    CornerRadius="6"
+                                    Background="{DynamicResource PanelBackgroundBrush}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{DynamicResource PublisherIdentifiersGroupBoxString}"
+                                               FontWeight="Bold" />
+                                    <controls:UserInput Label="2K Games ID"
+                                                        Text="{Binding TwoKGamesID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Acclaim ID"
+                                                        Text="{Binding AcclaimID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Accolade ID"
+                                                        Text="{Binding AccoladeID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Activision ID"
+                                                        Text="{Binding ActivisionID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Bandai ID"
+                                                        Text="{Binding BandaiID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Bethesda ID"
+                                                        Text="{Binding BethesdaID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="CD Projekt ID"
+                                                        Text="{Binding CDProjektID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Disney Interactive ID"
+                                                        Text="{Binding DisneyInteractiveID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Eidos ID"
+                                                        Text="{Binding EidosID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Electronic Arts ID"
+                                                        Text="{Binding ElectronicArtsID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Fox Interactive ID"
+                                                        Text="{Binding FoxInteractiveID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="GT Interactive ID"
+                                                        Text="{Binding GTInteractiveID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Interplay ID"
+                                                        Text="{Binding InterplayID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="JASRAC ID"
+                                                        Text="{Binding JASRACID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="King Records ID"
+                                                        Text="{Binding KingRecordsID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Koei ID"
+                                                        Text="{Binding KoeiID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Konami ID"
+                                                        Text="{Binding KonamiID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="LucasArts ID"
+                                                        Text="{Binding LucasArtsID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Microsoft ID"
+                                                        Text="{Binding MicrosoftID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Nagano ID"
+                                                        Text="{Binding NaganoID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Namco ID"
+                                                        Text="{Binding NamcoID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Nippon Ichi Software ID"
+                                                        Text="{Binding NipponIchiSoftwareID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Origin ID"
+                                                        Text="{Binding OriginID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Pony Canyon ID"
+                                                        Text="{Binding PonyCanyonID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Sega ID"
+                                                        Text="{Binding SegaID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Selen ID"
+                                                        Text="{Binding SelenID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Sierra ID"
+                                                        Text="{Binding SierraID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Taito ID"
+                                                        Text="{Binding TaitoID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Ubisoft ID"
+                                                        Text="{Binding UbisoftID, Mode=TwoWay}" />
+                                    <controls:UserInput Label="Valve ID"
+                                                        Text="{Binding ValveID, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- Ringcodes Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource RingcodesTabString}"
@@ -489,6 +482,7 @@
                     </ScrollViewer>
                 </TabItem>
 
+                 <!-- Read-Only Info Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource ReadOnlyInfoTabString}"

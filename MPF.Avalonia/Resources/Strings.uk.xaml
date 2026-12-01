@@ -184,16 +184,15 @@
     <x:String x:Key="VersionInputString">Версія</x:String>
     <x:String x:Key="EditionInputString">Видання</x:String>
     <x:String x:Key="EditionNonLatinInputString">Видання (не латиниця)</x:String>
-    <!-- Additional Info Tab -->
-    <x:String x:Key="AdditionalInfoTabString">Додаткова інформація</x:String>
-    <x:String x:Key="CommentsInputString">Коментарі</x:String>
-    <x:String x:Key="ProtectionInputString">Захист</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Додатково</x:String>
+    <x:String x:Key="CommentsInputString">Коментарі</x:String>
+    <!-- Identifiers Tab -->
+    <x:String x:Key="IdentifiersTabString">Ідентифікатори</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Фізичні ідентифікатори</x:String>
-    <!-- Publisher Identifiers Tab -->
-    <x:String x:Key="PublisherIdentifiersTabString">Ідентифікатори видавця</x:String>
+    <x:String x:Key="PublisherIdentifiersGroupBoxString">Ідентифікатори видавця</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Вміст</x:String>
+    <x:String x:Key="ProtectionInputString">Захист</x:String>
     <!-- Ringcodes Tab -->
     <x:String x:Key="RingcodesTabString">Рінгкоди</x:String>
     <x:String x:Key="Layer0InfoGroupBoxString">Інформація L0</x:String>

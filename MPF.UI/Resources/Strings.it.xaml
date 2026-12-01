@@ -181,19 +181,15 @@
     <system:String x:Key="VersionInputString">Versione</system:String>
     <system:String x:Key="EditionInputString">Edizione</system:String>
     <system:String x:Key="EditionNonLatinInputString">Edizione (Non Latino)</system:String>
-
-    <!-- Additional Info Tab -->
-    <system:String x:Key="AdditionalInfoTabString">Informazioni Aggiuntive</system:String>
-    <system:String x:Key="CommentsInputString">Commenti</system:String>
-    <system:String x:Key="ProtectionInputString">Protezione</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extra</system:String>
+    <system:String x:Key="CommentsInputString">Commenti</system:String>
+    <!-- Identifiers Tab -->
+    <system:String x:Key="IdentifiersTabString">Identificatori</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Identificatori Fisici</system:String>
-    <!-- Publisher Identifiers Tab -->
-    <system:String x:Key="PublisherIdentifiersTabString">Identificatori Editore</system:String>
-
+    <system:String x:Key="PublisherIdentifiersGroupBoxString">Identificatori Editore</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Contenuti</system:String>
-
+    <system:String x:Key="ProtectionInputString">Protezione</system:String>
     <!-- Ringcodes Tab -->
     <system:String x:Key="RingcodesTabString">Ringcodes</system:String>
     <system:String x:Key="Layer0InfoGroupBoxString">Info L0</system:String>
@@ -201,7 +197,6 @@
     <system:String x:Key="Layer2InfoGroupBoxString">Info L2</system:String>
     <system:String x:Key="Layer3InfoGroupBoxString">Info L3</system:String>
     <system:String x:Key="LabelSideInfoGroupBoxString">Info Etichetta</system:String>
-
     <!-- Read-Only Info Tab -->
     <system:String x:Key="ReadOnlyInfoTabString">Info di Sola Lettura</system:String>
 

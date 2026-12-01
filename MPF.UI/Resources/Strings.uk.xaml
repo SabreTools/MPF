@@ -185,16 +185,15 @@
     <system:String x:Key="VersionInputString">Версія</system:String>
     <system:String x:Key="EditionInputString">Видання</system:String>
     <system:String x:Key="EditionNonLatinInputString">Видання (не латиниця)</system:String>
-    <!-- Additional Info Tab -->
-    <system:String x:Key="AdditionalInfoTabString">Додаткова інформація</system:String>
-    <system:String x:Key="CommentsInputString">Коментарі</system:String>
-    <system:String x:Key="ProtectionInputString">Захист</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Додатково</system:String>
+    <system:String x:Key="CommentsInputString">Коментарі</system:String>
+    <!-- Identifiers Tab -->
+    <system:String x:Key="IdentifiersTabString">Ідентифікатори</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Фізичні ідентифікатори</system:String>
-    <!-- Publisher Identifiers Tab -->
-    <system:String x:Key="PublisherIdentifiersTabString">Ідентифікатори видавця</system:String>
+    <system:String x:Key="PublisherIdentifiersGroupBoxString">Ідентифікатори видавця</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Вміст</system:String>
+    <system:String x:Key="ProtectionInputString">Захист</system:String>
     <!-- Ringcodes Tab -->
     <system:String x:Key="RingcodesTabString">Рінгкоди</system:String>
     <system:String x:Key="Layer0InfoGroupBoxString">Інформація L0</system:String>

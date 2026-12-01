@@ -179,16 +179,15 @@
     <x:String x:Key="VersionInputString">Versión</x:String>
     <x:String x:Key="EditionInputString">Edición</x:String>
     <x:String x:Key="EditionNonLatinInputString">Edición (no latina)</x:String>
-    <!-- Additional Info Tab -->
-    <x:String x:Key="AdditionalInfoTabString">Información adicional</x:String>
-    <x:String x:Key="CommentsInputString">Comentarios</x:String>
-    <x:String x:Key="ProtectionInputString">Protección</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Extras</x:String>
+    <x:String x:Key="CommentsInputString">Comentarios</x:String>
+    <!-- Identifiers Tab -->
+    <x:String x:Key="IdentifiersTabString">Identificadores</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identificadores físicos</x:String>
-    <!-- Publisher Identifiers Tab -->
-    <x:String x:Key="PublisherIdentifiersTabString">Identificadores del editor</x:String>
+    <x:String x:Key="PublisherIdentifiersGroupBoxString">Identificadores del editor</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Contenido</x:String>
+    <x:String x:Key="ProtectionInputString">Protección</x:String>
     <!-- Ringcodes Tab -->
     <x:String x:Key="RingcodesTabString">Ringcodes</x:String>
     <x:String x:Key="Layer0InfoGroupBoxString">Info L0</x:String>

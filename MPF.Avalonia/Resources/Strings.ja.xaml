@@ -179,16 +179,15 @@
     <x:String x:Key="VersionInputString">バージョン</x:String>
     <x:String x:Key="EditionInputString">エディション</x:String>
     <x:String x:Key="EditionNonLatinInputString">エディション（非ラテン文字）</x:String>
-    <!-- Additional Info Tab -->
-    <x:String x:Key="AdditionalInfoTabString">追加情報</x:String>
-    <x:String x:Key="CommentsInputString">コメント</x:String>
-    <x:String x:Key="ProtectionInputString">プロテクト</x:String>
     <x:String x:Key="ExtrasGroupBoxString">その他</x:String>
+    <x:String x:Key="CommentsInputString">コメント</x:String>
+    <!-- Identifiers Tab -->
+    <x:String x:Key="IdentifiersTabString">識別情報</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">物理識別情報</x:String>
-    <!-- Publisher Identifiers Tab -->
-    <x:String x:Key="PublisherIdentifiersTabString">出版社識別情報</x:String>
+    <x:String x:Key="PublisherIdentifiersGroupBoxString">出版社識別情報</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">内容</x:String>
+    <x:String x:Key="ProtectionInputString">プロテクト</x:String>
     <!-- Ringcodes Tab -->
     <x:String x:Key="RingcodesTabString">リングコード</x:String>
     <x:String x:Key="Layer0InfoGroupBoxString">L0 情報</x:String>

@@ -184,16 +184,15 @@
     <x:String x:Key="VersionInputString">Versão</x:String>
     <x:String x:Key="EditionInputString">Edição</x:String>
     <x:String x:Key="EditionNonLatinInputString">Edição (não-latim)</x:String>
-    <!-- Additional Info Tab -->
-    <x:String x:Key="AdditionalInfoTabString">Info adicional</x:String>
-    <x:String x:Key="CommentsInputString">Comentários</x:String>
-    <x:String x:Key="ProtectionInputString">Proteção</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Extras</x:String>
+    <x:String x:Key="CommentsInputString">Comentários</x:String>
+    <!-- Identifiers Tab -->
+    <x:String x:Key="IdentifiersTabString">Identificadores</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identificadores físicos</x:String>
-    <!-- Publisher Identifiers Tab -->
-    <x:String x:Key="PublisherIdentifiersTabString">Identificadores de editores</x:String>
+    <x:String x:Key="PublisherIdentifiersGroupBoxString">Identificadores de editores</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">Conteúdo</x:String>
+    <x:String x:Key="ProtectionInputString">Proteção</x:String>
     <!-- Ringcodes Tab -->
     <x:String x:Key="RingcodesTabString">Códigos dos anéis</x:String>
     <x:String x:Key="Layer0InfoGroupBoxString">Info L0</x:String>

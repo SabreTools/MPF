@@ -183,16 +183,15 @@
     <x:String x:Key="VersionInputString">V3rz10n</x:String>
     <x:String x:Key="EditionInputString">3d1710n</x:String>
     <x:String x:Key="EditionNonLatinInputString">3d1710n (n0n-1471n)</x:String>
-    <!-- Additional Info Tab -->
-    <x:String x:Key="AdditionalInfoTabString">4dd1710n41 1nf0</x:String>
-    <x:String x:Key="CommentsInputString">C0mm3n7z</x:String>
-    <x:String x:Key="ProtectionInputString">Pr073c710n</x:String>
     <x:String x:Key="ExtrasGroupBoxString">3x7r4z</x:String>
+    <x:String x:Key="CommentsInputString">C0mm3n7z</x:String>
+    <!-- Identifiers Tab -->
+    <x:String x:Key="IdentifiersTabString">1d3n71f13rz</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Phyz1c41 1d3n71f13rz</x:String>
-    <!-- Publisher Identifiers Tab -->
-    <x:String x:Key="PublisherIdentifiersTabString">Pu811zh3r 1d3n71f13rz</x:String>
+    <x:String x:Key="PublisherIdentifiersGroupBoxString">Pu811zh3r 1d3n71f13rz</x:String>
     <!-- Contents Tab -->
     <x:String x:Key="ContentsTabString">C0n73n7z</x:String>
+    <x:String x:Key="ProtectionInputString">Pr073c710n</x:String>
     <!-- Ringcodes Tab -->
     <x:String x:Key="RingcodesTabString">R1n9c0d3z</x:String>
     <x:String x:Key="Layer0InfoGroupBoxString">10 1nf0</x:String>

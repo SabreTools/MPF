@@ -180,16 +180,15 @@
     <system:String x:Key="VersionInputString">Version</system:String>
     <system:String x:Key="EditionInputString">Edition</system:String>
     <system:String x:Key="EditionNonLatinInputString">Edition (Nicht-Latein)</system:String>
-    <!-- Additional Info Tab -->
-    <system:String x:Key="AdditionalInfoTabString">Zusätzliche Informationen</system:String>
-    <system:String x:Key="CommentsInputString">Kommentare</system:String>
-    <system:String x:Key="ProtectionInputString">Schutz</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Extras</system:String>
+    <system:String x:Key="CommentsInputString">Kommentare</system:String>
+    <!-- Identifiers Tab -->
+    <system:String x:Key="IdentifiersTabString">Kennungen</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Physische Kennungen</system:String>
-    <!-- Publisher Identifiers Tab -->
-    <system:String x:Key="PublisherIdentifiersTabString">Publisher-Kennungen</system:String>
+    <system:String x:Key="PublisherIdentifiersGroupBoxString">Publisher-Kennungen</system:String>
     <!-- Contents Tab -->
     <system:String x:Key="ContentsTabString">Inhalt</system:String>
+    <system:String x:Key="ProtectionInputString">Schutz</system:String>
     <!-- Ringcodes Tab -->
     <system:String x:Key="RingcodesTabString">Ringcodes</system:String>
     <system:String x:Key="Layer0InfoGroupBoxString">L0-Info</system:String>
