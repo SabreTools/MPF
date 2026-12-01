@@ -53,6 +53,7 @@
 - Remove CompatibleOS site tag usage
 - Experimental changes around info window organization and layout
 - Address some UI design feedback
+- Visually separate Protections input
 
 ### 3.12.0 (2026-11-23)
 

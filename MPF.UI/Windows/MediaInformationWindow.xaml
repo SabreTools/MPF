@@ -299,118 +299,143 @@
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
                                   MaxHeight="600">
-                        <GroupBox Margin="5"
-                                  Padding="5"
-                                  BorderThickness="1"
-                                  BorderBrush="LightGray"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch">
-                            <GroupBox.Template>
-                                <ControlTemplate TargetType="GroupBox">
-                                    <Border BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="5">
-                                        <ContentPresenter Content="{TemplateBinding Content}"
-                                                          Margin="{TemplateBinding Padding}"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </GroupBox.Template>
+                        <StackPanel Orientation="Vertical">
 
-                            <StackPanel Orientation="Vertical">
-                                <controls:UserInput Label="{DynamicResource ProtectionInputString}"
-                                                    ToolTip="CAUTION: Only edit if you know what you are doing!"
-                                                    Text="{Binding Protection, Mode=TwoWay}"
-                                                    TextHeight="75"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    HorizontalScrollBarVisibility="Auto"
-                                                    VerticalScrollBarVisibility="Auto"/>
+                            <!-- Protection -->
+                            <GroupBox Margin="5"
+                                      Padding="5"
+                                      BorderThickness="1"
+                                      BorderBrush="LightGray"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch">
+                                <GroupBox.Template>
+                                    <ControlTemplate TargetType="GroupBox">
+                                        <Border BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="5">
+                                            <ContentPresenter Content="{TemplateBinding Content}"
+                                                              Margin="{TemplateBinding Padding}"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </GroupBox.Template>
 
-                                <controls:UserInput Label="General"
-                                                    Text="{Binding GeneralContent, Mode=TwoWay}"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"/>
+                                <StackPanel Orientation="Vertical">
+                                    <controls:UserInput Label="{DynamicResource ProtectionInputString}"
+                                                        ToolTip="CAUTION: Only edit if you know what you are doing!"
+                                                        Text="{Binding Protection, Mode=TwoWay}"
+                                                        TextHeight="75"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        HorizontalScrollBarVisibility="Auto"
+                                                        VerticalScrollBarVisibility="Auto"/>
+                                </StackPanel>
+                            </GroupBox>
 
-                                <!-- Applications -->
-                                <controls:UserInput Label="Applications"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding Applications, Mode=TwoWay}"/>
+                            <!-- Contents -->
+                            <GroupBox Margin="5"
+                                      Padding="5"
+                                      BorderThickness="1"
+                                      BorderBrush="LightGray"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch">
+                                <GroupBox.Template>
+                                    <ControlTemplate TargetType="GroupBox">
+                                        <Border BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="5">
+                                            <ContentPresenter Content="{TemplateBinding Content}"
+                                                              Margin="{TemplateBinding Padding}"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </GroupBox.Template>
 
-                                <!-- Games -->
-                                <controls:UserInput Label="Games"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding Games, Mode=TwoWay}"/>
-                                <controls:UserInput Label="Net Yaroze Games"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding NetYarozeGames, Mode=TwoWay}"
-                                                    Visibility="{Binding Path=NetYarozeGamesVisible, Converter={StaticResource BoolToVis}}"/>
+                                <StackPanel Orientation="Vertical">
+                                    <controls:UserInput Label="General"
+                                                        Text="{Binding GeneralContent, Mode=TwoWay}"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"/>
 
-                                <!-- Demos -->
-                                <controls:UserInput Label="Playable Demos"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding PlayableDemos, Mode=TwoWay}"/>
-                                <controls:UserInput Label="Rolling Demos"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding RollingDemos, Mode=TwoWay}"/>
-                                <controls:UserInput Label="Tech Demos"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding TechDemos, Mode=TwoWay}"/>
+                                    <!-- Applications -->
+                                    <controls:UserInput Label="Applications"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding Applications, Mode=TwoWay}"/>
 
-                                <!-- Video -->
-                                <controls:UserInput Label="Game Footage"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding GameFootage, Mode=TwoWay}"/>
-                                <controls:UserInput Label="Videos"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding Videos, Mode=TwoWay}"/>
+                                    <!-- Games -->
+                                    <controls:UserInput Label="Games"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding Games, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Net Yaroze Games"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding NetYarozeGames, Mode=TwoWay}"
+                                                        Visibility="{Binding Path=NetYarozeGamesVisible, Converter={StaticResource BoolToVis}}"/>
 
-                                <!-- Miscellaneous -->
-                                <controls:UserInput Label="Patches"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding Patches, Mode=TwoWay}"/>
-                                <controls:UserInput Label="Savegames"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding Savegames, Mode=TwoWay}"/>
-                                <controls:UserInput Label="Extras"
-                                                    TextHeight="50"
-                                                    Enter="True"
-                                                    TextWrapping="Wrap"
-                                                    VerticalContentAlignmentValue="Top"
-                                                    Text="{Binding Extras, Mode=TwoWay}"/>
-                            </StackPanel>
-                        </GroupBox>
+                                    <!-- Demos -->
+                                    <controls:UserInput Label="Playable Demos"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding PlayableDemos, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Rolling Demos"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding RollingDemos, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Tech Demos"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding TechDemos, Mode=TwoWay}"/>
+
+                                    <!-- Video -->
+                                    <controls:UserInput Label="Game Footage"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding GameFootage, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Videos"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding Videos, Mode=TwoWay}"/>
+
+                                    <!-- Miscellaneous -->
+                                    <controls:UserInput Label="Patches"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding Patches, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Savegames"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding Savegames, Mode=TwoWay}"/>
+                                    <controls:UserInput Label="Extras"
+                                                        TextHeight="50"
+                                                        Enter="True"
+                                                        TextWrapping="Wrap"
+                                                        VerticalContentAlignmentValue="Top"
+                                                        Text="{Binding Extras, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
                     </ScrollViewer>
                 </TabItem>
 
