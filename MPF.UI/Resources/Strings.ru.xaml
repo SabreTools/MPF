@@ -183,7 +183,6 @@
     <!-- Additional Info Tab -->
     <system:String x:Key="AdditionalInfoTabString">Доп. информация</system:String>
     <system:String x:Key="CommentsInputString">Комментарии</system:String>
-    <system:String x:Key="CompatibleOSInputString">Совместимые ОС</system:String>
     <system:String x:Key="ProtectionInputString">Защита</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Дополнительно</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Физические идентификаторы</system:String>

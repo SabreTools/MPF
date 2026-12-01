@@ -136,9 +136,6 @@
                                                         TextHeight="90"
                                                         Enter="True"
                                                         TextWrapping="Wrap" />
-                                    <controls:UserInput Label="{DynamicResource CompatibleOSInputString}"
-                                                        Text="{Binding CompatibleOS, Mode=TwoWay}"
-                                                        IsVisible="{Binding CompatibleOSVisible}" />
                                     <controls:UserInput Label="{DynamicResource ProtectionInputString}"
                                                         ToolTip.Tip="CAUTION: Only edit if you know what you are doing!"
                                                         Text="{Binding Protection, Mode=TwoWay}"

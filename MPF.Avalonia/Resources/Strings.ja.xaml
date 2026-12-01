@@ -182,7 +182,6 @@
     <!-- Additional Info Tab -->
     <x:String x:Key="AdditionalInfoTabString">追加情報</x:String>
     <x:String x:Key="CommentsInputString">コメント</x:String>
-    <x:String x:Key="CompatibleOSInputString">対応 OS</x:String>
     <x:String x:Key="ProtectionInputString">プロテクト</x:String>
     <x:String x:Key="ExtrasGroupBoxString">その他</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">物理識別情報</x:String>

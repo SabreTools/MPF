@@ -187,7 +187,6 @@
     <!-- Additional Info Tab -->
     <system:String x:Key="AdditionalInfoTabString">4dd1710n41 1nf0</system:String>
     <system:String x:Key="CommentsInputString">C0mm3n7z</system:String>
-    <system:String x:Key="CompatibleOSInputString">C0mp471813 0z</system:String>
     <system:String x:Key="ProtectionInputString">Pr073c710n</system:String>
     <system:String x:Key="ExtrasGroupBoxString">3x7r4z</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Phyz1c41 1d3n71f13rz</system:String>

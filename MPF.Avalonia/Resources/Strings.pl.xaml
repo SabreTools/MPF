@@ -182,7 +182,6 @@
     <!-- Additional Info Tab -->
     <x:String x:Key="AdditionalInfoTabString">Dodatkowe informacje</x:String>
     <x:String x:Key="CommentsInputString">Komentarze</x:String>
-    <x:String x:Key="CompatibleOSInputString">Kompatybilne systemy</x:String>
     <x:String x:Key="ProtectionInputString">Zabezpieczenia</x:String>
     <x:String x:Key="ExtrasGroupBoxString">Dodatki</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">Identyfikatory fizyczne</x:String>

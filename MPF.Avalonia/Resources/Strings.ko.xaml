@@ -182,7 +182,6 @@
     <!-- Additional Info Tab -->
     <x:String x:Key="AdditionalInfoTabString">추가 정보</x:String>
     <x:String x:Key="CommentsInputString">코멘트</x:String>
-    <x:String x:Key="CompatibleOSInputString">호환 운영체제</x:String>
     <x:String x:Key="ProtectionInputString">보호</x:String>
     <x:String x:Key="ExtrasGroupBoxString">추가</x:String>
     <x:String x:Key="PhysicalIdentifiersGroupBoxString">물리적 식별자</x:String>

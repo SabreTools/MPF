@@ -49,6 +49,8 @@
 - Update RedumpLib to 3.7.2
 - Attempt to fix long-broken Macrovision protection filtering
 - Fix tests broken by previous commit
+- Publisher identifiers to their own tab
+- Remove CompatibleOS site tag usage
 
 ### 3.12.0 (2026-11-23)
 

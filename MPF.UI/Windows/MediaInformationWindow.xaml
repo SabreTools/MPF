@@ -296,9 +296,6 @@
                                                         Enter="True"
                                                         TextWrapping="Wrap"
                                                         VerticalContentAlignmentValue="Top"/>
-                                    <controls:UserInput Label="{DynamicResource CompatibleOSInputString}"
-                                                        Text="{Binding CompatibleOS, Mode=TwoWay}"
-                                                        Visibility="{Binding Path=CompatibleOSVisible, Converter={StaticResource BoolToVis}}"/>
                                     <controls:UserInput Label="Disc Key"
                                                         Text="{Binding DiscKey, Mode=TwoWay}"
                                                         Visibility="{Binding Path=DiscKeyVisible, Converter={StaticResource BoolToVis}}"/>

@@ -128,21 +128,6 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DumpMetadata.Comments = value;
         }
 
-        public string? CompatibleOS
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.CompatibleOS, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.CompatibleOS] = value ?? string.Empty;
-        }
-
-        public bool CompatibleOSVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.AppleMacintosh
-           || SubmissionInfo.DiscIdentity.System == PhysicalSystem.IBMPCcompatible;
-
         public string? DiscKey
         {
             get => SubmissionInfo.DiscIdentifiers.DiscKey;

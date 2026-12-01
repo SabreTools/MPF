@@ -188,7 +188,6 @@
     <!-- Additional Info Tab -->
     <system:String x:Key="AdditionalInfoTabString">Додаткова інформація</system:String>
     <system:String x:Key="CommentsInputString">Коментарі</system:String>
-    <system:String x:Key="CompatibleOSInputString">Сумісна ОС</system:String>
     <system:String x:Key="ProtectionInputString">Захист</system:String>
     <system:String x:Key="ExtrasGroupBoxString">Додатково</system:String>
     <system:String x:Key="PhysicalIdentifiersGroupBoxString">Фізичні ідентифікатори</system:String>
