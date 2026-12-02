@@ -2125,6 +2125,8 @@ namespace MPF.Frontend.ViewModels
                 // TODO: Figure out how to enable cancellation here
                 var protections = await ProtectionTool.RunProtectionScanOnPath(CurrentDrive.DevicePath, Options, progress);
                 var output = ProtectionTool.FormatProtections(protections, CurrentDrive);
+                if (output is not null && output.Length == 0)
+                    output = "No protections found";
 
                 LogLn($"Detected the following protections in {CurrentDrive.DevicePath}:\r\n\r\n{output}");
                 return output;

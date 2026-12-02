@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 #if NET35_OR_GREATER || NETCOREAPP
@@ -236,11 +236,11 @@ namespace MPF.Frontend.Tools
         {
             // If the filtered list is empty in some way, return
             if (protections is null)
-                return "[EXTERNAL SCAN NEEDED]";
+                return "Protection scan disabled [EXTERNAL SCAN NEEDED]";
             else if (protections.Count == 0 && drive?.MountedPath is null)
                 return "Mounted disc path missing [EXTERNAL SCAN NEEDED]";
             else if (protections.Count == 0 && drive?.MountedPath is not null)
-                return "No protections found [OMIT LINE FROM SUBMISSION]";
+                return string.Empty;
 
             // Sanitize context-sensitive protections
             var sanitized = SanitizeContextSensitiveProtections(protections);
@@ -273,7 +273,7 @@ namespace MPF.Frontend.Tools
             // Sanitize and join protections for writing
             string protectionString = SanitizeFoundProtections(protectionValues);
             if (string.IsNullOrEmpty(protectionString))
-                return "No protections found [OMIT LINE FROM SUBMISSION]";
+                return string.Empty;
 
             return protectionString;
         }

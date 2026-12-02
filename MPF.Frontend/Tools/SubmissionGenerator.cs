@@ -141,8 +141,9 @@ namespace MPF.Frontend.Tools
                     }
 
                     var protectionString = ProtectionTool.FormatProtections(protections, drive);
+                    if (!string.IsNullOrEmpty(protectionString))
+                        info.DumpMetadata.Protection += protectionString;
 
-                    info.DumpMetadata.Protection += protectionString;
                     info.DumpMetadata.FullProtections = ReformatProtectionDictionary(protections);
 
                     if (options.Processing.ProtectionScanning.ScanForProtection)
