@@ -61,6 +61,9 @@ namespace MPF.Processors
             }
 #endif
 
+            // Get the detected type from OmniDrive
+            PhysicalMediaType? omniDriveType = GetDiscTypeFromOmniDrive($"{basePath}.log");
+
             // Get the detected type from book type
             GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out bool bookTypeRecordable);
 
@@ -77,7 +80,9 @@ namespace MPF.Processors
             recordable = bookTypeRecordable || discProfileRecordable || discTypeRecordable;
 
             // Use the types in order of preference
-            if (bookType is not null)
+            if (omniDriveType is not null)
+                return omniDriveType;
+            else if (bookType is not null)
                 return bookType;
             else if (discProfileType is not null)
                 return discProfileType;
@@ -1130,6 +1135,40 @@ namespace MPF.Processors
         }
 
         /// <summary>
+        /// Get reported OmniDrive disc type, if possible
+        /// </summary>
+        /// <param name="log">Log file location</param>
+        /// <returns>Disc type if found, false otherwise</returns>
+        internal static PhysicalMediaType? GetDiscTypeFromOmniDrive(string log)
+        {
+            // If the file doesn't exist, we can't get the info
+            if (string.IsNullOrEmpty(log))
+                return null;
+            if (!File.Exists(log))
+                return null;
+
+            try
+            {
+                using var sr = File.OpenText(log);
+                var line = sr.ReadLine()?.TrimEnd();
+                while (line is not null)
+                {
+                    if (line.StartsWith("omnidrive: XGD detected"))
+                        return PhysicalMediaType.XGD;
+
+                    line = sr.ReadLine()?.TrimEnd();
+                }
+
+                return null;
+            }
+            catch
+            {
+                // Absorb the exception
+                return null;
+            }
+        }
+
+        /// <summary>
         /// Convert the profile to a media type, if possible
         /// </summary>
         /// <param name="profile">Profile string to check</param>
@@ -1197,7 +1236,7 @@ namespace MPF.Processors
                 case "RESERVED5": return PhysicalMediaType.NintendoWiiOpticalDisc; // Maybe also GC?
 
                 default: return null;
-            };
+            }
         }
 
         /// <summary>

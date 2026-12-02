@@ -522,6 +522,35 @@ namespace MPF.Processors.Test
 
         #endregion
 
+        #region GetDiscTypeFromOmniDrive
+
+        [Fact]
+        public void GetDiscTypeFromOmniDrive_Empty_Null()
+        {
+            string log = string.Empty;
+            PhysicalMediaType? actual = Redumper.GetDiscTypeFromOmniDrive(log);
+            Assert.Null(actual);
+        }
+
+        [Fact]
+        public void GetDiscTypeFromOmniDrive_Invalid_Null()
+        {
+            string log = "INVALID";
+            PhysicalMediaType? actual = Redumper.GetDiscTypeFromOmniDrive(log);
+            Assert.Null(actual);
+        }
+
+        [Fact]
+        public void GetDiscTypeFromOmniDrive_XGD_Filled()
+        {
+            PhysicalMediaType? expected = PhysicalMediaType.XGD;
+            string log = Path.Combine(Environment.CurrentDirectory, "TestData", "Redumper", "XGD", "test.log");
+            PhysicalMediaType? actual = Redumper.GetDiscTypeFromOmniDrive(log);
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
         #region GetDiscTypeFromProfile
 
         [Theory]
