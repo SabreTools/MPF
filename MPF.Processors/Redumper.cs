@@ -61,20 +61,27 @@ namespace MPF.Processors
             }
 #endif
 
-            // Use the book type, if possible
-            if (GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out recordable))
-                return bookType;
+            // Get the detected type from book type
+            GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out bool bookTypeRecordable);
 
-            // Use the profile, if possible
+            // Get the detected type from disc profile
+            PhysicalMediaType? discProfileType = null;
+            bool discProfileRecordable = false;
             if (GetDiscProfile($"{basePath}.log", out string? discProfile))
-            {
-                var profileDiscType = GetDiscTypeFromProfile(discProfile, out recordable);
-                if (profileDiscType is not null)
-                    return profileDiscType;
-            }
+                discProfileType = GetDiscTypeFromProfile(discProfile, out discProfileRecordable);
 
-            // Use the disc type, if possible
-            if (GetDiscType($"{basePath}.log", out PhysicalMediaType? discType, out recordable))
+            // Get the detected type from arguments or generic disc type
+            GetDiscType($"{basePath}.log", out PhysicalMediaType? discType, out bool discTypeRecordable);
+
+            // If any of the types are found to be recordable, mark as recordable
+            recordable = bookTypeRecordable || discProfileRecordable || discTypeRecordable;
+
+            // Use the types in order of preference
+            if (bookType is not null)
+                return bookType;
+            else if (discProfileType is not null)
+                return discProfileType;
+            else if (discType is not null)
                 return discType;
 
             // The type could not be determined
