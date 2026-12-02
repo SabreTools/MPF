@@ -61,6 +61,10 @@ namespace MPF.Processors
             }
 #endif
 
+            // Use the book type, if possible
+            if (GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out recordable))
+                return bookType;
+
             // Use the profile, if possible
             if (GetDiscProfile($"{basePath}.log", out string? discProfile))
             {
@@ -72,10 +76,6 @@ namespace MPF.Processors
             // Use the disc type, if possible
             if (GetDiscType($"{basePath}.log", out PhysicalMediaType? discType, out recordable))
                 return discType;
-
-            // Use the book type, if possible
-            if (GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out recordable))
-                return bookType;
 
             // The type could not be determined
             return null;

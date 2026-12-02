@@ -60,6 +60,7 @@
 - Remove Game Footage site code usage
 - Set recordable disc tag automatically in some cases
 - Fix erroneous early return from last commit
+- Book type goes first due to log output
 
 ### 3.12.0 (2026-11-23)
 
