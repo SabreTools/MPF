@@ -1,19 +1,16 @@
-﻿<coreWindows:WindowBase x:Class="MPF.UI.Windows.RingCodeGuideWindow"
-                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                        xmlns:controls="clr-namespace:MPF.UI.UserControls"
-                        xmlns:coreWindows="clr-namespace:MPF.UI.Windows"
-                        mc:Ignorable="d"
-                        Title="{DynamicResource RingCodeGuideTitleString}"
-                        Width="500"
-                        WindowStyle="None"
-                        WindowStartupLocation="CenterOwner"
-                        ResizeMode="CanMinimize"
-                        SizeToContent="Height"
-                        AllowsTransparency="True"
-                        Background="Transparent">
+﻿<local:WindowBase x:Class="MPF.UI.Windows.RingCodeGuideWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:local="clr-namespace:MPF.UI.Windows"
+                  xmlns:controls="clr-namespace:MPF.UI.UserControls"
+                  Title="{DynamicResource RingCodeGuideTitleString}"
+                  Width="500"
+                  WindowStyle="None"
+                  WindowStartupLocation="CenterOwner"
+                  ResizeMode="CanMinimize"
+                  SizeToContent="Height"
+                  AllowsTransparency="True"
+                  Background="Transparent">
 
     <Border CornerRadius="8"
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
@@ -242,4 +239,4 @@
             </TabControl>
         </StackPanel>
     </Border>
-</coreWindows:WindowBase>
+</local:WindowBase>

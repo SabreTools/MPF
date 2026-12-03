@@ -1,20 +1,17 @@
-﻿<coreWindows:WindowBase x:Class="MPF.UI.Windows.CheckDumpWindow"
-                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                        xmlns:core="clr-namespace:MPF.UI"
-                        xmlns:coreWindows="clr-namespace:MPF.UI.Windows"
-                        xmlns:viewModels="clr-namespace:MPF.Frontend.ViewModels;assembly=MPF.Frontend"
-                        mc:Ignorable="d"
-                        Title="{DynamicResource CheckDumpTitleString}"
-                        Width="600"
-                        WindowStyle="None"
-                        WindowStartupLocation="CenterOwner"
-                        ResizeMode="CanMinimize"
-                        SizeToContent="Height"
-                        AllowsTransparency="True"
-                        Background="Transparent">
+﻿<local:WindowBase x:Class="MPF.UI.Windows.CheckDumpWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:local="clr-namespace:MPF.UI.Windows"
+                  xmlns:core="clr-namespace:MPF.UI"
+                  xmlns:viewModels="clr-namespace:MPF.Frontend.ViewModels;assembly=MPF.Frontend"
+                  Title="{DynamicResource CheckDumpTitleString}"
+                  Width="600"
+                  WindowStyle="None"
+                  WindowStartupLocation="CenterOwner"
+                  ResizeMode="CanMinimize"
+                  SizeToContent="Height"
+                  AllowsTransparency="True"
+                  Background="Transparent">
 
     <Window.DataContext>
         <viewModels:CheckDumpViewModel/>
@@ -284,4 +281,4 @@
             </GroupBox>
         </StackPanel>
     </Border>
-</coreWindows:WindowBase>
+</local:WindowBase>

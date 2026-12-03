@@ -67,6 +67,7 @@
 - Add Kreon-specific disc type detection
 - Set minimum size for main windows
 - Use grid instead of stack panel
+- Normalize namespaces across XAML documents
 
 ### 3.12.0 (2026-11-23)
 

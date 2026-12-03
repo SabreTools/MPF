@@ -1,8 +1,7 @@
 <local:WindowBase xmlns="https://github.com/avaloniaui"
                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                  xmlns:core="clr-namespace:MPF.Avalonia"
+                  xmlns:core="using:MPF.Avalonia"
                   xmlns:local="using:MPF.Avalonia.Windows"
-                  xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.OptionsWindow"
                   Width="540"
                   MinHeight="0"
@@ -11,7 +10,7 @@
                   CanResize="False"
                   Title="{Binding Path=Title, Mode=OneWay}">
     <local:WindowBase.Resources>
-        <converters:ElementConverter x:Key="ElementConverter" />
+        <core:ElementConverter x:Key="ElementConverter" />
     </local:WindowBase.Resources>
     <local:WindowBase.Styles>
         <Style Selector="Slider.default-speed-slider">

@@ -1,10 +1,8 @@
 ﻿<local:WindowBase xmlns="https://github.com/avaloniaui"
                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                   xmlns:local="using:MPF.Avalonia.Windows"
-                  xmlns:converters="using:MPF.Avalonia"
+                  xmlns:core="using:MPF.Avalonia"
                   xmlns:controls="using:MPF.Avalonia.UserControls"
-                  xmlns:primitives="clr-namespace:Avalonia.Controls.Primitives;assembly=Avalonia.Controls"
-                  xmlns:viewModels="using:MPF.Frontend.ViewModels;assembly=MPF.Frontend"
                   x:Class="MPF.Avalonia.Windows.MainWindow"
                   MinWidth="612"
                   Width="612"
@@ -15,7 +13,7 @@
                   SystemDecorations="None"
                   Title="{DynamicResource AppTitleString}">
     <local:WindowBase.Resources>
-        <converters:ElementConverter x:Key="ElementConverter" />
+        <core:ElementConverter x:Key="ElementConverter" />
     </local:WindowBase.Resources>
 
     <local:WindowBase.Styles>
