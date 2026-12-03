@@ -5,9 +5,10 @@
                   xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.MediaInformationWindow"
                   MinWidth="600"
-                  Width="650"
+                  MaxWidth="800"
                   MinHeight="600"
-                  Height="650"
+                  MaxHeight="775"
+                  SizeToContent="Height"
                   CanResize="True"
                   Title="{DynamicResource MediaInformationTitleString}">
     <local:WindowBase.Resources>
@@ -16,7 +17,8 @@
 
     <Border Padding="6,0,6,3">
         <Grid RowDefinitions="*,Auto"
-              RowSpacing="6">
+              RowSpacing="6"
+              MaxHeight="750">
             <TabControl HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch">
 
@@ -30,7 +32,8 @@
                     </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch">
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
                             <Border Padding="8,5"
@@ -138,10 +141,11 @@
                     </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch">
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
-
+                            
                             <!-- Protection -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
@@ -250,7 +254,8 @@
                     </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch">
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
 
@@ -371,7 +376,8 @@
                     </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch">
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
                             <Border Padding="8,5"
@@ -504,7 +510,8 @@
                     </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch">
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <Border Padding="8,5"
                                 BorderThickness="1"
                                 BorderBrush="{DynamicResource PanelBorderBrush}"
