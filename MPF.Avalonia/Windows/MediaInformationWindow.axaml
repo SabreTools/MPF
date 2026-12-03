@@ -4,12 +4,10 @@
                   xmlns:controls="using:MPF.Avalonia.UserControls"
                   xmlns:converters="using:MPF.Avalonia"
                   x:Class="MPF.Avalonia.Windows.MediaInformationWindow"
-                  MinWidth="600"
-                  MaxWidth="800"
-                  MinHeight="600"
+                  Width="750"
                   MaxHeight="775"
                   SizeToContent="Height"
-                  CanResize="True"
+                  CanResize="False"
                   Title="{DynamicResource MediaInformationTitleString}">
     <local:WindowBase.Resources>
         <converters:ElementConverter x:Key="ElementConverter" />
