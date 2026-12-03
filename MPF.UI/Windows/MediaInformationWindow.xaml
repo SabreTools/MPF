@@ -14,7 +14,7 @@
                         MaxHeight="775"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
-                        ResizeMode="CanResize"
+                        ResizeMode="CanResizeWithGrip"
                         SizeToContent="Height"
                         AllowsTransparency="True"
                         Background="Transparent">
