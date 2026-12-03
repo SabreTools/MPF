@@ -163,6 +163,7 @@ namespace MPF.Frontend.Tools
             info.DiscIdentifiers.Version ??= string.Empty;
             info.DumpMetadata.Comments ??= string.Empty;
             info.DumpMetadata.Contents ??= string.Empty;
+            info.DumpMetadata.Protection ??= string.Empty;
 
             // Ensure that the layerbreaks array is no longer than expected
             NormalizeLayerbreakArray(info);

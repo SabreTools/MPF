@@ -61,8 +61,8 @@ namespace MPF.Processors
             }
 #endif
 
-            // Get the detected type from OmniDrive
-            PhysicalMediaType? omniDriveType = GetDiscTypeFromOmniDrive($"{basePath}.log");
+            // Get the detected type from CFW
+            PhysicalMediaType? cfwDriveType = GetDiscTypeFromCFW($"{basePath}.log");
 
             // Get the detected type from book type
             GetBookType($"{basePath}.log", out PhysicalMediaType? bookType, out bool bookTypeRecordable);
@@ -80,8 +80,8 @@ namespace MPF.Processors
             recordable = bookTypeRecordable || discProfileRecordable || discTypeRecordable;
 
             // Use the types in order of preference
-            if (omniDriveType is not null)
-                return omniDriveType;
+            if (cfwDriveType is not null)
+                return cfwDriveType;
             else if (bookType is not null)
                 return bookType;
             else if (discProfileType is not null)
@@ -1135,11 +1135,11 @@ namespace MPF.Processors
         }
 
         /// <summary>
-        /// Get reported OmniDrive disc type, if possible
+        /// Get reported CFW disc type, if possible
         /// </summary>
         /// <param name="log">Log file location</param>
         /// <returns>Disc type if found, false otherwise</returns>
-        internal static PhysicalMediaType? GetDiscTypeFromOmniDrive(string log)
+        internal static PhysicalMediaType? GetDiscTypeFromCFW(string log)
         {
             // If the file doesn't exist, we can't get the info
             if (string.IsNullOrEmpty(log))
@@ -1153,7 +1153,12 @@ namespace MPF.Processors
                 var line = sr.ReadLine()?.TrimEnd();
                 while (line is not null)
                 {
+                    // OmniDrive
                     if (line.StartsWith("omnidrive: XGD detected"))
+                        return PhysicalMediaType.XGD;
+
+                    // Kreon
+                    else if (line.StartsWith("kreon: XGD detected"))
                         return PhysicalMediaType.XGD;
 
                     line = sr.ReadLine()?.TrimEnd();

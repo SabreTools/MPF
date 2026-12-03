@@ -64,6 +64,7 @@
 - Recordable is fickle, so try all of them
 - Remove "OMIT LINE" statement for protection scans
 - Add OmniDrive-specifc disc type detection
+- Add Kreon-specific disc type detection
 
 ### 3.12.0 (2026-11-23)
 
