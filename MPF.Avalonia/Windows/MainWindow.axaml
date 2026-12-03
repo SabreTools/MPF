@@ -8,6 +8,7 @@
                   x:Class="MPF.Avalonia.Windows.MainWindow"
                   MinWidth="612"
                   Width="612"
+                  MinHeight="480"
                   WindowStartupLocation="CenterScreen"
                   SizeToContent="Height"
                   CanResize="True"

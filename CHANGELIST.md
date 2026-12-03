@@ -66,6 +66,7 @@
 - Add OmniDrive-specifc disc type detection
 - Add Kreon-specific disc type detection
 - Attempt resizable media information windows
+- More tweaks to resizability
 
 ### 3.12.0 (2026-11-23)
 
