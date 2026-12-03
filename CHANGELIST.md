@@ -66,6 +66,7 @@
 - Add OmniDrive-specifc disc type detection
 - Add Kreon-specific disc type detection
 - Set minimum size for main windows
+- Use grid instead of stack panel
 
 ### 3.12.0 (2026-11-23)
 

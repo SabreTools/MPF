@@ -26,9 +26,16 @@
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
             BorderBrush="Gray"
             BorderThickness="2">
-        <StackPanel Orientation="Vertical"
-                    MaxHeight="750">
-            <Grid Margin="0,2,0,0">
+        <Grid MaxHeight="750">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Grid Grid.Row="0"
+                  Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
                     <ColumnDefinition Width="115"/>
@@ -104,7 +111,9 @@
                 </Grid>
             </Grid>
 
-            <TabControl Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+            <!-- Tab Content -->
+            <TabControl Grid.Row="1"
+                        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                         Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
                         Style="{DynamicResource CustomTabControlStyle}">
 
@@ -868,7 +877,8 @@
             </TabControl>
 
             <!-- Accept / Cancel -->
-            <GroupBox Margin="5,5,5,5"
+            <GroupBox Grid.Row="2"
+                      Margin="5,5,5,5"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch">
                 <GroupBox.Template>
@@ -905,6 +915,6 @@
                             Click="OnRingCodeGuideClick"/>
                 </UniformGrid>
             </GroupBox>
-        </StackPanel>
+        </Grid>
     </Border>
 </coreWindows:WindowBase>
