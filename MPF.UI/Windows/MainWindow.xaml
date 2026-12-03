@@ -11,6 +11,7 @@
                         Title="{DynamicResource AppTitleString}"
                         MinWidth="600"
                         Width="600"
+                        MinHeight="480"
                         WindowStyle="None"
                         WindowStartupLocation="CenterScreen"
                         ResizeMode="CanResize"
