@@ -9,13 +9,12 @@
                         mc:Ignorable="d"
                         Title="{DynamicResource MediaInformationTitleString}"
                         MinWidth="600"
-                        MaxWidth="800"
+                        Width="650"
                         MinHeight="600"
-                        MaxHeight="775"
+                        Height="650"
                         WindowStyle="None"
                         WindowStartupLocation="CenterOwner"
                         ResizeMode="CanResize"
-                        SizeToContent="Height"
                         AllowsTransparency="True"
                         Background="Transparent">
 
@@ -28,8 +27,7 @@
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
             BorderBrush="Gray"
             BorderThickness="2">
-        <StackPanel Orientation="Vertical"
-                    MaxHeight="750">
+        <StackPanel Orientation="Vertical">
             <Grid Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
@@ -116,8 +114,7 @@
                     <ScrollViewer CanContentScroll="False"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="650">
+                                  VerticalAlignment="Stretch">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource CommonMediaInfoGroupBoxString}"
                                       Margin="5"
@@ -301,8 +298,7 @@
                     <ScrollViewer CanContentScroll="False"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="650">
+                                  VerticalAlignment="Stretch">
                         <StackPanel Orientation="Vertical">
 
                             <!-- Protection -->
@@ -443,8 +439,7 @@
                     <ScrollViewer CanContentScroll="False"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="650">
+                                  VerticalAlignment="Stretch">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource PhysicalIdentifiersGroupBoxString}"
                                       Margin="5"
@@ -559,8 +554,7 @@
                     <ScrollViewer CanContentScroll="False"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="650">
+                                  VerticalAlignment="Stretch">
                         <StackPanel Orientation="Vertical">
                             <GroupBox Header="{DynamicResource Layer0InfoGroupBoxString}"
                                       Margin="5"
@@ -688,8 +682,7 @@
                     <ScrollViewer CanContentScroll="False"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  MaxHeight="650">
+                                  VerticalAlignment="Stretch">
                         <GroupBox Margin="5"
                                   Padding="5"
                                   BorderThickness="1"
