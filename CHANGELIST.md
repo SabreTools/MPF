@@ -70,6 +70,7 @@
 - Normalize namespaces across XAML documents
 - Add comments to media info window XAML
 - Add comments to options window XAML
+- Use grid instead of stack panel
 
 ### 3.12.0 (2026-11-23)
 

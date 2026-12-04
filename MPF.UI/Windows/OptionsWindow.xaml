@@ -4,7 +4,7 @@
                   xmlns:local="clr-namespace:MPF.UI.Windows"
                   xmlns:core="clr-namespace:MPF.UI"
                   xmlns:viewModels="clr-namespace:MPF.Frontend.ViewModels;assembly=MPF.Frontend"
-                  Width="515.132"
+                  Width="540"
                   WindowStyle="None"
                   WindowStartupLocation="CenterOwner"
                   ResizeMode="CanMinimize"
@@ -23,10 +23,16 @@
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
             BorderBrush="Gray"
             BorderThickness="2">
-        <StackPanel Orientation="Vertical">
+        <Grid Orientation="Vertical">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
             <!-- Title Bar -->
-            <Grid Margin="0,2,0,0">
+            <Grid Grid.Row="0"
+                  Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
                     <ColumnDefinition Width="115"/>
@@ -103,7 +109,8 @@
             </Grid>
 
             <!-- Tab Content -->
-            <TabControl Margin="5,5,5,5"
+            <TabControl Grid.Row="1"
+                        Margin="5,5,5,5"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
                         Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
@@ -882,7 +889,8 @@
             </TabControl>
 
             <!-- Accept / Cancel -->
-            <GroupBox Margin="5,5,5,5"
+            <GroupBox Grid.Row="2"
+                      Margin="5,5,5,5"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch">
                 <GroupBox.Template>
@@ -916,6 +924,6 @@
                     <Label/>
                 </UniformGrid>
             </GroupBox>
-        </StackPanel>
+            </StackPanel>
     </Border>
 </local:WindowBase>
