@@ -120,7 +120,7 @@
                 <!-- General Tab -->
                 <TabItem Header="{DynamicResource GeneralTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel>
+                    <StackPanel Orientation="Vertical">
 
                         <!-- User Interface -->
                         <GroupBox Margin="5,5,5,5"
@@ -381,7 +381,7 @@
                 <!-- Dumping Tab -->
                 <TabItem Header="{DynamicResource DumpingTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel>
+                    <StackPanel Orientation="Vertical">
 
                         <!-- Dumping -->
                         <GroupBox Margin="5,5,5,5"
@@ -596,7 +596,7 @@
                 <!-- Programs Tab -->
                 <TabItem Header="{DynamicResource ProgramsTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel>
+                    <StackPanel Orientation="Vertical">
 
                         <!-- Aaru -->
                         <GroupBox Margin="5,5,5,5"
@@ -850,7 +850,7 @@
                 <!-- Internet Access Tab -->
                 <TabItem Header="{DynamicResource InternetAccessTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel>
+                    <StackPanel Orientation="Vertical">
 
                         <!-- Retrieval -->
                         <GroupBox Margin="5,5,5,5"
