@@ -56,7 +56,10 @@
                                    FontWeight="Bold"
                                    Margin="0,0,0,2" />
                     </TabItem.Header>
-                    <ScrollViewer>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Margin="0"
                                     Spacing="4">
 
@@ -191,7 +194,10 @@
                                    FontWeight="Bold"
                                    Margin="0,0,0,2" />
                     </TabItem.Header>
-                    <ScrollViewer>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
 
                         <!-- Paths -->
                         <Border Background="{DynamicResource PanelBackgroundBrush}"
@@ -329,7 +335,10 @@
                                    FontWeight="Bold"
                                    Margin="0,0,0,2" />
                     </TabItem.Header>
-                    <ScrollViewer>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Margin="0"
                                     Spacing="4">
 
@@ -567,7 +576,10 @@
                                    FontWeight="Bold"
                                    Margin="0,0,0,2" />
                     </TabItem.Header>
-                    <ScrollViewer>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Margin="0"
                                     Spacing="4">
 
@@ -874,7 +886,10 @@
                                    FontWeight="Bold"
                                    Margin="0,0,0,2" />
                     </TabItem.Header>
-                    <ScrollViewer>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
                         <StackPanel Margin="0"
                                     Spacing="4">
 
