@@ -40,7 +40,7 @@
     </local:WindowBase.Styles>
 
     <Border Padding="6,0,6,3">
-        <Grid RowDefinitions="Auto,Auto"
+        <Grid RowDefinitions="*,Auto"
               RowSpacing="3">
 
             <!-- Tab Content -->
