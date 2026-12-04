@@ -253,142 +253,146 @@
                                   MaxHeight="650">
 
                         <!-- Paths -->
-                        <Grid Margin="5,5,5,5">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="2.0*"/>
-                                <ColumnDefinition Width="3.0*"/>
-                                <ColumnDefinition Width="0.3*"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                            </Grid.RowDefinitions>
+                        <GroupBox Margin="5,5,5,5"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch">
+                            <Grid Margin="5,5,5,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2.0*"/>
+                                    <ColumnDefinition Width="3.0*"/>
+                                    <ColumnDefinition Width="0.3*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
 
-                            <Label Grid.Row="0"
-                                   Grid.Column="0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Content="{DynamicResource AaruPathLabelString}"/>
-                            <TextBox x:Name="AaruPathTextBox"
-                                     Grid.Row="0"
-                                     Grid.Column="1"
-                                     Height="22"
-                                     HorizontalAlignment="Stretch"
-                                     Text="{Binding AaruPath}"
-                                     VerticalContentAlignment="Center"/>
-                            <Button x:Name="AaruPathButton"
-                                    Grid.Row="0"
-                                    Grid.Column="2"
-                                    Content="..."
-                                    Click="BrowseForAaruPathClick"
-                                    Height="22"
-                                    Width="22"
-                                    Style="{DynamicResource CustomButtonStyle}"/>
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Content="{DynamicResource AaruPathLabelString}"/>
+                                <TextBox x:Name="AaruPathTextBox"
+                                         Grid.Row="0"
+                                         Grid.Column="1"
+                                         Height="22"
+                                         HorizontalAlignment="Stretch"
+                                         Text="{Binding AaruPath}"
+                                         VerticalContentAlignment="Center"/>
+                                <Button x:Name="AaruPathButton"
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Content="..."
+                                        Click="BrowseForAaruPathClick"
+                                        Height="22"
+                                        Width="22"
+                                        Style="{DynamicResource CustomButtonStyle}"/>
 
-                            <Label Grid.Row="1"
-                                   Grid.Column="0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Content="{DynamicResource DiscImageCreatorPathLabelString}"/>
-                            <TextBox x:Name="DiscImageCreatorPathTextBox"
-                                     Grid.Row="1"
-                                     Grid.Column="1"
-                                     Height="22"
-                                     HorizontalAlignment="Stretch"
-                                     Text="{Binding DiscImageCreatorPath}"
-                                     VerticalContentAlignment="Center"/>
-                            <Button x:Name="DiscImageCreatorPathButton"
-                                    Grid.Row="1"
-                                    Grid.Column="2"
-                                    Content="..."
-                                    Click="BrowseForDiscImageCreatorPathClick"
-                                    Height="22"
-                                    Width="22"
-                                    Style="{DynamicResource CustomButtonStyle}"/>
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Content="{DynamicResource DiscImageCreatorPathLabelString}"/>
+                                <TextBox x:Name="DiscImageCreatorPathTextBox"
+                                         Grid.Row="1"
+                                         Grid.Column="1"
+                                         Height="22"
+                                         HorizontalAlignment="Stretch"
+                                         Text="{Binding DiscImageCreatorPath}"
+                                         VerticalContentAlignment="Center"/>
+                                <Button x:Name="DiscImageCreatorPathButton"
+                                        Grid.Row="1"
+                                        Grid.Column="2"
+                                        Content="..."
+                                        Click="BrowseForDiscImageCreatorPathClick"
+                                        Height="22"
+                                        Width="22"
+                                        Style="{DynamicResource CustomButtonStyle}"/>
 
-                            <Label Grid.Row="2"
-                                   Grid.Column="0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Content="{DynamicResource DreamdumpPathLabelString}"/>
-                            <TextBox x:Name="DreamdumpPathTextBox"
-                                     Grid.Row="2"
-                                     Grid.Column="1"
-                                     Height="22"
-                                     HorizontalAlignment="Stretch"
-                                     Text="{Binding DreamdumpPath}"
-                                     VerticalContentAlignment="Center"/>
-                            <Button x:Name="DreamdumpPathButton"
-                                    Grid.Row="2"
-                                    Grid.Column="2"
-                                    Content="..."
-                                    Click="BrowseForDreamdumpPathClick"
-                                    Height="22"
-                                    Width="22"
-                                    Style="{DynamicResource CustomButtonStyle}"/>
+                                <Label Grid.Row="2"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Content="{DynamicResource DreamdumpPathLabelString}"/>
+                                <TextBox x:Name="DreamdumpPathTextBox"
+                                         Grid.Row="2"
+                                         Grid.Column="1"
+                                         Height="22"
+                                         HorizontalAlignment="Stretch"
+                                         Text="{Binding DreamdumpPath}"
+                                         VerticalContentAlignment="Center"/>
+                                <Button x:Name="DreamdumpPathButton"
+                                        Grid.Row="2"
+                                        Grid.Column="2"
+                                        Content="..."
+                                        Click="BrowseForDreamdumpPathClick"
+                                        Height="22"
+                                        Width="22"
+                                        Style="{DynamicResource CustomButtonStyle}"/>
 
-                            <Label Grid.Row="3"
-                                   Grid.Column="0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Content="{DynamicResource RedumperPathLabelString}"/>
-                            <TextBox x:Name="RedumperPathTextBox"
-                                     Grid.Row="3"
-                                     Grid.Column="1"
-                                     Height="22"
-                                     HorizontalAlignment="Stretch"
-                                     Text="{Binding RedumperPath}"
-                                     VerticalContentAlignment="Center"/>
-                            <Button x:Name="RedumperPathButton"
-                                    Grid.Row="3"
-                                    Grid.Column="2"
-                                    Content="..."
-                                    Click="BrowseForRedumperPathClick"
-                                    Height="22"
-                                    Width="22"
-                                    Style="{DynamicResource CustomButtonStyle}"/>
+                                <Label Grid.Row="3"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Content="{DynamicResource RedumperPathLabelString}"/>
+                                <TextBox x:Name="RedumperPathTextBox"
+                                         Grid.Row="3"
+                                         Grid.Column="1"
+                                         Height="22"
+                                         HorizontalAlignment="Stretch"
+                                         Text="{Binding RedumperPath}"
+                                         VerticalContentAlignment="Center"/>
+                                <Button x:Name="RedumperPathButton"
+                                        Grid.Row="3"
+                                        Grid.Column="2"
+                                        Content="..."
+                                        Click="BrowseForRedumperPathClick"
+                                        Height="22"
+                                        Width="22"
+                                        Style="{DynamicResource CustomButtonStyle}"/>
 
-                            <Label Grid.Row="4"
-                                   Grid.Column="0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Content="{DynamicResource DefaultDumpingProgramLabelString}"/>
-                            <ComboBox x:Name="InternalProgramComboBox"
-                                      Grid.Row="4"
-                                      Grid.Column="1"
-                                      Height="22"
-                                      HorizontalAlignment="Stretch"
-                                      ItemsSource="{Binding AvailableInternalPrograms}"
-                                      SelectedItem="{Binding InternalProgram, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                      Style="{DynamicResource CustomComboBoxStyle}"/>
+                                <Label Grid.Row="4"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Content="{DynamicResource DefaultDumpingProgramLabelString}"/>
+                                <ComboBox x:Name="InternalProgramComboBox"
+                                          Grid.Row="4"
+                                          Grid.Column="1"
+                                          Height="22"
+                                          HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding AvailableInternalPrograms}"
+                                          SelectedItem="{Binding InternalProgram, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                          Style="{DynamicResource CustomComboBoxStyle}"/>
 
-                            <Label Grid.Row="5"
-                                   Grid.Column="0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Content="{DynamicResource DefaultOutputPathLabelString}"
-                                   ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
-                            <TextBox x:Name="DefaultOutputPathTextBox"
-                                     Grid.Row="5"
-                                     Grid.Column="1"
-                                     Height="22"
-                                     HorizontalAlignment="Stretch"
-                                     Text="{Binding DefaultOutputPath}"
-                                     VerticalContentAlignment="Center"
-                                     ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
-                            <Button x:Name="DefaultOutputPathButton"
-                                    Grid.Row="5"
-                                    Grid.Column="2"
-                                    Content="..."
-                                    Click="BrowseForDefaultOutputPathClick"
-                                    Height="22"
-                                    Width="22"
-                                    Style="{DynamicResource CustomButtonStyle}"/>
-                        </Grid>
+                                <Label Grid.Row="5"
+                                       Grid.Column="0"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Content="{DynamicResource DefaultOutputPathLabelString}"
+                                       ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
+                                <TextBox x:Name="DefaultOutputPathTextBox"
+                                         Grid.Row="5"
+                                         Grid.Column="1"
+                                         Height="22"
+                                         HorizontalAlignment="Stretch"
+                                         Text="{Binding DefaultOutputPath}"
+                                         VerticalContentAlignment="Center"
+                                         ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
+                                <Button x:Name="DefaultOutputPathButton"
+                                        Grid.Row="5"
+                                        Grid.Column="2"
+                                        Content="..."
+                                        Click="BrowseForDefaultOutputPathClick"
+                                        Height="22"
+                                        Width="22"
+                                        Style="{DynamicResource CustomButtonStyle}"/>
+                            </Grid>
+                        </GroupBox>
                     </ScrollViewer>
                 </TabItem>
 
