@@ -1,8 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="using:MPF.Avalonia.Controls"
              xmlns:fluent="using:Avalonia.Themes.Fluent"
-             xmlns:windows="using:MPF.Avalonia.Windows"
              x:Class="MPF.Avalonia.App"
              RequestedThemeVariant="Light">
     <Application.Styles>

@@ -1,7 +1,7 @@
-﻿<Window x:Class="WPFCustomMessageBox.CustomMessageBoxWindow"
-        x:ClassModifier="internal"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WPFCustomMessageBox.CustomMessageBoxWindow"
+        x:ClassModifier="internal"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
         ResizeMode="NoResize"
@@ -25,7 +25,7 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0"
-                    Margin="0,2,0,0">
+                  Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
                     <ColumnDefinition Width="115"/>
@@ -36,48 +36,48 @@
                 </Grid.ColumnDefinitions>
 
                 <Image Grid.Column="0"
-                        Source="/Images/Icon.ico"
-                        Height="20"
-                        Width="20"
-                        Margin="1"
-                        MouseDown="TitleMouseDown"/>
+                       Source="/Images/Icon.ico"
+                       Height="20"
+                       Width="20"
+                       Margin="1"
+                       MouseDown="TitleMouseDown"/>
                 <Label Grid.Column="1"
-                        Grid.ColumnSpan="4"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center"
-                        MouseDown="TitleMouseDown"
-                        Content="{Binding Path=Title,RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                       Grid.ColumnSpan="4"
+                       HorizontalAlignment="Stretch"
+                       HorizontalContentAlignment="Center"
+                       MouseDown="TitleMouseDown"
+                       Content="{Binding Path=Title,RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
             </Grid>
 
             <!-- Make the window width fit the title by embedding the title invisibly  -->
             <TextBlock Text="{Binding Path=Title,RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
                        Visibility="Hidden"
-                    Height="0"
-                    Margin="50 0 0 0"/>
+                       Height="0"
+                       Margin="50 0 0 0"/>
 
             <Grid Grid.Row="1"
-                    Background="{DynamicResource CustomMessageBox.Static.Background}"
-                    MinHeight="69">
+                  Background="{DynamicResource CustomMessageBox.Static.Background}"
+                  MinHeight="69">
                 <DockPanel>
                     <Image Name="Image_MessageBox"
-                            Width="32"
-                            Height="32"
-                            HorizontalAlignment="Left"
-                            DockPanel.Dock="Left"
-                            Margin="30,0,0,0"
-                            Visibility="Collapsed"/>
+                           Width="32"
+                           Height="32"
+                           HorizontalAlignment="Left"
+                           DockPanel.Dock="Left"
+                           Margin="30,0,0,0"
+                           Visibility="Collapsed"/>
                     <TextBlock Name="TextBlock_Message"
-                            TextWrapping="Wrap"
-                            MaxWidth="500"
-                            Width="Auto"
+                               TextWrapping="Wrap"
+                               MaxWidth="500"
+                               Width="Auto"
                                VerticalAlignment="Center"
-                            Margin="12,20,41,15"/>
+                               Margin="12,20,41,15"/>
                 </DockPanel>
             </Grid>
 
             <Grid Grid.Row="2"
-                    Background="{DynamicResource CustomMessageBox.Static.Background}"
-                    MinHeight="49">
+                  Background="{DynamicResource CustomMessageBox.Static.Background}"
+                  MinHeight="49">
                 <DockPanel Margin="5,0">
 
                     <!-- Cancel Button -->
@@ -93,8 +93,8 @@
                             Click="Button_Cancel_Click"
                             Style="{DynamicResource CustomButtonStyle}">
                         <Label Name="Label_Cancel"
-                                Padding="0"
-                                Margin="10,0">_Cancel</Label>
+                               Padding="0"
+                               Margin="10,0">_Cancel</Label>
                     </Button>
                     <!-- End Cancel Button -->
 
@@ -110,8 +110,8 @@
                             Click="Button_No_Click"
                             Style="{DynamicResource CustomButtonStyle}">
                         <Label Name="Label_No"
-                                Padding="0"
-                                Margin="10,0">_No</Label>
+                               Padding="0"
+                               Margin="10,0">_No</Label>
                     </Button>
                     <!-- End No Button -->
 
@@ -127,8 +127,8 @@
                             Click="Button_Yes_Click"
                             Style="{DynamicResource CustomButtonStyle}">
                         <Label Name="Label_Yes"
-                                Padding="0"
-                                Margin="10,0">_Yes</Label>
+                               Padding="0"
+                               Margin="10,0">_Yes</Label>
                     </Button>
                     <!-- End Yes Button -->
 
@@ -142,8 +142,8 @@
                             Click="Button_OK_Click"
                             Style="{DynamicResource CustomButtonStyle}">
                         <Label Name="Label_Ok"
-                                Padding="0"
-                                Margin="10,0">_OK</Label>
+                               Padding="0"
+                               Margin="10,0">_OK</Label>
                     </Button>
                     <!-- End OK Button -->
 

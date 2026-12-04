@@ -72,6 +72,7 @@
 - Add comments to options window XAML
 - Use grid instead of stack panel
 - Normalize stack panels in WPF options window
+- Normalize XAML namespace declarations
 
 ### 3.12.0 (2026-11-23)
 
