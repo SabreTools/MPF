@@ -77,6 +77,9 @@
 - Make window sizes more consistent between UI frameworks
 - Add scroll infrastructure to WPF options window
 - Make scrollers in Avalonio options window more consistent
+- Put paths in a group box in WPF options window
+- Publish applications as trimmed
+- Avalonia and WPF can't be trimmed yet
 - Align MPF.CLI help text and man page (gmipf)
 
 ### 3.12.0 (2026-11-23)
