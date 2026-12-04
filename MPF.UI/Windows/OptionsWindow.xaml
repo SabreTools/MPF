@@ -122,771 +122,801 @@
                 <!-- General Tab -->
                 <TabItem Header="{DynamicResource GeneralTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel Orientation="Vertical">
-
-                        <!-- User Interface -->
-                        <GroupBox Margin="5,5,5,5"
+                    <ScrollViewer CanContentScroll="False"
+                                  VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  Header="{DynamicResource UserInterfaceGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="3">
+                                  MaxHeight="650">
+                        <StackPanel Orientation="Vertical">
 
-                                <Label VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"
-                                       Content="{DynamicResource ThemeTypeLabelString}"/>
-                                <ComboBox x:Name="ThemeTypeComboBox"
-                                          Grid.Row="4"
-                                          Grid.Column="1"
-                                          Height="22"
-                                          HorizontalAlignment="Stretch"
-                                          ItemsSource="{Binding AvailableThemeTypes}"
-                                          SelectedItem="{Binding ThemeType, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          Style="{DynamicResource CustomComboBoxStyle}"/>
+                            <!-- User Interface -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource UserInterfaceGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="3">
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource CheckForUpdatesCheckBoxString}"
-                                          IsChecked="{Binding CheckForUpdatesOnStartup}"
-                                          ToolTip="Check for updates when the application starts"
-                                          Margin="0,4"/>
+                                    <Label VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"
+                                           Content="{DynamicResource ThemeTypeLabelString}"/>
+                                    <ComboBox x:Name="ThemeTypeComboBox"
+                                              Grid.Row="4"
+                                              Grid.Column="1"
+                                              Height="22"
+                                              HorizontalAlignment="Stretch"
+                                              ItemsSource="{Binding AvailableThemeTypes}"
+                                              SelectedItem="{Binding ThemeType, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              Style="{DynamicResource CustomComboBoxStyle}"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource FastUpdateLabelCheckBoxString}"
-                                          IsChecked="{Binding FastUpdateLabel}"
-                                          ToolTip="Bypasses disc checks to quickly update the output path. Use with caution!"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource CheckForUpdatesCheckBoxString}"
+                                              IsChecked="{Binding CheckForUpdatesOnStartup}"
+                                              ToolTip="Check for updates when the application starts"
+                                              Margin="0,4"/>
 
-                                <Label VerticalAlignment="Center"
-                                       Content="{DynamicResource DefaultUILanguageLabelString}"
-                                       HorizontalAlignment="Right"/>
-                                <ComboBox x:Name="DefaultInterfaceLanguageComboBox"
-                                          Height="22"
-                                          Width="200"
-                                          HorizontalAlignment="Left"
-                                          ItemsSource="{Binding InterfaceLanguages}"
-                                          SelectedItem="{Binding DefaultInterfaceLanguage, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          Style="{DynamicResource CustomComboBoxStyle}"/>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource FastUpdateLabelCheckBoxString}"
+                                              IsChecked="{Binding FastUpdateLabel}"
+                                              ToolTip="Bypasses disc checks to quickly update the output path. Use with caution!"
+                                              Margin="0,4"/>
 
-                        <!-- Detection -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource DetectionGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="2">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource SkipSystemDetectCheckBoxString}"
-                                          IsChecked="{Binding SkipSystemDetection}"
-                                          ToolTip="Disable trying to guess system (may improve performance at startup)"
-                                          Margin="0,4"/>
+                                    <Label VerticalAlignment="Center"
+                                           Content="{DynamicResource DefaultUILanguageLabelString}"
+                                           HorizontalAlignment="Right"/>
+                                    <ComboBox x:Name="DefaultInterfaceLanguageComboBox"
+                                              Height="22"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              ItemsSource="{Binding InterfaceLanguages}"
+                                              SelectedItem="{Binding DefaultInterfaceLanguage, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              Style="{DynamicResource CustomComboBoxStyle}"/>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource NoFixedDrivesCheckBoxString}"
-                                          IsChecked="{Binding IgnoreFixedDrives}"
-                                          ToolTip="Ignore hard drives and other fixed drives"
-                                          Margin="0,4"/>
+                            <!-- Detection -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource DetectionGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="2">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource SkipSystemDetectCheckBoxString}"
+                                              IsChecked="{Binding SkipSystemDetection}"
+                                              ToolTip="Disable trying to guess system (may improve performance at startup)"
+                                              Margin="0,4"/>
 
-                                <Label VerticalAlignment="Center"
-                                       Content="{DynamicResource DefaultSystemLabelString}"
-                                       HorizontalAlignment="Right"/>
-                                <ComboBox x:Name="DefaultSystemComboBox"
-                                          Height="22"
-                                          Width="200"
-                                          HorizontalAlignment="Left"
-                                          ItemsSource="{Binding Systems}"
-                                          SelectedItem="{Binding DefaultSystem, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          SelectedIndex="0"
-                                          Style="{DynamicResource CustomComboBoxStyle}">
-                                    <ComboBox.ItemContainerStyle>
-                                        <Style TargetType="{x:Type ComboBoxItem}">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsHeader}"
-                                                             Value="True">
-                                                    <Setter Property="IsEnabled"
-                                                            Value="False"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </ComboBox.ItemContainerStyle>
-                                </ComboBox>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource NoFixedDrivesCheckBoxString}"
+                                              IsChecked="{Binding IgnoreFixedDrives}"
+                                              ToolTip="Ignore hard drives and other fixed drives"
+                                              Margin="0,4"/>
 
-                        <!-- Logging -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource LoggingGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="1">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource VerboseLoggingCheckBoxString}"
-                                          IsChecked="{Binding VerboseLogging}"
-                                          ToolTip="Display all logging statements"
-                                          Margin="0,4"/>
+                                    <Label VerticalAlignment="Center"
+                                           Content="{DynamicResource DefaultSystemLabelString}"
+                                           HorizontalAlignment="Right"/>
+                                    <ComboBox x:Name="DefaultSystemComboBox"
+                                              Height="22"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              ItemsSource="{Binding Systems}"
+                                              SelectedItem="{Binding DefaultSystem, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              SelectedIndex="0"
+                                              Style="{DynamicResource CustomComboBoxStyle}">
+                                        <ComboBox.ItemContainerStyle>
+                                            <Style TargetType="{x:Type ComboBoxItem}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsHeader}"
+                                                                 Value="True">
+                                                        <Setter Property="IsEnabled"
+                                                                Value="False"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ComboBox.ItemContainerStyle>
+                                    </ComboBox>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource AutoOpenLogCheckBoxString}"
-                                          IsChecked="{Binding OpenLogWindowAtStartup}"
-                                          ToolTip="Open the log panel when the program launches"
-                                          Margin="0,4"/>
-                            </UniformGrid>
-                        </GroupBox>
-                    </StackPanel>
+                            <!-- Logging -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource LoggingGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="1">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource VerboseLoggingCheckBoxString}"
+                                              IsChecked="{Binding VerboseLogging}"
+                                              ToolTip="Display all logging statements"
+                                              Margin="0,4"/>
+
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource AutoOpenLogCheckBoxString}"
+                                              IsChecked="{Binding OpenLogWindowAtStartup}"
+                                              ToolTip="Open the log panel when the program launches"
+                                              Margin="0,4"/>
+                                </UniformGrid>
+                            </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
                 </TabItem>
 
                 <!-- Paths Tab -->
                 <TabItem Header="{DynamicResource PathsTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-
-                    <!-- Paths -->
-                    <Grid Margin="5,5,5,5">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2.0*"/>
-                            <ColumnDefinition Width="3.0*"/>
-                            <ColumnDefinition Width="0.3*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
-
-                        <Label Grid.Row="0"
-                               Grid.Column="0"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Right"
-                               Content="{DynamicResource AaruPathLabelString}"/>
-                        <TextBox x:Name="AaruPathTextBox"
-                                 Grid.Row="0"
-                                 Grid.Column="1"
-                                 Height="22"
-                                 HorizontalAlignment="Stretch"
-                                 Text="{Binding AaruPath}"
-                                 VerticalContentAlignment="Center"/>
-                        <Button x:Name="AaruPathButton"
-                                Grid.Row="0"
-                                Grid.Column="2"
-                                Content="..."
-                                Click="BrowseForAaruPathClick"
-                                Height="22"
-                                Width="22"
-                                Style="{DynamicResource CustomButtonStyle}"/>
-
-                        <Label Grid.Row="1"
-                               Grid.Column="0"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Right"
-                               Content="{DynamicResource DiscImageCreatorPathLabelString}"/>
-                        <TextBox x:Name="DiscImageCreatorPathTextBox"
-                                 Grid.Row="1"
-                                 Grid.Column="1"
-                                 Height="22"
-                                 HorizontalAlignment="Stretch"
-                                 Text="{Binding DiscImageCreatorPath}"
-                                 VerticalContentAlignment="Center"/>
-                        <Button x:Name="DiscImageCreatorPathButton"
-                                Grid.Row="1"
-                                Grid.Column="2"
-                                Content="..."
-                                Click="BrowseForDiscImageCreatorPathClick"
-                                Height="22"
-                                Width="22"
-                                Style="{DynamicResource CustomButtonStyle}"/>
-
-                        <Label Grid.Row="2"
-                               Grid.Column="0"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Right"
-                               Content="{DynamicResource DreamdumpPathLabelString}"/>
-                        <TextBox x:Name="DreamdumpPathTextBox"
-                                 Grid.Row="2"
-                                 Grid.Column="1"
-                                 Height="22"
-                                 HorizontalAlignment="Stretch"
-                                 Text="{Binding DreamdumpPath}"
-                                 VerticalContentAlignment="Center"/>
-                        <Button x:Name="DreamdumpPathButton"
-                                Grid.Row="2"
-                                Grid.Column="2"
-                                Content="..."
-                                Click="BrowseForDreamdumpPathClick"
-                                Height="22"
-                                Width="22"
-                                Style="{DynamicResource CustomButtonStyle}"/>
-
-                        <Label Grid.Row="3"
-                               Grid.Column="0"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Right"
-                               Content="{DynamicResource RedumperPathLabelString}"/>
-                        <TextBox x:Name="RedumperPathTextBox"
-                                 Grid.Row="3"
-                                 Grid.Column="1"
-                                 Height="22"
-                                 HorizontalAlignment="Stretch"
-                                 Text="{Binding RedumperPath}"
-                                 VerticalContentAlignment="Center"/>
-                        <Button x:Name="RedumperPathButton"
-                                Grid.Row="3"
-                                Grid.Column="2"
-                                Content="..."
-                                Click="BrowseForRedumperPathClick"
-                                Height="22"
-                                Width="22"
-                                Style="{DynamicResource CustomButtonStyle}"/>
-
-                        <Label Grid.Row="4"
-                               Grid.Column="0"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Right"
-                               Content="{DynamicResource DefaultDumpingProgramLabelString}"/>
-                        <ComboBox x:Name="InternalProgramComboBox"
-                                  Grid.Row="4"
-                                  Grid.Column="1"
-                                  Height="22"
+                    <ScrollViewer CanContentScroll="False"
+                                  VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
-                                  ItemsSource="{Binding AvailableInternalPrograms}"
-                                  SelectedItem="{Binding InternalProgram, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                  Style="{DynamicResource CustomComboBoxStyle}"/>
+                                  VerticalAlignment="Stretch"
+                                  MaxHeight="650">
 
-                        <Label Grid.Row="5"
-                               Grid.Column="0"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Right"
-                               Content="{DynamicResource DefaultOutputPathLabelString}"
-                               ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
-                        <TextBox x:Name="DefaultOutputPathTextBox"
-                                 Grid.Row="5"
-                                 Grid.Column="1"
-                                 Height="22"
-                                 HorizontalAlignment="Stretch"
-                                 Text="{Binding DefaultOutputPath}"
-                                 VerticalContentAlignment="Center"
-                                 ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
-                        <Button x:Name="DefaultOutputPathButton"
-                                Grid.Row="5"
-                                Grid.Column="2"
-                                Content="..."
-                                Click="BrowseForDefaultOutputPathClick"
-                                Height="22"
-                                Width="22"
-                                Style="{DynamicResource CustomButtonStyle}"/>
-                    </Grid>
+                        <!-- Paths -->
+                        <Grid Margin="5,5,5,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2.0*"/>
+                                <ColumnDefinition Width="3.0*"/>
+                                <ColumnDefinition Width="0.3*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   Content="{DynamicResource AaruPathLabelString}"/>
+                            <TextBox x:Name="AaruPathTextBox"
+                                     Grid.Row="0"
+                                     Grid.Column="1"
+                                     Height="22"
+                                     HorizontalAlignment="Stretch"
+                                     Text="{Binding AaruPath}"
+                                     VerticalContentAlignment="Center"/>
+                            <Button x:Name="AaruPathButton"
+                                    Grid.Row="0"
+                                    Grid.Column="2"
+                                    Content="..."
+                                    Click="BrowseForAaruPathClick"
+                                    Height="22"
+                                    Width="22"
+                                    Style="{DynamicResource CustomButtonStyle}"/>
+
+                            <Label Grid.Row="1"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   Content="{DynamicResource DiscImageCreatorPathLabelString}"/>
+                            <TextBox x:Name="DiscImageCreatorPathTextBox"
+                                     Grid.Row="1"
+                                     Grid.Column="1"
+                                     Height="22"
+                                     HorizontalAlignment="Stretch"
+                                     Text="{Binding DiscImageCreatorPath}"
+                                     VerticalContentAlignment="Center"/>
+                            <Button x:Name="DiscImageCreatorPathButton"
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    Content="..."
+                                    Click="BrowseForDiscImageCreatorPathClick"
+                                    Height="22"
+                                    Width="22"
+                                    Style="{DynamicResource CustomButtonStyle}"/>
+
+                            <Label Grid.Row="2"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   Content="{DynamicResource DreamdumpPathLabelString}"/>
+                            <TextBox x:Name="DreamdumpPathTextBox"
+                                     Grid.Row="2"
+                                     Grid.Column="1"
+                                     Height="22"
+                                     HorizontalAlignment="Stretch"
+                                     Text="{Binding DreamdumpPath}"
+                                     VerticalContentAlignment="Center"/>
+                            <Button x:Name="DreamdumpPathButton"
+                                    Grid.Row="2"
+                                    Grid.Column="2"
+                                    Content="..."
+                                    Click="BrowseForDreamdumpPathClick"
+                                    Height="22"
+                                    Width="22"
+                                    Style="{DynamicResource CustomButtonStyle}"/>
+
+                            <Label Grid.Row="3"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   Content="{DynamicResource RedumperPathLabelString}"/>
+                            <TextBox x:Name="RedumperPathTextBox"
+                                     Grid.Row="3"
+                                     Grid.Column="1"
+                                     Height="22"
+                                     HorizontalAlignment="Stretch"
+                                     Text="{Binding RedumperPath}"
+                                     VerticalContentAlignment="Center"/>
+                            <Button x:Name="RedumperPathButton"
+                                    Grid.Row="3"
+                                    Grid.Column="2"
+                                    Content="..."
+                                    Click="BrowseForRedumperPathClick"
+                                    Height="22"
+                                    Width="22"
+                                    Style="{DynamicResource CustomButtonStyle}"/>
+
+                            <Label Grid.Row="4"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   Content="{DynamicResource DefaultDumpingProgramLabelString}"/>
+                            <ComboBox x:Name="InternalProgramComboBox"
+                                      Grid.Row="4"
+                                      Grid.Column="1"
+                                      Height="22"
+                                      HorizontalAlignment="Stretch"
+                                      ItemsSource="{Binding AvailableInternalPrograms}"
+                                      SelectedItem="{Binding InternalProgram, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                      Style="{DynamicResource CustomComboBoxStyle}"/>
+
+                            <Label Grid.Row="5"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   Content="{DynamicResource DefaultOutputPathLabelString}"
+                                   ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
+                            <TextBox x:Name="DefaultOutputPathTextBox"
+                                     Grid.Row="5"
+                                     Grid.Column="1"
+                                     Height="22"
+                                     HorizontalAlignment="Stretch"
+                                     Text="{Binding DefaultOutputPath}"
+                                     VerticalContentAlignment="Center"
+                                     ToolTip="Variables allowed:&#x0a;  &#37;SYSTEM&#37;&#9;(System name, long)&#x0a;  &#37;SYS&#37;&#9;&#9;(System name, short)&#x0a;  &#37;MEDIA&#37;&#9;(Media type)&#x0a;  &#37;PROGRAM&#37;&#9;(Program name, long)&#x0a;  &#37;PROG&#37;&#9;(Program name, short)&#x0a;  &#37;LABEL&#37;&#9;(Volume label)&#x0a;  &#37;DATE&#37;&#9;(Current date)&#x0a;  &#37;DATETIME&#37;&#9;(Current date and time)"/>
+                            <Button x:Name="DefaultOutputPathButton"
+                                    Grid.Row="5"
+                                    Grid.Column="2"
+                                    Content="..."
+                                    Click="BrowseForDefaultOutputPathClick"
+                                    Height="22"
+                                    Width="22"
+                                    Style="{DynamicResource CustomButtonStyle}"/>
+                        </Grid>
+                    </ScrollViewer>
                 </TabItem>
 
                 <!-- Dumping Tab -->
                 <TabItem Header="{DynamicResource DumpingTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel Orientation="Vertical">
-
-                        <!-- Dumping -->
-                        <GroupBox Margin="5,5,5,5"
+                    <ScrollViewer CanContentScroll="False"
+                                  VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  Header="{DynamicResource DumpingGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="4">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource UseRelativePathsCheckBoxString}"
-                                          IsChecked="{Binding UseRelativePaths}"
-                                          ToolTip="Use relative paths when calling the dumping programs"
-                                          Margin="0,4"/>
+                                  MaxHeight="650">
+                        <StackPanel Orientation="Vertical">
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource ShowDiscInfoCheckBoxString}"
-                                          IsChecked="{Binding PromptForDiscInformation}"
-                                          ToolTip="Enable showing the media information output after dumping"
-                                          Margin="0,4"/>
+                            <!-- Dumping -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource DumpingGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="4">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource UseRelativePathsCheckBoxString}"
+                                              IsChecked="{Binding UseRelativePaths}"
+                                              ToolTip="Use relative paths when calling the dumping programs"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource EnableTabInputCheckBoxString}"
-                                          IsChecked="{Binding EnableTabsInInputFields}"
-                                          ToolTip="Enable entering tabs in supported input fields instead of tab navigation"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource ShowDiscInfoCheckBoxString}"
+                                              IsChecked="{Binding PromptForDiscInformation}"
+                                              ToolTip="Enable showing the media information output after dumping"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource EnableRedumpCompatibilityCheckBoxString}"
-                                          IsChecked="{Binding EnableRedumpCompatibility}"
-                                          ToolTip="Enable limiting outputs to only those supported by Redump"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource EnableTabInputCheckBoxString}"
+                                              IsChecked="{Binding EnableTabsInInputFields}"
+                                              ToolTip="Enable entering tabs in supported input fields instead of tab navigation"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource ShowEjectReminderCheckBoxString}"
-                                          IsChecked="{Binding ShowDiscEjectReminder}"
-                                          ToolTip="Enable showing the disc eject reminder after information is gathered"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource EnableRedumpCompatibilityCheckBoxString}"
+                                              IsChecked="{Binding EnableRedumpCompatibility}"
+                                              ToolTip="Enable limiting outputs to only those supported by Redump"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource AddFilenameSuffixCheckBoxString}"
-                                          IsChecked="{Binding AddFilenameSuffix}"
-                                          ToolTip="Enable appending the output filename to the generated files"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource ShowEjectReminderCheckBoxString}"
+                                              IsChecked="{Binding ShowDiscEjectReminder}"
+                                              ToolTip="Enable showing the disc eject reminder after information is gathered"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource CompressLogFilesCheckBoxString}"
-                                          IsChecked="{Binding CompressLogFiles}"
-                                          ToolTip="Compress output log files to reduce space"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource AddFilenameSuffixCheckBoxString}"
+                                              IsChecked="{Binding AddFilenameSuffix}"
+                                              ToolTip="Enable appending the output filename to the generated files"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource DeleteUnnecessaryFilesCheckBoxString}"
-                                          IsChecked="{Binding DeleteUnnecessaryFiles}"
-                                          ToolTip="Delete unnecesary output files to reduce space"
-                                          Margin="0,4"/>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource CompressLogFilesCheckBoxString}"
+                                              IsChecked="{Binding CompressLogFiles}"
+                                              ToolTip="Compress output log files to reduce space"
+                                              Margin="0,4"/>
 
-                        <!-- Protection -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource ProtectionGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="2">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource EnableProtectionScanCheckBoxString}"
-                                          IsChecked="{Binding ScanForProtection}"
-                                          ToolTip="Enable automatic checking for copy protection on dumped media"
-                                          Margin="0,4,0,0"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource DeleteUnnecessaryFilesCheckBoxString}"
+                                              IsChecked="{Binding DeleteUnnecessaryFiles}"
+                                              ToolTip="Delete unnecesary output files to reduce space"
+                                              Margin="0,4"/>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource ScanArchiveContentsCheckBoxString}"
-                                          IsChecked="{Binding ScanArchivesForProtection}"
-                                          ToolTip="Enable scanning archive contents during protection scanning (may drastically increase scanning time but is more accurate)"
-                                          Margin="0,4"/>
+                            <!-- Protection -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource ProtectionGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="2">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource EnableProtectionScanCheckBoxString}"
+                                              IsChecked="{Binding ScanForProtection}"
+                                              ToolTip="Enable automatic checking for copy protection on dumped media"
+                                              Margin="0,4,0,0"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource IncludeDebugInformationCheckBoxString}"
-                                          IsChecked="{Binding IncludeDebugProtectionInformation}"
-                                          ToolTip="Include debug information during protection scans"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource ScanArchiveContentsCheckBoxString}"
+                                              IsChecked="{Binding ScanArchivesForProtection}"
+                                              ToolTip="Enable scanning archive contents during protection scanning (may drastically increase scanning time but is more accurate)"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource HideDriveLettersCheckBoxString}"
-                                          IsChecked="{Binding HideDriveLetters}"
-                                          ToolTip="Remove drive letters from protection scan output"
-                                          Margin="0,4"/>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource IncludeDebugInformationCheckBoxString}"
+                                              IsChecked="{Binding IncludeDebugProtectionInformation}"
+                                              ToolTip="Include debug information during protection scans"
+                                              Margin="0,4"/>
 
-                        <!-- Default Speeds -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource DefaultSpeedsGroupBoxString}"
-                                  Grid.ColumnSpan="2">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="80"/>
-                                    <ColumnDefinition Width="2.0*"/>
-                                    <ColumnDefinition Width="40"/>
-                                </Grid.ColumnDefinitions>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource HideDriveLettersCheckBoxString}"
+                                              IsChecked="{Binding HideDriveLetters}"
+                                              ToolTip="Remove drive letters from protection scan output"
+                                              Margin="0,4"/>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
+                            <!-- Default Speeds -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource DefaultSpeedsGroupBoxString}"
+                                      Grid.ColumnSpan="2">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="2.0*"/>
+                                        <ColumnDefinition Width="40"/>
+                                    </Grid.ColumnDefinitions>
 
-                                <Label Grid.Row="0"
-                                       Grid.Column="0"
-                                       Content="{DynamicResource CDLabelString}"/>
-                                <Slider x:Name="DumpSpeedCDSlider"
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        Minimum="0"
-                                        Maximum="72"
-                                        IsSnapToTickEnabled="True"
-                                        TickPlacement="BottomRight"
-                                        Ticks="{Binding Source={x:Static core:Constants.SpeedsForCDAsCollection}}"
-                                        Value="{Binding DumpSpeedCD}"/>
-                                <TextBox x:Name="DumpSpeedCDTextBox"
-                                         Grid.Row="0"
-                                         Grid.Column="2"
-                                         Width="22"
-                                         Height="22"
-                                         TextAlignment="Center"
-                                         IsReadOnly="True"
-                                         VerticalAlignment="Center"
-                                         Text="{Binding ElementName=DumpSpeedCDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
-                                         Background="LightGray"
-                                         Foreground="Gray"/>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
 
-                                <Label Grid.Row="1"
-                                       Grid.Column="0"
-                                       Content="{DynamicResource DVDLabelString}"/>
-                                <Slider x:Name="DumpSpeedDVDSlider"
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        Minimum="0"
-                                        Maximum="24"
-                                        IsSnapToTickEnabled="True"
-                                        TickPlacement="BottomRight"
-                                        Ticks="{Binding Source={x:Static core:Constants.SpeedsForDVDAsCollection}}"
-                                        Value="{Binding DumpSpeedDVD}"/>
-                                <TextBox x:Name="DumpSpeedDVDTextBox"
-                                         Grid.Row="1"
-                                         Grid.Column="2"
-                                         Width="22"
-                                         Height="22"
-                                         TextAlignment="Center"
-                                         IsReadOnly="True"
-                                         VerticalAlignment="Center"
-                                         Text="{Binding ElementName=DumpSpeedDVDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
-                                         Background="LightGray"
-                                         Foreground="Gray"/>
+                                    <Label Grid.Row="0"
+                                           Grid.Column="0"
+                                           Content="{DynamicResource CDLabelString}"/>
+                                    <Slider x:Name="DumpSpeedCDSlider"
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Minimum="0"
+                                            Maximum="72"
+                                            IsSnapToTickEnabled="True"
+                                            TickPlacement="BottomRight"
+                                            Ticks="{Binding Source={x:Static core:Constants.SpeedsForCDAsCollection}}"
+                                            Value="{Binding DumpSpeedCD}"/>
+                                    <TextBox x:Name="DumpSpeedCDTextBox"
+                                             Grid.Row="0"
+                                             Grid.Column="2"
+                                             Width="22"
+                                             Height="22"
+                                             TextAlignment="Center"
+                                             IsReadOnly="True"
+                                             VerticalAlignment="Center"
+                                             Text="{Binding ElementName=DumpSpeedCDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="LightGray"
+                                             Foreground="Gray"/>
 
-                                <Label Grid.Row="2"
-                                       Grid.Column="0"
-                                       Content="{DynamicResource HDDVDLabelString}"/>
-                                <Slider x:Name="DumpSpeedHDDVDSlider"
-                                        Grid.Row="2"
-                                        Grid.Column="1"
-                                        Minimum="0"
-                                        Maximum="24"
-                                        IsSnapToTickEnabled="True"
-                                        TickPlacement="BottomRight"
-                                        Ticks="{Binding Source={x:Static core:Constants.SpeedsForHDDVDAsCollection}}"
-                                        Value="{Binding DumpSpeedHDDVD}"/>
-                                <TextBox x:Name="DumpSpeedHDDVDTextBox"
-                                         Grid.Row="2"
-                                         Grid.Column="2"
-                                         Width="22"
-                                         Height="22"
-                                         TextAlignment="Center"
-                                         IsReadOnly="True"
-                                         VerticalAlignment="Center"
-                                         Text="{Binding ElementName=DumpSpeedHDDVDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
-                                         Background="LightGray"
-                                         Foreground="Gray"/>
+                                    <Label Grid.Row="1"
+                                           Grid.Column="0"
+                                           Content="{DynamicResource DVDLabelString}"/>
+                                    <Slider x:Name="DumpSpeedDVDSlider"
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Minimum="0"
+                                            Maximum="24"
+                                            IsSnapToTickEnabled="True"
+                                            TickPlacement="BottomRight"
+                                            Ticks="{Binding Source={x:Static core:Constants.SpeedsForDVDAsCollection}}"
+                                            Value="{Binding DumpSpeedDVD}"/>
+                                    <TextBox x:Name="DumpSpeedDVDTextBox"
+                                             Grid.Row="1"
+                                             Grid.Column="2"
+                                             Width="22"
+                                             Height="22"
+                                             TextAlignment="Center"
+                                             IsReadOnly="True"
+                                             VerticalAlignment="Center"
+                                             Text="{Binding ElementName=DumpSpeedDVDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="LightGray"
+                                             Foreground="Gray"/>
 
-                                <Label Grid.Row="3"
-                                       Grid.Column="0"
-                                       Content="{DynamicResource BDLabelString}"/>
-                                <Slider x:Name="DumpSpeedBDSlider"
-                                        Grid.Row="3"
-                                        Grid.Column="1"
-                                        Minimum="0"
-                                        Maximum="16"
-                                        IsSnapToTickEnabled="True"
-                                        TickPlacement="BottomRight"
-                                        Ticks="{Binding Source={x:Static core:Constants.SpeedsForBDAsCollection}}"
-                                        Value="{Binding DumpSpeedBluray}"/>
-                                <TextBox x:Name="DumpSpeedBDTextBox"
-                                         Grid.Row="3"
-                                         Grid.Column="2"
-                                         Width="22"
-                                         Height="22"
-                                         TextAlignment="Center"
-                                         IsReadOnly="True"
-                                         VerticalAlignment="Center"
-                                         Text="{Binding ElementName=DumpSpeedBDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
-                                         Background="LightGray"
-                                         Foreground="Gray"/>
-                            </Grid>
-                        </GroupBox>
-                    </StackPanel>
+                                    <Label Grid.Row="2"
+                                           Grid.Column="0"
+                                           Content="{DynamicResource HDDVDLabelString}"/>
+                                    <Slider x:Name="DumpSpeedHDDVDSlider"
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            Minimum="0"
+                                            Maximum="24"
+                                            IsSnapToTickEnabled="True"
+                                            TickPlacement="BottomRight"
+                                            Ticks="{Binding Source={x:Static core:Constants.SpeedsForHDDVDAsCollection}}"
+                                            Value="{Binding DumpSpeedHDDVD}"/>
+                                    <TextBox x:Name="DumpSpeedHDDVDTextBox"
+                                             Grid.Row="2"
+                                             Grid.Column="2"
+                                             Width="22"
+                                             Height="22"
+                                             TextAlignment="Center"
+                                             IsReadOnly="True"
+                                             VerticalAlignment="Center"
+                                             Text="{Binding ElementName=DumpSpeedHDDVDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="LightGray"
+                                             Foreground="Gray"/>
+
+                                    <Label Grid.Row="3"
+                                           Grid.Column="0"
+                                           Content="{DynamicResource BDLabelString}"/>
+                                    <Slider x:Name="DumpSpeedBDSlider"
+                                            Grid.Row="3"
+                                            Grid.Column="1"
+                                            Minimum="0"
+                                            Maximum="16"
+                                            IsSnapToTickEnabled="True"
+                                            TickPlacement="BottomRight"
+                                            Ticks="{Binding Source={x:Static core:Constants.SpeedsForBDAsCollection}}"
+                                            Value="{Binding DumpSpeedBluray}"/>
+                                    <TextBox x:Name="DumpSpeedBDTextBox"
+                                             Grid.Row="3"
+                                             Grid.Column="2"
+                                             Width="22"
+                                             Height="22"
+                                             TextAlignment="Center"
+                                             IsReadOnly="True"
+                                             VerticalAlignment="Center"
+                                             Text="{Binding ElementName=DumpSpeedBDSlider, Path=Value, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="LightGray"
+                                             Foreground="Gray"/>
+                                </Grid>
+                            </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
                 </TabItem>
 
                 <!-- Programs Tab -->
                 <TabItem Header="{DynamicResource ProgramsTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel Orientation="Vertical">
-
-                        <!-- Aaru -->
-                        <GroupBox Margin="5,5,5,5"
+                    <ScrollViewer CanContentScroll="False"
+                                  VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  Header="{DynamicResource AaruGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="3">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource AaruEnableDebugOutputCheckBoxString}"
-                                          IsChecked="{Binding AaruEnableDebug}"
-                                          ToolTip="Enable debug output in logs"
-                                          Margin="0,4"/>
+                                  MaxHeight="650">
+                        <StackPanel Orientation="Vertical">
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource AaruEnableVerboseOutputCheckBoxString}"
-                                          IsChecked="{Binding AaruEnableVerbose}"
-                                          ToolTip="Enable verbose output in logs"
-                                          Margin="0,4"/>
+                            <!-- Aaru -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource AaruGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="3">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource AaruEnableDebugOutputCheckBoxString}"
+                                              IsChecked="{Binding AaruEnableDebug}"
+                                              ToolTip="Enable debug output in logs"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource AaruForceDumpingCheckBoxString}"
-                                          IsChecked="{Binding AaruForceDumping}"
-                                          ToolTip="Enable forcing dump even if there are issues"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource AaruEnableVerboseOutputCheckBoxString}"
+                                              IsChecked="{Binding AaruEnableVerbose}"
+                                              ToolTip="Enable verbose output in logs"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource AaruStripPersonalDataCheckBoxString}"
-                                          IsChecked="{Binding AaruStripPersonalData}"
-                                          ToolTip="Enable stripping of personally identifiable information from metadata"
-                                          Margin="0,4,0,0"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource AaruForceDumpingCheckBoxString}"
+                                              IsChecked="{Binding AaruForceDumping}"
+                                              ToolTip="Enable forcing dump even if there are issues"
+                                              Margin="0,4"/>
 
-                                <Label Content="{DynamicResource AaruRereadTriesLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding AaruRereadCount}"
-                                         ToolTip="Specifies how many rereads are attempted for sector and subchannel errors"/>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource AaruStripPersonalDataCheckBoxString}"
+                                              IsChecked="{Binding AaruStripPersonalData}"
+                                              ToolTip="Enable stripping of personally identifiable information from metadata"
+                                              Margin="0,4,0,0"/>
 
-                        <!-- DiscImageCreator -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource DiscImageCreatorGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="5">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource DiscImageCreatorQuietModeCheckBoxString}"
-                                          IsChecked="{Binding DiscImageCreatorQuietMode}"
-                                          ToolTip="Disable sounds (beeps) during and after operations"
-                                          Margin="0,4"/>
+                                    <Label Content="{DynamicResource AaruRereadTriesLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding AaruRereadCount}"
+                                             ToolTip="Specifies how many rereads are attempted for sector and subchannel errors"/>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource DiscImageCreatorParanoidModeCheckBoxString}"
-                                          IsChecked="{Binding DiscImageCreatorParanoidMode}"
-                                          ToolTip="Enable pedantic and super-safe flags"
-                                          Margin="0,4"/>
+                            <!-- DiscImageCreator -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource DiscImageCreatorGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="5">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource DiscImageCreatorQuietModeCheckBoxString}"
+                                              IsChecked="{Binding DiscImageCreatorQuietMode}"
+                                              ToolTip="Disable sounds (beeps) during and after operations"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource DiscImageCreatorUseCMIFlagCheckBoxString}"
-                                          IsChecked="{Binding DiscImageCreatorUseCMIFlag}"
-                                          ToolTip="Enable the CMI flag for supported disc types (DVD/HD-DVD only)"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource DiscImageCreatorParanoidModeCheckBoxString}"
+                                              IsChecked="{Binding DiscImageCreatorParanoidMode}"
+                                              ToolTip="Enable pedantic and super-safe flags"
+                                              Margin="0,4"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource DiscImageCreatorMultiSectorReadCheckBoxString}"
-                                          IsChecked="{Binding DiscImageCreatorMultiSectorRead}"
-                                          ToolTip="Enable the /mr flag for BD drive dumping"
-                                          Margin="0,4"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource DiscImageCreatorUseCMIFlagCheckBoxString}"
+                                              IsChecked="{Binding DiscImageCreatorUseCMIFlag}"
+                                              ToolTip="Enable the CMI flag for supported disc types (DVD/HD-DVD only)"
+                                              Margin="0,4"/>
 
-                                <Label Content="{DynamicResource DiscImageCreatorMultiSectorReadValueLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding DiscImageCreatorMultiSectorReadValue}"
-                                         IsEnabled="{Binding DiscImageCreatorMultiSectorRead}"
-                                         ToolTip="Set the default value for the /mr flag"
-                                         ToolTipService.ShowOnDisabled="True"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource DiscImageCreatorMultiSectorReadCheckBoxString}"
+                                              IsChecked="{Binding DiscImageCreatorMultiSectorRead}"
+                                              ToolTip="Enable the /mr flag for BD drive dumping"
+                                              Margin="0,4"/>
 
-                                <Label Content="{DynamicResource DiscImageCreatorCDRereadTriesLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding DiscImageCreatorCDRereadCount}"
-                                         ToolTip="Specifies how many rereads are attempted on C2 error [CD only]"/>
+                                    <Label Content="{DynamicResource DiscImageCreatorMultiSectorReadValueLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding DiscImageCreatorMultiSectorReadValue}"
+                                             IsEnabled="{Binding DiscImageCreatorMultiSectorRead}"
+                                             ToolTip="Set the default value for the /mr flag"
+                                             ToolTipService.ShowOnDisabled="True"/>
 
-                                <Label Content="{DynamicResource DiscImageCreatorDVDRereadTriesLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding DiscImageCreatorDVDRereadCount}"
-                                         ToolTip="Specifies how many rereads are attempted on read error [DVD/HD-DVD/BD only]"/>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <Label Content="{DynamicResource DiscImageCreatorCDRereadTriesLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding DiscImageCreatorCDRereadCount}"
+                                             ToolTip="Specifies how many rereads are attempted on C2 error [CD only]"/>
 
-                        <!-- Dreamdump -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource DreamdumpGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="3">
-                                <Label Content="{DynamicResource DreamdumpRereadTriesLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding DreamdumpRereadCount}"
-                                         ToolTip="Specifies how many rereads are attempted on read error"/>
+                                    <Label Content="{DynamicResource DiscImageCreatorDVDRereadTriesLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding DiscImageCreatorDVDRereadCount}"
+                                             ToolTip="Specifies how many rereads are attempted on read error [DVD/HD-DVD/BD only]"/>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource DreamdumpNonRedumpOptionsCheckBoxString}"
-                                          Click="DreamdumpNonRedumpModeClicked"
-                                          IsChecked="{Binding DreamdumpNonRedumpMode}"
-                                          ToolTip="Enable non-redump options"
-                                          Margin="0,4"/>
-                                <Label/>
-                                <!-- Empty label for padding -->
+                            <!-- Dreamdump -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource DreamdumpGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="3">
+                                    <Label Content="{DynamicResource DreamdumpRereadTriesLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding DreamdumpRereadCount}"
+                                             ToolTip="Specifies how many rereads are attempted on read error"/>
 
-                                <Label Content="{DynamicResource DreamdumpDefaultSectorOrderLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <ComboBox x:Name="DefaultDreamdumpSectorOrderComboBox"
-                                          Height="22"
-                                          Width="200"
-                                          HorizontalAlignment="Left"
-                                          ItemsSource="{Binding DreamdumpSectorOrders}"
-                                          SelectedItem="{Binding DreamdumpSectorOrder, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          Style="{DynamicResource CustomComboBoxStyle}"
-                                          IsEnabled="{Binding DreamdumpNonRedumpMode}"/>
-                            </UniformGrid>
-                        </GroupBox>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource DreamdumpNonRedumpOptionsCheckBoxString}"
+                                              Click="DreamdumpNonRedumpModeClicked"
+                                              IsChecked="{Binding DreamdumpNonRedumpMode}"
+                                              ToolTip="Enable non-redump options"
+                                              Margin="0,4"/>
+                                    <Label/>
+                                    <!-- Empty label for padding -->
 
-                        <!-- Redumper -->
-                        <GroupBox Margin="5,5,5,5"
-                                  HorizontalAlignment="Stretch"
-                                  VerticalAlignment="Stretch"
-                                  Header="{DynamicResource RedumperGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="8">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource RedumperEnableVerboseOutputCheckBoxString}"
-                                          IsChecked="{Binding RedumperEnableVerbose}"
-                                          ToolTip="Enable verbose output in logs"
-                                          Margin="0,4"/>
+                                    <Label Content="{DynamicResource DreamdumpDefaultSectorOrderLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <ComboBox x:Name="DefaultDreamdumpSectorOrderComboBox"
+                                              Height="22"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              ItemsSource="{Binding DreamdumpSectorOrders}"
+                                              SelectedItem="{Binding DreamdumpSectorOrder, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              Style="{DynamicResource CustomComboBoxStyle}"
+                                              IsEnabled="{Binding DreamdumpNonRedumpMode}"/>
+                                </UniformGrid>
+                            </GroupBox>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource RedumperEnableRefineSectorModeFlagCheckBoxString}"
-                                          IsChecked="{Binding RedumperRefineSectorMode}"
-                                          ToolTip="Enable the refine sector mode flag by default"
-                                          Margin="0,4"/>
+                            <!-- Redumper -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource RedumperGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="8">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource RedumperEnableVerboseOutputCheckBoxString}"
+                                              IsChecked="{Binding RedumperEnableVerbose}"
+                                              ToolTip="Enable verbose output in logs"
+                                              Margin="0,4"/>
 
-                                <Label Content="{DynamicResource RedumperRereadTriesLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding RedumperRereadCount}"
-                                         ToolTip="Specifies how many rereads are attempted on read error"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource RedumperEnableRefineSectorModeFlagCheckBoxString}"
+                                              IsChecked="{Binding RedumperRefineSectorMode}"
+                                              ToolTip="Enable the refine sector mode flag by default"
+                                              Margin="0,4"/>
 
-                                <Label Content="{DynamicResource RedumperPlextorLeadinRetriesLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding RedumperLeadinRetryCount}"
-                                         ToolTip="Specifies how many retries are attempted for lead-in on Plextor drives"
-                                         ToolTipService.ShowOnDisabled="True"/>
+                                    <Label Content="{DynamicResource RedumperRereadTriesLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding RedumperRereadCount}"
+                                             ToolTip="Specifies how many rereads are attempted on read error"/>
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource RedumperNonRedumpOptionsCheckBoxString}"
-                                          Click="RedumperNonRedumpModeClicked"
-                                          IsChecked="{Binding RedumperNonRedumpMode}"
-                                          ToolTip="Enable non-redump options"
-                                          Margin="0,4"/>
-                                <Label/>
-                                <!-- Empty label for padding -->
+                                    <Label Content="{DynamicResource RedumperPlextorLeadinRetriesLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding RedumperLeadinRetryCount}"
+                                             ToolTip="Specifies how many retries are attempted for lead-in on Plextor drives"
+                                             ToolTipService.ShowOnDisabled="True"/>
 
-                                <Label Content="{DynamicResource RedumperDefaultReadMethodLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <ComboBox x:Name="DefaultRedumperReadMethodComboBox"
-                                          Height="22"
-                                          Width="200"
-                                          HorizontalAlignment="Left"
-                                          ItemsSource="{Binding RedumperReadMethods}"
-                                          SelectedItem="{Binding RedumperReadMethod, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          Style="{DynamicResource CustomComboBoxStyle}"
-                                          IsEnabled="{Binding RedumperNonRedumpMode}"/>
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource RedumperNonRedumpOptionsCheckBoxString}"
+                                              Click="RedumperNonRedumpModeClicked"
+                                              IsChecked="{Binding RedumperNonRedumpMode}"
+                                              ToolTip="Enable non-redump options"
+                                              Margin="0,4"/>
+                                    <Label/>
+                                    <!-- Empty label for padding -->
 
-                                <Label Content="{DynamicResource RedumperDefaultSectorOrderLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <ComboBox x:Name="DefaultRedumperSectorOrderComboBox"
-                                          Height="22"
-                                          Width="200"
-                                          HorizontalAlignment="Left"
-                                          ItemsSource="{Binding RedumperSectorOrders}"
-                                          SelectedItem="{Binding RedumperSectorOrder, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          Style="{DynamicResource CustomComboBoxStyle}"
-                                          IsEnabled="{Binding RedumperNonRedumpMode}"/>
+                                    <Label Content="{DynamicResource RedumperDefaultReadMethodLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <ComboBox x:Name="DefaultRedumperReadMethodComboBox"
+                                              Height="22"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              ItemsSource="{Binding RedumperReadMethods}"
+                                              SelectedItem="{Binding RedumperReadMethod, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              Style="{DynamicResource CustomComboBoxStyle}"
+                                              IsEnabled="{Binding RedumperNonRedumpMode}"/>
 
-                                <Label Content="{DynamicResource RedumperDefaultDriveTypeLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <ComboBox x:Name="DefaultRedumperDriveTypeComboBox"
-                                          Height="22"
-                                          Width="200"
-                                          HorizontalAlignment="Left"
-                                          ItemsSource="{Binding RedumperDriveTypes}"
-                                          SelectedItem="{Binding RedumperDriveType, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
-                                          Style="{DynamicResource CustomComboBoxStyle}"
-                                          IsEnabled="{Binding RedumperNonRedumpMode}"/>
+                                    <Label Content="{DynamicResource RedumperDefaultSectorOrderLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <ComboBox x:Name="DefaultRedumperSectorOrderComboBox"
+                                              Height="22"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              ItemsSource="{Binding RedumperSectorOrders}"
+                                              SelectedItem="{Binding RedumperSectorOrder, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              Style="{DynamicResource CustomComboBoxStyle}"
+                                              IsEnabled="{Binding RedumperNonRedumpMode}"/>
 
-                                <Label Content="{DynamicResource RedumperDefaultDrivePregapStartLabelString}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Right"/>
-                                <TextBox VerticalAlignment="Center"
-                                         VerticalContentAlignment="Center"
-                                         Width="200"
-                                         HorizontalAlignment="Left"
-                                         Text="{Binding RedumperDrivePregapStart}"
-                                         ToolTip="Specifies negative LBA for drive to start reading disc pregap from"
-                                         ToolTipService.ShowOnDisabled="True"
-                                         IsEnabled="{Binding RedumperNonRedumpMode}"/>
-                            </UniformGrid>
-                        </GroupBox>
-                    </StackPanel>
+                                    <Label Content="{DynamicResource RedumperDefaultDriveTypeLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <ComboBox x:Name="DefaultRedumperDriveTypeComboBox"
+                                              Height="22"
+                                              Width="200"
+                                              HorizontalAlignment="Left"
+                                              ItemsSource="{Binding RedumperDriveTypes}"
+                                              SelectedItem="{Binding RedumperDriveType, Converter={StaticResource ElementConverter}, Mode=TwoWay}"
+                                              Style="{DynamicResource CustomComboBoxStyle}"
+                                              IsEnabled="{Binding RedumperNonRedumpMode}"/>
+
+                                    <Label Content="{DynamicResource RedumperDefaultDrivePregapStartLabelString}"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Right"/>
+                                    <TextBox VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             Width="200"
+                                             HorizontalAlignment="Left"
+                                             Text="{Binding RedumperDrivePregapStart}"
+                                             ToolTip="Specifies negative LBA for drive to start reading disc pregap from"
+                                             ToolTipService.ShowOnDisabled="True"
+                                             IsEnabled="{Binding RedumperNonRedumpMode}"/>
+                                </UniformGrid>
+                            </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
                 </TabItem>
 
                 <!-- Internet Access Tab -->
                 <TabItem Header="{DynamicResource InternetAccessTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
-                    <StackPanel Orientation="Vertical">
-
-                        <!-- Retrieval -->
-                        <GroupBox Margin="5,5,5,5"
+                    <ScrollViewer CanContentScroll="False"
+                                  VerticalScrollBarVisibility="Auto"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
-                                  Header="{DynamicResource RetrievalGroupBoxString}">
-                            <UniformGrid Columns="2"
-                                         Rows="1">
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource RetrieveMatchInformationCheckBoxString}"
-                                          IsChecked="{Binding RetrieveMatchInformation}"
-                                          ToolTip="Attempts to retrieve match information from Redump"
-                                          Margin="0,4"/>
+                                  MaxHeight="650">
+                        <StackPanel Orientation="Vertical">
 
-                                <CheckBox VerticalAlignment="Center"
-                                          Content="{DynamicResource PullAllInformationCheckBoxString}"
-                                          IsChecked="{Binding PullAllInformation}"
-                                          ToolTip="Instead of pulling a safe subset of data after dumping, enable pulling all comment and content data"
-                                          Margin="0,4"/>
-                            </UniformGrid>
-                        </GroupBox>
+                            <!-- Retrieval -->
+                            <GroupBox Margin="5,5,5,5"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      Header="{DynamicResource RetrievalGroupBoxString}">
+                                <UniformGrid Columns="2"
+                                             Rows="1">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource RetrieveMatchInformationCheckBoxString}"
+                                              IsChecked="{Binding RetrieveMatchInformation}"
+                                              ToolTip="Attempts to retrieve match information from Redump"
+                                              Margin="0,4"/>
 
-                        <!-- Warning -->
-                        <Label>
-                            <Label.Content>
-                                <TextBlock TextWrapping="Wrap">
+                                    <CheckBox VerticalAlignment="Center"
+                                              Content="{DynamicResource PullAllInformationCheckBoxString}"
+                                              IsChecked="{Binding PullAllInformation}"
+                                              ToolTip="Instead of pulling a safe subset of data after dumping, enable pulling all comment and content data"
+                                              Margin="0,4"/>
+                                </UniformGrid>
+                            </GroupBox>
+
+                            <!-- Warning -->
+                            <Label>
+                                <Label.Content>
+                                    <TextBlock TextWrapping="Wrap">
                                     <Run FontWeight="Bold"
                                          Foreground="Red"
                                          Text="{DynamicResource WarningLabelString}"/>
                                     <Run Text="{DynamicResource OptionsRetrievalWarningString}"/>
-                                </TextBlock>
-                            </Label.Content>
-                        </Label>
-                    </StackPanel>
+                                    </TextBlock>
+                                </Label.Content>
+                            </Label>
+                        </StackPanel>
+                    </ScrollViewer>
                 </TabItem>
             </TabControl>
 
