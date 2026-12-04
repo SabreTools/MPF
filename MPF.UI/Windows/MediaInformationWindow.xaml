@@ -123,6 +123,8 @@
                                   VerticalAlignment="Stretch"
                                   MaxHeight="650">
                         <StackPanel Orientation="Vertical">
+
+                            <!-- Common Media Info -->
                             <GroupBox Header="{DynamicResource CommonMediaInfoGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -257,6 +259,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Versions and Editions -->
                             <GroupBox Header="{DynamicResource VersionsAndEditionGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -279,6 +282,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Extras -->
                             <GroupBox Header="{DynamicResource ExtrasGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -450,6 +454,8 @@
                                   VerticalAlignment="Stretch"
                                   MaxHeight="650">
                         <StackPanel Orientation="Vertical">
+
+                            <!-- Physical Identifiers -->
                             <GroupBox Header="{DynamicResource PhysicalIdentifiersGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -483,6 +489,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Publisher Identifiers -->
                             <GroupBox Header="{DynamicResource PublisherIdentifiersGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -566,6 +573,8 @@
                                   VerticalAlignment="Stretch"
                                   MaxHeight="650">
                         <StackPanel Orientation="Vertical">
+
+                            <!-- Layer 0 -->
                             <GroupBox Header="{DynamicResource Layer0InfoGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -593,6 +602,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Layer 1 -->
                             <GroupBox Header="{DynamicResource Layer1InfoGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -614,6 +624,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Layer 2 -->
                             <GroupBox Header="{DynamicResource Layer2InfoGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -635,6 +646,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Layer 3 -->
                             <GroupBox Header="{DynamicResource Layer3InfoGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -656,6 +668,7 @@
                                 </StackPanel>
                             </GroupBox>
 
+                            <!-- Label Side -->
                             <GroupBox Header="{DynamicResource LabelSideInfoGroupBoxString}"
                                       Margin="5"
                                       Padding="5"
@@ -694,6 +707,8 @@
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
                                   MaxHeight="650">
+
+                        <!-- Read-Only Info -->
                         <GroupBox Margin="5"
                                   Padding="5"
                                   BorderThickness="1"

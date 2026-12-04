@@ -37,6 +37,8 @@
                                   MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
+                            
+                            <!-- Common Media Info -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -91,6 +93,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Versions and Editions -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -113,6 +116,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Extras -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -260,6 +264,7 @@
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
 
+                            <!-- Physical Identifiers -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -293,6 +298,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Publisher Identifiers -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -381,6 +387,8 @@
                                   MaxHeight="650">
                         <StackPanel Spacing="6"
                                     Margin="0,0,4,0">
+
+                            <!-- Layer 0 -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -408,6 +416,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Layer 1 -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -429,6 +438,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Layer 2 -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -450,6 +460,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Layer 3 -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -471,6 +482,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Label Side -->
                             <Border Padding="8,5"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
@@ -513,6 +525,8 @@
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
                                   MaxHeight="650">
+
+                        <!-- Read-Only Info -->
                         <Border Padding="8,5"
                                 BorderThickness="1"
                                 BorderBrush="{DynamicResource PanelBorderBrush}"

@@ -68,6 +68,7 @@
 - Set minimum size for main windows
 - Use grid instead of stack panel
 - Normalize namespaces across XAML documents
+- Add comments to media info window XAML
 
 ### 3.12.0 (2026-11-23)
 
