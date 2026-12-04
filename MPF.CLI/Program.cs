@@ -147,7 +147,7 @@ namespace MPF.CLI
 
                 "Custom dumping parameters, if used, will fully replace the default parameters.",
                 "All dumping parameters need to be supplied if doing this.",
-                "Otherwise, both a drive path and output file path are required.",
+                "Otherwise, a drive path is required.",
                 string.Empty,
 
                 "Mounted filesystem path is only recommended on OSes that require block",
@@ -176,6 +176,7 @@ namespace MPF.CLI
             commandSet.Add(mainFeature.MountedInput);
             commandSet.Add(mainFeature.FileInput);
             commandSet.Add(mainFeature.SpeedInput);
+            commandSet.Add(mainFeature.RetriesInput);
             commandSet.Add(mainFeature.CustomInput);
 
             return commandSet;
