@@ -78,6 +78,7 @@
 - Add scroll infrastructure to WPF options window
 - Make scrollers in Avalonio options window more consistent
 - Put paths in a group box in WPF options window
+- Publish applications as trimmed
 
 ### 3.12.0 (2026-11-23)
 
