@@ -4,7 +4,7 @@
                   xmlns:local="using:MPF.Avalonia.Windows"
                   x:Class="MPF.Avalonia.Windows.OptionsWindow"
                   Width="540"
-                  MinHeight="0"
+                  MinHeight="500"
                   MaxHeight="760"
                   SizeToContent="Height"
                   CanResize="False"

@@ -74,6 +74,7 @@
 - Normalize stack panels in WPF options window
 - Normalize XAML namespace declarations
 - First row definition should fill space in Avalonia options window
+- Make window sizes more consistent between UI frameworks
 
 ### 3.12.0 (2026-11-23)
 

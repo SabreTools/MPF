@@ -6,6 +6,7 @@
                   x:Class="MPF.UI.Windows.MediaInformationWindow"
                   Title="{DynamicResource MediaInformationTitleString}"
                   Width="750"
+                  MinHeight="500"
                   MaxHeight="775"
                   WindowStyle="None"
                   WindowStartupLocation="CenterOwner"
