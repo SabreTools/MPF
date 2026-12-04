@@ -42,9 +42,13 @@
     <Border Padding="6,0,6,3">
         <Grid RowDefinitions="Auto,Auto"
               RowSpacing="3">
-            <TabControl x:Name="OptionsTabs"
+
+            <!-- Tab Content -->
+            <TabControl Grid.Row="0"
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch">
+
+                <!-- General Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource GeneralTabString}"
@@ -55,6 +59,8 @@
                     <ScrollViewer>
                         <StackPanel Margin="0"
                                     Spacing="4">
+
+                            <!-- User Interface -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -108,6 +114,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Detection -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -148,6 +155,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Logging -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -175,6 +183,7 @@
                     </ScrollViewer>
                 </TabItem>
 
+                <!-- Paths Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource PathsTabString}"
@@ -183,6 +192,8 @@
                                    Margin="0,0,0,2" />
                     </TabItem.Header>
                     <ScrollViewer>
+
+                        <!-- Paths -->
                         <Border Background="{DynamicResource PanelBackgroundBrush}"
                                 BorderBrush="{DynamicResource PanelBorderBrush}"
                                 BorderThickness="1"
@@ -310,6 +321,7 @@
                     </ScrollViewer>
                 </TabItem>
 
+                <!-- Dumping Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource DumpingTabString}"
@@ -320,6 +332,8 @@
                     <ScrollViewer>
                         <StackPanel Margin="0"
                                     Spacing="4">
+
+                            <!-- Dumping -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -383,6 +397,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Protection -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -421,6 +436,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Default Speeds -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -543,6 +559,7 @@
                     </ScrollViewer>
                 </TabItem>
 
+                <!-- Programs Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource ProgramsTabString}"
@@ -553,6 +570,8 @@
                     <ScrollViewer>
                         <StackPanel Margin="0"
                                     Spacing="4">
+
+                            <!-- Aaru -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -604,6 +623,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- DiscImageCreator -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -680,6 +700,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Dreamdump -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -728,6 +749,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Redumper -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -844,6 +866,7 @@
                     </ScrollViewer>
                 </TabItem>
 
+                <!-- Internet Access Tab -->
                 <TabItem>
                     <TabItem.Header>
                         <TextBlock Text="{DynamicResource InternetAccessTabString}"
@@ -854,6 +877,8 @@
                     <ScrollViewer>
                         <StackPanel Margin="0"
                                     Spacing="4">
+
+                            <!-- Retrieval -->
                             <Border Background="{DynamicResource PanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource PanelBorderBrush}"
                                     BorderThickness="1"
@@ -882,6 +907,7 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Warning -->
                             <TextBlock TextWrapping="Wrap">
                                 <Run Text="{DynamicResource WarningLabelString}"
                                      FontWeight="Bold"
@@ -893,6 +919,7 @@
                 </TabItem>
             </TabControl>
 
+            <!-- Accept / Cancel -->
             <Border Grid.Row="1"
                     Margin="0,0,0,2"
                     Background="{DynamicResource PanelBackgroundBrush}"

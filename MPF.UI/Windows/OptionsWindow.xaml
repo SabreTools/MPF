@@ -24,6 +24,8 @@
             BorderBrush="Gray"
             BorderThickness="2">
         <StackPanel Orientation="Vertical">
+
+            <!-- Title Bar -->
             <Grid Margin="0,2,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="25"/>
@@ -100,15 +102,20 @@
                 </Grid>
             </Grid>
 
+            <!-- Tab Content -->
             <TabControl Margin="5,5,5,5"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
                         Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                         Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
                         Style="{DynamicResource CustomTabControlStyle}">
+
+                <!-- General Tab -->
                 <TabItem Header="{DynamicResource GeneralTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
                     <StackPanel>
+
+                        <!-- User Interface -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -153,6 +160,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Detection -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -197,6 +205,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Logging -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -219,8 +228,11 @@
                     </StackPanel>
                 </TabItem>
 
+                <!-- Paths Tab -->
                 <TabItem Header="{DynamicResource PathsTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
+
+                    <!-- Paths -->
                     <Grid Margin="5,5,5,5">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="2.0*"/>
@@ -359,9 +371,12 @@
                     </Grid>
                 </TabItem>
 
+                <!-- Dumping Tab -->
                 <TabItem Header="{DynamicResource DumpingTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
                     <StackPanel>
+
+                        <!-- Dumping -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -418,6 +433,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Protection -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -450,6 +466,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Default Speeds -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -569,9 +586,12 @@
                     </StackPanel>
                 </TabItem>
 
+                <!-- Programs Tab -->
                 <TabItem Header="{DynamicResource ProgramsTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
                     <StackPanel>
+
+                        <!-- Aaru -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -614,6 +634,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- DiscImageCreator -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -678,6 +699,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Dreamdump -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -717,6 +739,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Redumper -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -817,9 +840,12 @@
                     </StackPanel>
                 </TabItem>
 
+                <!-- Internet Access Tab -->
                 <TabItem Header="{DynamicResource InternetAccessTabString}"
                          Style="{DynamicResource CustomTabItemStyle}">
                     <StackPanel>
+
+                        <!-- Retrieval -->
                         <GroupBox Margin="5,5,5,5"
                                   HorizontalAlignment="Stretch"
                                   VerticalAlignment="Stretch"
@@ -840,6 +866,7 @@
                             </UniformGrid>
                         </GroupBox>
 
+                        <!-- Warning -->
                         <Label>
                             <Label.Content>
                                 <TextBlock TextWrapping="Wrap">
