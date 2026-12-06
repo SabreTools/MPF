@@ -73,7 +73,7 @@ namespace MPF.Processors
             }
 
             // Get the Datafile information
-            var datafile = GenerateDatfile(isoPath);
+            var datafile = GenerateDatafile(isoPath);
             info.DumpMetadata.Dat = ProcessingTool.GenerateDatfile(datafile);
 
             // Validate the CRC32 in the log against the ISO hash
