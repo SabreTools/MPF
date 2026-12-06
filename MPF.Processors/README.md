@@ -6,9 +6,10 @@ This library represents the logic needed to process the outputs of 8 different d
 - [CleanRip](https://github.com/emukidid/cleanrip)
 - [DiscImageCreator](https://github.com/saramibreak/DiscImageCreator)
 - [Dreamdump](https://github.com/MoriGM/dreamdump)
-- PS3 Custom Firmware (CFW)
+- PS3 Custom Firmware (CFW with GetKey)
 - [Redumper](https://github.com/superg/redumper)
 - [UmdImageCreator](https://github.com/saramibreak/UmdImageCreator)
+- [UMDTool](https://github.com/Freakler/UMDTool)
 - Xbox Backup Creator (XBC)
 - Additional generic output support that is not program-specific
 
