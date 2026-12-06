@@ -42,11 +42,17 @@ namespace MPF.Processors
 
             // Get the PSP and drive hardware information
             if (values.TryGetValue("PSP Model", out var pspModel))
-                info.DumpingInfo.Model = $"PSP {pspModel}";
+            {
+                info.DumpingInfo.Model = values.TryGetValue("Firmware", out var pspFirmware)
+                    ? $"PSP {pspModel} (firmware {pspFirmware})"
+                    : $"PSP {pspModel}";
+            }
             if (values.TryGetValue("Drive Firmware", out var driveFirmware))
                 info.DumpingInfo.Firmware = driveFirmware;
-            if (values.TryGetValue("Firmware", out var pspFirmware))
-                info.DumpMetadata.ContentsSpecialFields[SiteCode.Patches] = $"PSP Firmware {pspFirmware}";
+
+            // Get PVD from ISO
+            if (GetPVD(isoPath, out string? pvd))
+                info.DumpMetadata.PVD = pvd;
 
             // Get the internal title and category from the game PARAM.SFO
             if (values.TryGetValue("PARAM.TITLE", out var title))
