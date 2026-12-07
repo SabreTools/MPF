@@ -2,8 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
+using SabreTools.Data.Extensions;
+using SabreTools.Data.Models.CDROM;
 using SabreTools.IO;
 using SabreTools.IO.Extensions;
+using SabreTools.Numerics.Extensions;
 
 namespace MPF.Frontend
 {
@@ -25,6 +29,32 @@ namespace MPF.Frontend
             1474560,  // 1.44 MB (3.5" HD)
             2949120,  // 2.88 MB (3.5" ED)
         ];
+
+        /// <summary>
+        /// Path of the IOKit framework on macOS
+        /// </summary>
+        private const string MacOSIOKit = "/System/Library/Frameworks/IOKit.framework/IOKit";
+
+        /// <summary>
+        /// Path of the CoreFoundation framework on macOS
+        /// </summary>
+        private const string MacOSCoreFoundation = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation";
+
+        /// <summary>
+        /// Property kIOMediaPreferredBlockSizeKey of a media in the IORegistry of macOS, the number of
+        /// bytes in a block of its raw device
+        /// </summary>
+        private const string MacOSPreferredBlockSizeKey = "Preferred Block Size";
+
+        /// <summary>
+        /// Encoding kCFStringEncodingASCII of a CoreFoundation string
+        /// </summary>
+        private const uint MacOSCFStringEncodingAscii = 0x0600;
+
+        /// <summary>
+        /// Type kCFNumberSInt32Type of a CoreFoundation number
+        /// </summary>
+        private const int MacOSCFNumberSInt32Type = 3;
 
         #endregion
 
@@ -350,6 +380,129 @@ namespace MPF.Frontend
                 return string.Empty;
             }
         }
+
+        /// <summary>
+        /// Read the user data of the first sector of the disc in a drive on macOS
+        /// </summary>
+        /// <param name="devicePath">BSD name of the drive (e.g. "disk4")</param>
+        /// <returns>The first 2048 bytes of user data of the disc, null if they cannot be read</returns>
+        internal static byte[]? ReadMacOSFirstSector(string devicePath)
+        {
+            try
+            {
+                int blockSize = GetMacOSBlockSize(devicePath);
+
+                // Without a buffer of its own, every read of the file stream is one read of whole blocks
+                using var device = new FileStream($"/dev/r{devicePath}", FileMode.Open, FileAccess.Read, FileShare.Read, 1);
+                return ReadMacOSFirstSector(device, blockSize);
+            }
+            catch
+            {
+                // Absorb the exception, the drive cannot be read
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Read the user data of the first sector from the raw device of a disc on macOS
+        /// </summary>
+        /// <param name="device">Raw device of the disc</param>
+        /// <param name="blockSize">Number of bytes in a block of the raw device</param>
+        /// <returns>The first 2048 bytes of user data of the disc, null if it has none</returns>
+        /// <remarks>
+        /// The raw device can only be read in whole blocks. Reading a part of a block fails and
+        /// writes an error to the kernel log. On a CD, a block is a raw sector of 2352 bytes,
+        /// which holds the user data after the sync pattern and the header
+        /// </remarks>
+        internal static byte[]? ReadMacOSFirstSector(Stream device, int blockSize)
+        {
+            // A blank disc has no blocks to read
+            var block = new byte[Math.Max(blockSize, 2048)];
+            if (device.Read(block, 0, block.Length) < block.Length)
+                return null;
+
+            if (blockSize == Constants.CDROMSectorSize)
+            {
+                // A sector of an audio track has no sync pattern and no user data
+                if (!HasSyncPattern(block))
+                    return null;
+
+                using var stream = new CDROMExtensions.UserDataStream(new MemoryStream(block));
+                return stream.ReadBytes(2048);
+            }
+
+            Array.Resize(ref block, 2048);
+            return block;
+        }
+
+        /// <summary>
+        /// Get the number of bytes in a block of the raw device of a drive on macOS
+        /// </summary>
+        /// <param name="devicePath">BSD name of the drive (e.g. "disk4")</param>
+        /// <returns>The number of bytes in a block, 0 if the drive has no disc</returns>
+        /// <remarks>
+        /// The block size is a property of the media in the IORegistry, which IOKit looks up by its
+        /// BSD name. The lookup of the media releases the matching dictionary
+        /// </remarks>
+        private static int GetMacOSBlockSize(string devicePath)
+        {
+            uint media = IOServiceGetMatchingService(0, IOBSDNameMatching(0, 0, devicePath));
+            IntPtr key = CFStringCreateWithCString(IntPtr.Zero, MacOSPreferredBlockSizeKey, MacOSCFStringEncodingAscii);
+            IntPtr value = IORegistryEntryCreateCFProperty(media, key, IntPtr.Zero, 0);
+            CFRelease(key);
+            IOObjectRelease(media);
+
+            // A drive without a disc has no media to look up
+            if (value == IntPtr.Zero)
+                return 0;
+
+            CFNumberGetValue(value, MacOSCFNumberSInt32Type, out int blockSize);
+            CFRelease(value);
+            return blockSize;
+        }
+
+        /// <summary>
+        /// Determine if a raw CD sector starts with the sync pattern of a data sector
+        /// </summary>
+        private static bool HasSyncPattern(byte[] sector)
+        {
+            if (sector[0] != 0x00 || sector[11] != 0x00)
+                return false;
+
+            for (int i = 1; i < 11; i++)
+            {
+                if (sector[i] != 0xFF)
+                    return false;
+            }
+
+            return true;
+        }
+
+        #endregion
+
+        #region Native Interop
+
+        [DllImport(MacOSCoreFoundation)]
+        private static extern IntPtr CFStringCreateWithCString(IntPtr alloc, string cStr, uint encoding);
+
+        [DllImport(MacOSCoreFoundation)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        private static extern bool CFNumberGetValue(IntPtr number, int theType, out int valuePtr);
+
+        [DllImport(MacOSCoreFoundation)]
+        private static extern void CFRelease(IntPtr cf);
+
+        [DllImport(MacOSIOKit)]
+        private static extern IntPtr IOBSDNameMatching(uint mainPort, uint options, string bsdName);
+
+        [DllImport(MacOSIOKit)]
+        private static extern uint IOServiceGetMatchingService(uint mainPort, IntPtr matching);
+
+        [DllImport(MacOSIOKit)]
+        private static extern IntPtr IORegistryEntryCreateCFProperty(uint entry, IntPtr key, IntPtr allocator, uint options);
+
+        [DllImport(MacOSIOKit)]
+        private static extern int IOObjectRelease(uint @object);
 
         #endregion
     }
