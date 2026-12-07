@@ -302,9 +302,11 @@ namespace MPF.CLI.Features
             Console.WriteLine();
             Console.WriteLine("Standalone Options:");
             Console.WriteLine("?, h, help              Show this help text");
+            Console.WriteLine("man                     Write a roff-formatted man page for this program to standard output");
             Console.WriteLine("version                 Print the program version");
             Console.WriteLine("lc, listcodes           List supported comment/content site codes");
             Console.WriteLine("lo, listconfig          List current configuration values");
+            Console.WriteLine("lpm, listpath           List supported path macros for configuration and input");
             Console.WriteLine("lm, listmedia           List supported media types");
             Console.WriteLine("ls, listsystems         List supported system types");
             Console.WriteLine("lp, listprograms        List supported dumping program outputs");

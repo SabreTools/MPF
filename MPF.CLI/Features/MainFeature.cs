@@ -30,7 +30,7 @@ namespace MPF.CLI.Features
         internal readonly StringInput DeviceInput = new(_deviceName, ["-d", "--device"], "Physical drive path (Required if no custom parameters set)");
 
         private const string _fileName = "file";
-        internal readonly StringInput FileInput = new(_fileName, ["-f", "--file"], "Output file path (Required if no custom parameters set)");
+        internal readonly StringInput FileInput = new(_fileName, ["-f", "--file"], "Output file path (Recommended, uses defaults otherwise)");
 
         private const string _mediaTypeName = "media-type";
         internal readonly StringInput PhysicalMediaTypeInput = new(_mediaTypeName, ["-t", "--mediatype"], "Set media type for dumping (Required for DIC)");
