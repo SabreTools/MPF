@@ -82,6 +82,7 @@
 - Avalonia and WPF can't be trimmed yet
 - Nothing can be trimmed yet
 - Align MPF.CLI help text and man page (gmipf)
+- Read the first bytes of a disc on Linux and macOS (gmipf)
 
 ### 3.12.0 (2026-11-23)
 

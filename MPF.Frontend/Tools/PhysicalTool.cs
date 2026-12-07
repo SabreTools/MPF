@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SabreTools.Hashing;
+using SabreTools.IO;
 using SabreTools.RedumpLib.Data;
 using SabreTools.Text.INI;
 
@@ -81,6 +82,20 @@ namespace MPF.Frontend.Tools
                 return null;
             else if (numBytes > 2048)
                 numBytes = 2048;
+
+            // Linux and macOS have no drive letters, so the device of the drive is read
+            if (SystemEnvironment.IsLinux() || SystemEnvironment.IsMacOS())
+            {
+                byte[]? sector = SystemEnvironment.IsLinux()
+                    ? Drive.ReadLinuxFirstSector(drive.DevicePath!)
+                    : Drive.ReadMacOSFirstSector(drive.DevicePath!);
+                if (sector is null)
+                    return null;
+
+                var firstBytes = new byte[numBytes];
+                Array.Copy(sector, firstBytes, numBytes);
+                return firstBytes;
+            }
 
             string drivePath = $"\\\\.\\{drive.Letter}:";
             var firstSector = new byte[numBytes];
