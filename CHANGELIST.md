@@ -80,6 +80,7 @@
 - Put paths in a group box in WPF options window
 - Publish applications as trimmed
 - Avalonia and WPF can't be trimmed yet
+- Nothing can be trimmed yet
 
 ### 3.12.0 (2026-11-23)
 
