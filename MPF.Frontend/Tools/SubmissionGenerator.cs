@@ -668,6 +668,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
                 PS3CFW => InternalProgram.PS3CFW,
                 Redumper => InternalProgram.Redumper,
                 UmdImageCreator => InternalProgram.UmdImageCreator,
+                UMDTool => InternalProgram.UMDTool,
                 WUDD => InternalProgram.WUDD,
                 XboxBackupCreator => InternalProgram.XboxBackupCreator,
                 _ => null,

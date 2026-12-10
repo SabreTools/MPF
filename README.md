@@ -46,7 +46,7 @@ The main CLI has some known limitations that are documented in code and in some 
 
 ## Media Preservation Frontend Checker (MPF.Check)
 
-MPF.Check is a commandline-only program that allows users to generate submission information from their personal rips. This program supports the outputs from Redumper, Aaru, DiscImageCreator, Cleanrip, PS3 custom firmware (CFW), UmdImageCreator, and Xbox Backup Creator (XBC). Running this program without any parameters will display the help text, including all supported parameters.
+MPF.Check is a commandline-only program that allows users to generate submission information from their personal rips. This program supports the outputs from Redumper, Aaru, DiscImageCreator, Cleanrip, PS3 custom firmware (CFW), UmdImageCreator, UMDTool, and Xbox Backup Creator (XBC). Running this program without any parameters will display the help text, including all supported parameters.
 
 If using alongside an application like MPF.UI or MPF.CLI, the genereated configuration files may be used for common settings. Configuration files are stored by default next to the application as `config.json`. This contains all settings for the UI including credentials. In addition to this, the configuration can also be located at `~/Library/Application Support/mpf/config.json` on MacOS, `%localappdata%\mpf\config.json` on Windows, or `~/.config/mpf/config.json` on Unix-like systems. The second path will be used by default if running from a read-only device or folder. If neither directory is readable, no options will be loaded or saved.
 
