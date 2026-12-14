@@ -83,39 +83,21 @@ namespace MPF.Frontend.Tools
             else if (numBytes > 2048)
                 numBytes = 2048;
 
-            // Linux and macOS have no drive letters, so the device of the drive is read
-            if (SystemEnvironment.IsLinux() || SystemEnvironment.IsMacOS())
-            {
-                byte[]? sector = SystemEnvironment.IsLinux()
-                    ? Drive.ReadLinuxFirstSector(drive.DevicePath!)
-                    : Drive.ReadMacOSFirstSector(drive.DevicePath!);
-                if (sector is null)
-                    return null;
+            // Read the first sector of the disc in the drive
+            byte[]? firstSector = null;
+            if (SystemEnvironment.IsWindows())
+                firstSector = Drive.ReadWindowsFirstSector(drive.Letter.Value);
+            else if (SystemEnvironment.IsMacOS())
+                firstSector = Drive.ReadMacOSFirstSector(drive.DevicePath!);
+            else if (SystemEnvironment.IsLinux())
+                firstSector = Drive.ReadLinuxFirstSector(drive.DevicePath!);
 
-                var firstBytes = new byte[numBytes];
-                Array.Copy(sector, firstBytes, numBytes);
-                return firstBytes;
-            }
-
-            string drivePath = $"\\\\.\\{drive.Letter}:";
-            var firstSector = new byte[numBytes];
-            try
-            {
-                // Open the drive as a raw device
-                using var driveStream = new FileStream(drivePath, FileMode.Open, FileAccess.Read);
-
-                // Read the first sector
-                int bytesRead = driveStream.Read(firstSector, 0, numBytes);
-                if (bytesRead < numBytes)
-                    return null;
-            }
-            catch
-            {
-                // Absorb the exception
+            if (firstSector is null)
                 return null;
-            }
 
-            return firstSector;
+            var firstBytes = new byte[numBytes];
+            Array.Copy(firstSector, firstBytes, numBytes);
+            return firstBytes;
         }
 
         #endregion
