@@ -157,6 +157,7 @@ namespace MPF.Frontend
                 InternalProgram.Generic => "Generic",
                 InternalProgram.PS3CFW => "PS3 CFW",
                 InternalProgram.UmdImageCreator => "UmdImageCreator",
+                InternalProgram.UMDTool => "UMDTool",
                 InternalProgram.WUDD => "WUDD",
                 InternalProgram.XboxBackupCreator => "XboxBackupCreator",
 
@@ -342,6 +343,7 @@ namespace MPF.Frontend
                 InternalProgram.Generic => "generic",
                 InternalProgram.PS3CFW => "ps3cfw",
                 InternalProgram.UmdImageCreator => "uic",
+                InternalProgram.UMDTool => "umdtool",
                 InternalProgram.WUDD => "wudd",
                 InternalProgram.XboxBackupCreator => "xbc",
 
@@ -476,6 +478,7 @@ namespace MPF.Frontend
                     or "umd"
                     or "umdcreator"
                     or "umdimagecreator" => InternalProgram.UmdImageCreator,
+                "umdtool" => InternalProgram.UMDTool,
                 "wudd"
                     or "wiiu" => InternalProgram.WUDD,
                 "xbc"

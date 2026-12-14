@@ -1335,6 +1335,7 @@ namespace MPF.Frontend.ViewModels
                     case InternalProgram.Generic:
                     case InternalProgram.PS3CFW:
                     case InternalProgram.UmdImageCreator:
+                    case InternalProgram.UMDTool:
                     case InternalProgram.WUDD:
                     case InternalProgram.XboxBackupCreator:
                         VerboseLogLn($"Unsupported dumping program: {CurrentProgram.LongName()}");
@@ -2663,6 +2664,7 @@ namespace MPF.Frontend.ViewModels
                     case InternalProgram.Generic:
                     case InternalProgram.PS3CFW:
                     case InternalProgram.UmdImageCreator:
+                    case InternalProgram.UMDTool:
                     case InternalProgram.WUDD:
                     case InternalProgram.XboxBackupCreator:
                         VerboseLogLn($"Unsupported dumping program: {CurrentProgram.LongName()}");

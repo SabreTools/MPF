@@ -305,6 +305,7 @@ namespace MPF.Frontend.ViewModels
             InternalProgram.CleanRip,
             InternalProgram.PS3CFW,
             InternalProgram.UmdImageCreator,
+            InternalProgram.UMDTool,
             InternalProgram.WUDD,
             InternalProgram.XboxBackupCreator,
             InternalProgram.Generic,
