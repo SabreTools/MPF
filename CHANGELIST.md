@@ -83,6 +83,7 @@
 - Nothing can be trimmed yet
 - Align MPF.CLI help text and man page (gmipf)
 - Add UMDTool support to Check
+- Read the first bytes of a disc on Linux and macOS (gmipf)
 
 ### 3.12.0 (2026-11-23)
 

@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SabreTools.Hashing;
+using SabreTools.IO;
 using SabreTools.RedumpLib.Data;
 using SabreTools.Text.INI;
 
@@ -82,25 +83,21 @@ namespace MPF.Frontend.Tools
             else if (numBytes > 2048)
                 numBytes = 2048;
 
-            string drivePath = $"\\\\.\\{drive.Letter}:";
-            var firstSector = new byte[numBytes];
-            try
-            {
-                // Open the drive as a raw device
-                using var driveStream = new FileStream(drivePath, FileMode.Open, FileAccess.Read);
+            // Read the first sector of the disc in the drive
+            byte[]? firstSector = null;
+            if (SystemEnvironment.IsWindows())
+                firstSector = Drive.ReadWindowsFirstSector(drive.Letter.Value);
+            else if (SystemEnvironment.IsMacOS())
+                firstSector = Drive.ReadMacOSFirstSector(drive.DevicePath!);
+            else if (SystemEnvironment.IsLinux())
+                firstSector = Drive.ReadLinuxFirstSector(drive.DevicePath!);
 
-                // Read the first sector
-                int bytesRead = driveStream.Read(firstSector, 0, numBytes);
-                if (bytesRead < numBytes)
-                    return null;
-            }
-            catch
-            {
-                // Absorb the exception
+            if (firstSector is null)
                 return null;
-            }
 
-            return firstSector;
+            var firstBytes = new byte[numBytes];
+            Array.Copy(firstSector, firstBytes, numBytes);
+            return firstBytes;
         }
 
         #endregion

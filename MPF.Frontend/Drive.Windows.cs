@@ -1,3 +1,4 @@
+using System.IO;
 #if NET462_OR_GREATER || NETCOREAPP
 using Microsoft.Management.Infrastructure;
 using Microsoft.Management.Infrastructure.Generic;
@@ -39,6 +40,34 @@ namespace MPF.Frontend
                 // No-op
             }
 #endif
+        }
+
+        /// <summary>
+        /// Read the first sector of the disc in a drive on Windows
+        /// </summary>
+        /// <param name="letter">Letter of the drive</param>
+        /// <returns>The 2048 bytes of the sector, null if it cannot be read</returns>
+        internal static byte[]? ReadWindowsFirstSector(char letter)
+        {
+            string drivePath = $"\\\\.\\{letter}:";
+            var firstSector = new byte[2048];
+            try
+            {
+                // Open the drive as a raw device
+                using var driveStream = new FileStream(drivePath, FileMode.Open, FileAccess.Read);
+
+                // Read the first sector
+                int bytesRead = driveStream.Read(firstSector, 0, firstSector.Length);
+                if (bytesRead < firstSector.Length)
+                    return null;
+            }
+            catch
+            {
+                // Absorb the exception
+                return null;
+            }
+
+            return firstSector;
         }
     }
 }

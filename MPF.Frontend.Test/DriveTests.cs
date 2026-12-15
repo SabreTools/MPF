@@ -484,5 +484,97 @@ namespace MPF.Frontend.Test
         }
 
         #endregion
+
+        #region ReadLinuxFirstSector
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("/dev/mpf-test-missing-device")]
+        public void ReadLinuxFirstSector_NoDevice_Null(string devicePath)
+        {
+            Assert.Null(Drive.ReadLinuxFirstSector(devicePath));
+        }
+
+        [Fact]
+        public void ReadLinuxFirstSector_NoOpticalDrive_Null()
+        {
+            // A file of more than one sector can be read like a device, but it is no optical drive
+            string path = typeof(DriveTests).Assembly.Location;
+            Assert.True(new FileInfo(path).Length > 2048);
+
+            Assert.Null(Drive.ReadLinuxFirstSector(path));
+        }
+
+        #endregion
+
+        #region ReadMacOSFirstSector
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("mpf-test-missing-device")]
+        public void ReadMacOSFirstSector_NoDevice_Null(string devicePath)
+        {
+            Assert.Null(Drive.ReadMacOSFirstSector(devicePath));
+        }
+
+        [Theory]
+        [InlineData(1, 16)]
+        [InlineData(2, 24)]
+        public void ReadMacOSFirstSector_RawSector_UserData(byte mode, int userDataStart)
+        {
+            var image = new byte[2 * 2352];
+            for (int i = 1; i < 11; i++)
+            {
+                image[i] = 0xFF;
+            }
+
+            image[15] = mode;
+            image[userDataStart] = 0x53;
+            image[userDataStart + 2047] = 0x45;
+
+            var device = new WholeBlockStream(image, 2352);
+            byte[]? firstSector = Drive.ReadMacOSFirstSector(device, 2352);
+            Assert.NotNull(firstSector);
+            Assert.Equal(2048, firstSector.Length);
+            Assert.Equal(0x53, firstSector[0]);
+            Assert.Equal(0x45, firstSector[2047]);
+            Assert.Equal(1, device.Reads);
+        }
+
+        [Theory]
+        [InlineData(512)]
+        [InlineData(2048)]
+        [InlineData(4096)]
+        public void ReadMacOSFirstSector_Blocks_FirstBytes(int blockSize)
+        {
+            var image = new byte[2 * Math.Max(blockSize, 2048)];
+            image[0] = 0x53;
+            image[2047] = 0x45;
+            image[2048] = 0x99;
+
+            var device = new WholeBlockStream(image, blockSize);
+            byte[]? firstSector = Drive.ReadMacOSFirstSector(device, blockSize);
+            Assert.NotNull(firstSector);
+            Assert.Equal(2048, firstSector.Length);
+            Assert.Equal(0x53, firstSector[0]);
+            Assert.Equal(0x45, firstSector[2047]);
+            Assert.Equal(1, device.Reads);
+        }
+
+        [Fact]
+        public void ReadMacOSFirstSector_AudioSector_Null()
+        {
+            Assert.Null(Drive.ReadMacOSFirstSector(new WholeBlockStream(new byte[2 * 2352], 2352), 2352));
+        }
+
+        [Theory]
+        [InlineData(2048)]
+        [InlineData(2352)]
+        public void ReadMacOSFirstSector_BlankDisc_Null(int blockSize)
+        {
+            Assert.Null(Drive.ReadMacOSFirstSector(new WholeBlockStream([], blockSize), blockSize));
+        }
+
+        #endregion
     }
 }
