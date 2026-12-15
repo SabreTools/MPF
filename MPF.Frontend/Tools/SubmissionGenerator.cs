@@ -472,7 +472,7 @@ C2 Errors Count: {info.DumpingInfo.C2ErrorsCount}
                 DiscIdentity = new DiscIdentitySection()
                 {
                     System = system,
-                    Media = mediaType.ToMediaType(),
+                    Media = mediaType is null ? MediaType.NONE : mediaType.DefaultMediaType,
                     Category = null,
                     Title = string.Empty,
                     ForeignTitle = string.Empty,

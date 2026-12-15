@@ -74,7 +74,18 @@ sudo setcap cap_sys_rawio=ep Programs/Creator/DiscImageCreator.out
 
 ## Build Instructions
 
-To build for .NET 11.0, ensure that the [.NET 11.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) (or later) is installed and included in your `PATH`. Then, run the following commands from command prompt, Powershell, Terminal, or shell:
+Both publish scripts and manual builds require the [.NET 11.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) (or later). Ensure that this is installed and included in your `PATH` before attempting any instructions below.
+
+### Build Scripts
+
+Windows users may run `publish-win.ps1 -IncludeRelease` and Linux users may run `publish-nix.sh -r` to perform a full release build. Both scripts will build and package all variants of MPF.UI, MPF.CLI, and MPF.Check with commandline flags to control what is included. Please see the scripts themselves for a description of all supported commandline flags.
+
+- `publish-win.ps1` requires [7-zip commandline](https://www.7-zip.org/download.html) and [Git for Windows](https://git-scm.com/downloads) to be installed and in `PATH`.
+- `publish-nix.sh` requires `zip` and `git` to be installed and in `PATH`. Optionally, if `wget` is installed and in `PATH`, you can enable pulling dumping programs on publish.
+
+### Manual Builds
+
+All instructions below assume that the commands are being run from the repository root. Run the following commands from command prompt, Powershell, Terminal, or shell:
 
 **MPF.UI (Windows only):**
 
@@ -102,12 +113,7 @@ dotnet build MPF.Check/MPF.Check.csproj --framework net11.0 --runtime [win-x86|w
 
 Choose one of `win-x86`, `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-x64`, or `osx-arm64` depending on the machine you are targeting.
 
-### Build Scripts
-
-Windows users may run `publish-win.ps1` and Linux users may run `publish-nix.sh` to perform a full release build. Both scripts will build and package all variants of MPF.UI, MPF.CLI, and MPF.Check with commandline switches to control what is included.
-
-- `publish-win.ps1` requires [7-zip commandline](https://www.7-zip.org/download.html) and [Git for Windows](https://git-scm.com/downloads) to be installed and in `PATH`.
-- `publish-nix.sh` requires `zip` and `git` to be installed and in `PATH`. Optionally, if `wget` is installed and in `PATH`, you can enable pulling dumping programs on publish.
+Different frameworks may also be targeted depending on the program being built. See the individual `.csproj` files above for more information about the supported frameworks. Please note that all framework builds still require the .NET 11 SDK to be installed.
 
 ## Information
 
