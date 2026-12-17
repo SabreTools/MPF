@@ -85,6 +85,7 @@
 - Add UMDTool support to Check
 - Read the first bytes of a disc on Linux and macOS (gmipf)
 - Clarify build steps, remove need for extension
+- Update packages
 
 ### 3.12.0 (2026-11-23)
 

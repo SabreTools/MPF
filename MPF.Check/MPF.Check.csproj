@@ -56,7 +56,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="SabreTools.CommandLine" Version="1.6.0" />
+        <PackageReference Include="SabreTools.CommandLine" Version="1.7.0" />
         <PackageReference Include="SabreTools.RedumpLib" Version="3.7.2" />
     </ItemGroup>
 
