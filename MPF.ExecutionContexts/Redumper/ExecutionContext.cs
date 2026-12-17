@@ -121,7 +121,11 @@ namespace MPF.ExecutionContexts.Redumper
             [FlagStrings.DumpWriteOffset] = new Int32Input(FlagStrings.DumpWriteOffset),
             [FlagStrings.DumpReadSize] = new Int32Input(FlagStrings.DumpReadSize),
             [FlagStrings.SpiralDriveDreamcast] = new FlagInput(FlagStrings.SpiralDriveDreamcast),
+            [FlagStrings.SpiralDriveDreamcastDisable] = new FlagInput(FlagStrings.SpiralDriveDreamcastDisable),
             [FlagStrings.SpiralDriveLeadoutSectors] = new Int32Input(FlagStrings.SpiralDriveLeadoutSectors),
+            [FlagStrings.SpiralDriveBatchSize] = new Int32Input(FlagStrings.SpiralDriveBatchSize),
+            [FlagStrings.SpiralDriveCapture] = new StringInput(FlagStrings.SpiralDriveCapture),
+            [FlagStrings.SpiralDrivePositional] = new FlagInput(FlagStrings.SpiralDrivePositional),
             [FlagStrings.OverreadLeadout] = new FlagInput(FlagStrings.OverreadLeadout),
             [FlagStrings.ForceUnscrambled] = new FlagInput(FlagStrings.ForceUnscrambled),
             [FlagStrings.ForceRefine] = new FlagInput(FlagStrings.ForceRefine),
@@ -230,7 +234,11 @@ namespace MPF.ExecutionContexts.Redumper
                     FlagStrings.DumpWriteOffset,
                     FlagStrings.DumpReadSize,
                     FlagStrings.SpiralDriveDreamcast,
+                    FlagStrings.SpiralDriveDreamcastDisable,
                     FlagStrings.SpiralDriveLeadoutSectors,
+                    FlagStrings.SpiralDriveBatchSize,
+                    FlagStrings.SpiralDriveCapture,
+                    FlagStrings.SpiralDrivePositional,
                     FlagStrings.OverreadLeadout,
                     FlagStrings.ForceUnscrambled,
                     FlagStrings.ForceRefine,
@@ -476,6 +484,9 @@ namespace MPF.ExecutionContexts.Redumper
                     case CommandStrings.Rings:
                     case CommandStrings.Dump:
                     case CommandStrings.SpiralDump:
+                    case CommandStrings.SpiralWobble:
+                    case CommandStrings.SpiralDreamcast:
+                    case CommandStrings.SpiralRefine:
                     case CommandStrings.DumpExtra:
                     case CommandStrings.Refine:
                     case CommandStrings.DVDKey:

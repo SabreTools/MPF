@@ -87,6 +87,7 @@
 - Clarify build steps, remove need for extension
 - Update packages
 - Update RedumpLib to 3.8.0
+- Update Redumper to build 780
 
 ### 3.12.0 (2026-11-23)
 

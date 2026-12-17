@@ -91,7 +91,11 @@ namespace MPF.ExecutionContexts.Redumper
         public const string DumpWriteOffset = "--dump-write-offset";
         public const string DumpReadSize = "--dump-read-size";
         public const string SpiralDriveDreamcast = "--spiraldrive-dreamcast";
+        public const string SpiralDriveDreamcastDisable = "--spiraldrive-dreamcast-disable";
         public const string SpiralDriveLeadoutSectors = "--spiraldrive-leadout-sectors";
+        public const string SpiralDriveBatchSize = "--spiraldrive-batch-size";
+        public const string SpiralDriveCapture = "--spiraldrive-capture";
+        public const string SpiralDrivePositional = "--spiraldrive-positional";
         public const string OverreadLeadout = "--overread-leadout";
         public const string ForceUnscrambled = "--force-unscrambled";
         public const string ForceRefine = "--force-refine";
