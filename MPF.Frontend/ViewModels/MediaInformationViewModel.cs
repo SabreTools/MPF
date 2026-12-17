@@ -34,14 +34,8 @@ namespace MPF.Frontend.ViewModels
 
         public string? AlternativeTitle
         {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.AlternativeTitle, out var value))
-                    return value;
-
-                return null;
-            }
-            set => SubmissionInfo.DumpMetadata.CommentsSpecialFields[SiteCode.AlternativeTitle] = value ?? string.Empty;
+            get => SubmissionInfo.DiscIdentity.AlternativeTitle;
+            set => SubmissionInfo.DiscIdentity.AlternativeTitle = value;
         }
 
         public string? ForeignTitle
