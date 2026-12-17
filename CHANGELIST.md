@@ -88,6 +88,7 @@
 - Update packages
 - Update RedumpLib to 3.8.0
 - Update Redumper to build 780
+- Remove "EXPERIMENTAL" from rolling description
 
 ### 3.12.0 (2026-11-23)
 
