@@ -92,6 +92,7 @@
 - Add newline before appending fixed security sector hashes
 - Fix XGD extras filesnames for Aaru and XBC
 - XBC only writes fixed security sector hashes
+- Attempt to replace security sector hashes when possible
 
 ### 3.12.0 (2026-11-23)
 

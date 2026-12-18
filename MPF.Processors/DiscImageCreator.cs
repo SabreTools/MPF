@@ -337,7 +337,7 @@ namespace MPF.Processors
                     info.DumpMetadata.PIC = GetPIC($"{basePath}_PIC.bin", trimLength) ?? string.Empty;
                 }
             }
-#pragma warning disable IDE0010
+
             // Extract info based specifically on PhysicalSystem
             if (System == PhysicalSystem.AppleMacintosh
                 || System == PhysicalSystem.EnhancedCD
@@ -394,8 +394,8 @@ namespace MPF.Processors
                 {
                     if (HashTool.GetStandardHashes($"{basePath}_RawSS.bin", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
-                        string ssHashes = $"\n<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
-                        info.DumpMetadata.ExtrasDat += ssHashes;
+                        string ssHashes = $"<rom name=\"{baseFilename}.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
+                        info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>", ssHashes);
                     }
                 }
             }
@@ -435,8 +435,8 @@ namespace MPF.Processors
                 {
                     if (HashTool.GetStandardHashes($"{basePath}_RawSS.bin", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
-                        string ssHashes = $"\n<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
-                        info.DumpMetadata.ExtrasDat += ssHashes;
+                        string ssHashes = $"<rom name=\"{baseFilename}.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
+                        info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>", ssHashes);
                     }
                 }
             }
