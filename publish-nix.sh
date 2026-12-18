@@ -3,10 +3,8 @@
 # This batch file assumes the following:
 # - .NET 11.0 (or newer) SDK is installed and in PATH
 # - zip is installed and in PATH
-# - wget is installed an in PATH
+# - wget is installed an in PATH (optional to download programs)
 # - Git is installed and in PATH (optional for latest commit)
-# - The relevant commandline programs are already downloaded
-#   and put into their respective folders
 #
 # If any of these are not satisfied, the operation may fail
 # in an unpredictable way and result in an incomplete output.
@@ -56,6 +54,16 @@ if ! command -v dotnet >/dev/null 2>&1; then
     echo "The .NET 11 (or greater) SDK needs to be installed and in PATH"
     exit 127
 fi
+
+# Unset download programs flag if wget is not installed
+if [ $INCLUDE_PROGRAMS = true ]; then
+    if ! command -v wget >/dev/null 2>&1; then
+        echo "wget not found, disabling download programs flag"
+        INCLUDE_PROGRAMS=false
+    fi
+fi
+
+exit 0
 
 # Set the current directory as a variable
 BUILD_FOLDER=$PWD

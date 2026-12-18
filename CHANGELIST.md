@@ -96,6 +96,7 @@
 - Handle nullable edge cases better
 - Check for dotnet in publish scripts
 - Only use git if available
+- Check for wget, clarify download requirements in scripts
 
 ### 3.12.0 (2026-11-23)
 
