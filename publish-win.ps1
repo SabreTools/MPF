@@ -25,10 +25,6 @@ param(
     [switch]$INCLUDE_PROGRAMS,
 
     [Parameter(Mandatory = $false)]
-    [Alias("NoBuild")]
-    [switch]$NO_BUILD,
-
-    [Parameter(Mandatory = $false)]
     [Alias("NoArchive")]
     [switch]$NO_ARCHIVE,
 
@@ -38,8 +34,7 @@ param(
 )
 
 # Ensure that the dotnet executable exists
-if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue))
-{
+if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue)) {
     Write-Host "The .NET 11 (or greater) SDK needs to be installed and in PATH"
     exit 127
 }
@@ -67,7 +62,6 @@ Write-Host "  Use all frameworks (-UseAll)              $USE_ALL"
 Write-Host "  Include debug builds (-IncludeDebug)      $INCLUDE_DEBUG"
 Write-Host "  Include release builds (-IncludeRelease)  $INCLUDE_RELEASE"
 Write-Host "  Include programs (-IncludePrograms)       $INCLUDE_PROGRAMS"
-Write-Host "  No build (-NoBuild)                       $NO_BUILD"
 Write-Host "  No archive (-NoArchive)                   $NO_ARCHIVE"
 Write-Host "  Version (-BuildVersion)                   $BUILD_VERSION"
 Write-Host " "
@@ -284,112 +278,109 @@ function Download-Programs {
     }
 }
 
-# Only build if requested
-if (!$NO_BUILD.IsPresent) {
-    # Restore Nuget packages for all builds
-    Write-Host "Restoring Nuget packages"
-    dotnet restore
+# Restore Nuget packages for all builds
+Write-Host "Restoring Nuget packages"
+dotnet restore
 
-    # Create Nuget Packages
-    dotnet pack MPF.ExecutionContexts/MPF.ExecutionContexts.csproj --output $BUILD_FOLDER -c Debug
-    dotnet pack MPF.Processors/MPF.Processors.csproj --output $BUILD_FOLDER -c Debug
+# Create Nuget Packages
+dotnet pack MPF.ExecutionContexts/MPF.ExecutionContexts.csproj --output $BUILD_FOLDER -c Debug
+dotnet pack MPF.Processors/MPF.Processors.csproj --output $BUILD_FOLDER -c Debug
 
-    # Build Avalonia
-    foreach ($FRAMEWORK in $AVALONIA_FRAMEWORKS) {
-        foreach ($RUNTIME in $AVALONIA_RUNTIMES) {
-            # Output the current build
-            Write-Host "===== Build Avalonia - $FRAMEWORK, $RUNTIME ====="
+# Build Avalonia
+foreach ($FRAMEWORK in $AVALONIA_FRAMEWORKS) {
+    foreach ($RUNTIME in $AVALONIA_RUNTIMES) {
+        # Output the current build
+        Write-Host "===== Build Avalonia - $FRAMEWORK, $RUNTIME ====="
 
-            # If we have an invalid combination of framework and runtime
-            if ($VALID_CROSS_PLATFORM_FRAMEWORKS -notcontains $FRAMEWORK -and $VALID_CROSS_PLATFORM_RUNTIMES -contains $RUNTIME) {
-                Write-Host "Skipped due to invalid combination"
-                continue
-            }
+        # If we have an invalid combination of framework and runtime
+        if ($VALID_CROSS_PLATFORM_FRAMEWORKS -notcontains $FRAMEWORK -and $VALID_CROSS_PLATFORM_RUNTIMES -contains $RUNTIME) {
+            Write-Host "Skipped due to invalid combination"
+            continue
+        }
 
-            # If we have Apple silicon but an unsupported framework
-            if ($VALID_APPLE_FRAMEWORKS -notcontains $FRAMEWORK -and $RUNTIME -eq 'osx-arm64') {
-                Write-Host "Skipped due to no Apple Silicon support"
-                continue
-            }
+        # If we have Apple silicon but an unsupported framework
+        if ($VALID_APPLE_FRAMEWORKS -notcontains $FRAMEWORK -and $RUNTIME -eq 'osx-arm64') {
+            Write-Host "Skipped due to no Apple Silicon support"
+            continue
+        }
 
-            # Only include Debug if set
-            if ($INCLUDE_DEBUG.IsPresent) {
-                dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-            }
+        # Only include Debug if set
+        if ($INCLUDE_DEBUG.IsPresent) {
+            dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+        }
 
-            # Only include Release if set
-            if ($INCLUDE_RELEASE.IsPresent) {
-                dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-            }
+        # Only include Release if set
+        if ($INCLUDE_RELEASE.IsPresent) {
+            dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
         }
     }
+}
 
-    # Build UI
-    foreach ($FRAMEWORK in $UI_FRAMEWORKS) {
-        foreach ($RUNTIME in $UI_RUNTIMES) {
-            # Output the current build
-            Write-Host "===== Build UI - $FRAMEWORK, $RUNTIME ====="
+# Build UI
+foreach ($FRAMEWORK in $UI_FRAMEWORKS) {
+    foreach ($RUNTIME in $UI_RUNTIMES) {
+        # Output the current build
+        Write-Host "===== Build UI - $FRAMEWORK, $RUNTIME ====="
 
-            # If we have an invalid combination of framework and runtime
-            if ($VALID_CROSS_PLATFORM_FRAMEWORKS -notcontains $FRAMEWORK -and $VALID_CROSS_PLATFORM_RUNTIMES -contains $RUNTIME) {
-                Write-Host "Skipped due to invalid combination"
-                continue
-            }
+        # If we have an invalid combination of framework and runtime
+        if ($VALID_CROSS_PLATFORM_FRAMEWORKS -notcontains $FRAMEWORK -and $VALID_CROSS_PLATFORM_RUNTIMES -contains $RUNTIME) {
+            Write-Host "Skipped due to invalid combination"
+            continue
+        }
 
-            # If we have Apple silicon but an unsupported framework
-            if ($VALID_APPLE_FRAMEWORKS -notcontains $FRAMEWORK -and $RUNTIME -eq 'osx-arm64') {
-                Write-Host "Skipped due to no Apple Silicon support"
-                continue
-            }
+        # If we have Apple silicon but an unsupported framework
+        if ($VALID_APPLE_FRAMEWORKS -notcontains $FRAMEWORK -and $RUNTIME -eq 'osx-arm64') {
+            Write-Host "Skipped due to no Apple Silicon support"
+            continue
+        }
 
-            # Only include Debug if set
-            if ($INCLUDE_DEBUG.IsPresent) {
-                dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-            }
+        # Only include Debug if set
+        if ($INCLUDE_DEBUG.IsPresent) {
+            dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+        }
 
-            # Only include Release if set
-            if ($INCLUDE_RELEASE.IsPresent) {
-                dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-            }
+        # Only include Release if set
+        if ($INCLUDE_RELEASE.IsPresent) {
+            dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
         }
     }
+}
 
-    # Build Check and CLI
-    foreach ($FRAMEWORK in $CHECK_FRAMEWORKS) {
-        foreach ($RUNTIME in $CHECK_RUNTIMES) {
-            # Output the current build
-            Write-Host "===== Build Check and CLI - $FRAMEWORK, $RUNTIME ====="
+# Build Check and CLI
+foreach ($FRAMEWORK in $CHECK_FRAMEWORKS) {
+    foreach ($RUNTIME in $CHECK_RUNTIMES) {
+        # Output the current build
+        Write-Host "===== Build Check and CLI - $FRAMEWORK, $RUNTIME ====="
 
-            # If we have an invalid combination of framework and runtime
-            if ($VALID_CROSS_PLATFORM_FRAMEWORKS -notcontains $FRAMEWORK -and $VALID_CROSS_PLATFORM_RUNTIMES -contains $RUNTIME) {
-                Write-Host "Skipped due to invalid combination"
-                continue
-            }
+        # If we have an invalid combination of framework and runtime
+        if ($VALID_CROSS_PLATFORM_FRAMEWORKS -notcontains $FRAMEWORK -and $VALID_CROSS_PLATFORM_RUNTIMES -contains $RUNTIME) {
+            Write-Host "Skipped due to invalid combination"
+            continue
+        }
 
-            # If we have Apple silicon but an unsupported framework
-            if ($VALID_APPLE_FRAMEWORKS -notcontains $FRAMEWORK -and $RUNTIME -eq 'osx-arm64') {
-                Write-Host "Skipped due to no Apple Silicon support"
-                continue
-            }
+        # If we have Apple silicon but an unsupported framework
+        if ($VALID_APPLE_FRAMEWORKS -notcontains $FRAMEWORK -and $RUNTIME -eq 'osx-arm64') {
+            Write-Host "Skipped due to no Apple Silicon support"
+            continue
+        }
 
-            # Only include Debug if set
-            if ($INCLUDE_DEBUG.IsPresent) {
-                dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-                dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-            }
+        # Only include Debug if set
+        if ($INCLUDE_DEBUG.IsPresent) {
+            dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+            dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+        }
 
-            # Only include Release if set
-            if ($INCLUDE_RELEASE.IsPresent) {
-                dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-                dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-            }
+        # Only include Release if set
+        if ($INCLUDE_RELEASE.IsPresent) {
+            dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
+            dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
         }
     }
 }
 
 # Only create archives if requested
 if (!$NO_ARCHIVE.IsPresent) {
-     # Only include a version if one exists
+    # Only include a version if one exists
     if ($BUILD_VERSION -ne $null) {
         $VERSION_STRING = "_$BUILD_VERSION"
     }
@@ -466,7 +457,7 @@ if (!$NO_ARCHIVE.IsPresent) {
                     7z a -tzip $BUILD_FOLDER/MPF.UI${VERSION_STRING}_${FRAMEWORK}_${RUNTIME}_debug.zip *
                 }
                 else {
-                   7z a -tzip -x!Programs/* $BUILD_FOLDER/MPF.UI${VERSION_STRING}_${FRAMEWORK}_${RUNTIME}_debug.zip *
+                    7z a -tzip -x!Programs/* $BUILD_FOLDER/MPF.UI${VERSION_STRING}_${FRAMEWORK}_${RUNTIME}_debug.zip *
                 }
             }
 

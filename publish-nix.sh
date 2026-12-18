@@ -14,11 +14,10 @@ USE_ALL=false
 INCLUDE_DEBUG=false
 INCLUDE_RELEASE=false
 INCLUDE_PROGRAMS=false
-NO_BUILD=false
 NO_ARCHIVE=false
 HAS_VERSION=false
 BUILD_VERSION="NONE"
-while getopts "udrpbav:" OPTION; do
+while getopts "udrpav:" OPTION; do
     case $OPTION in
     u)
         USE_ALL=true
@@ -31,9 +30,6 @@ while getopts "udrpbav:" OPTION; do
         ;;
     p)
         INCLUDE_PROGRAMS=true
-        ;;
-    b)
-        NO_BUILD=true
         ;;
     a)
         NO_ARCHIVE=true
@@ -89,7 +85,6 @@ echo "  Use all frameworks (-u)               $USE_ALL"
 echo "  Include debug builds (-d)             $INCLUDE_DEBUG"
 echo "  Include release builds (-r)           $INCLUDE_RELEASE"
 echo "  Include programs (-p)                 $INCLUDE_PROGRAMS"
-echo "  No build (-b)                         $NO_BUILD"
 echo "  No archive (-a)                       $NO_ARCHIVE"
 echo "  Version (-v)                          $HAS_VERSION ($BUILD_VERSION)"
 echo " "
@@ -300,120 +295,117 @@ function download_programs() {
     done
 }
 
-# Only build if requested
-if [ $NO_BUILD = false ]; then
-    # Restore Nuget packages for all builds
-    echo "Restoring Nuget packages"
-    dotnet restore
+# Restore Nuget packages for all builds
+echo "Restoring Nuget packages"
+dotnet restore
 
-    # Create Nuget Packages
-    dotnet pack MPF.ExecutionContexts/MPF.ExecutionContexts.csproj --output $BUILD_FOLDER -c Debug
-    dotnet pack MPF.Processors/MPF.Processors.csproj --output $BUILD_FOLDER -c Debug
+# Create Nuget Packages
+dotnet pack MPF.ExecutionContexts/MPF.ExecutionContexts.csproj --output $BUILD_FOLDER -c Debug
+dotnet pack MPF.Processors/MPF.Processors.csproj --output $BUILD_FOLDER -c Debug
 
-    # Build Avalonia
-    for FRAMEWORK in "${AVALONIA_FRAMEWORKS[@]}"; do
-        for RUNTIME in "${AVALONIA_RUNTIMES[@]}"; do
-            # Output the current build
-            echo "===== Build Avalonia - $FRAMEWORK, $RUNTIME ====="
+# Build Avalonia
+for FRAMEWORK in "${AVALONIA_FRAMEWORKS[@]}"; do
+    for RUNTIME in "${AVALONIA_RUNTIMES[@]}"; do
+        # Output the current build
+        echo "===== Build Avalonia - $FRAMEWORK, $RUNTIME ====="
 
-            # If we have an invalid combination of framework and runtime
-            if [[ ! $(echo ${VALID_CROSS_PLATFORM_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
-                if [[ $(echo ${VALID_CROSS_PLATFORM_RUNTIMES[@]} | fgrep -w $RUNTIME) ]]; then
-                    echo "Skipped due to invalid combination"
-                    continue
-                fi
+        # If we have an invalid combination of framework and runtime
+        if [[ ! $(echo ${VALID_CROSS_PLATFORM_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
+            if [[ $(echo ${VALID_CROSS_PLATFORM_RUNTIMES[@]} | fgrep -w $RUNTIME) ]]; then
+                echo "Skipped due to invalid combination"
+                continue
             fi
+        fi
 
-            # If we have Apple silicon but an unsupported framework
-            if [[ ! $(echo ${VALID_APPLE_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
-                if [ $RUNTIME = "osx-arm64" ]; then
-                    echo "Skipped due to no Apple Silicon support"
-                    continue
-                fi
+        # If we have Apple silicon but an unsupported framework
+        if [[ ! $(echo ${VALID_APPLE_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
+            if [ $RUNTIME = "osx-arm64" ]; then
+                echo "Skipped due to no Apple Silicon support"
+                continue
             fi
+        fi
 
-            # Only include Debug if set
-            if [ $INCLUDE_DEBUG = true ]; then
-                dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-            fi
+        # Only include Debug if set
+        if [ $INCLUDE_DEBUG = true ]; then
+            dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+        fi
 
-            # Only include Release if set
-            if [ $INCLUDE_RELEASE = true ]; then
-                dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-            fi
-        done
+        # Only include Release if set
+        if [ $INCLUDE_RELEASE = true ]; then
+            dotnet publish MPF.Avalonia/MPF.Avalonia.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
+        fi
     done
+done
 
-    # Build UI
-    for FRAMEWORK in "${UI_FRAMEWORKS[@]}"; do
-        for RUNTIME in "${UI_RUNTIMES[@]}"; do
-            # Output the current build
-            echo "===== Build UI - $FRAMEWORK, $RUNTIME ====="
+# Build UI
+for FRAMEWORK in "${UI_FRAMEWORKS[@]}"; do
+    for RUNTIME in "${UI_RUNTIMES[@]}"; do
+        # Output the current build
+        echo "===== Build UI - $FRAMEWORK, $RUNTIME ====="
 
-            # If we have an invalid combination of framework and runtime
-            if [[ ! $(echo ${VALID_CROSS_PLATFORM_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
-                if [[ $(echo ${VALID_CROSS_PLATFORM_RUNTIMES[@]} | fgrep -w $RUNTIME) ]]; then
-                    echo "Skipped due to invalid combination"
-                    continue
-                fi
+        # If we have an invalid combination of framework and runtime
+        if [[ ! $(echo ${VALID_CROSS_PLATFORM_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
+            if [[ $(echo ${VALID_CROSS_PLATFORM_RUNTIMES[@]} | fgrep -w $RUNTIME) ]]; then
+                echo "Skipped due to invalid combination"
+                continue
             fi
+        fi
 
-            # If we have Apple silicon but an unsupported framework
-            if [[ ! $(echo ${VALID_APPLE_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
-                if [ $RUNTIME = "osx-arm64" ]; then
-                    echo "Skipped due to no Apple Silicon support"
-                    continue
-                fi
+        # If we have Apple silicon but an unsupported framework
+        if [[ ! $(echo ${VALID_APPLE_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
+            if [ $RUNTIME = "osx-arm64" ]; then
+                echo "Skipped due to no Apple Silicon support"
+                continue
             fi
+        fi
 
-            # Only include Debug if set
-            if [ $INCLUDE_DEBUG = true ]; then
-                dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-            fi
+        # Only include Debug if set
+        if [ $INCLUDE_DEBUG = true ]; then
+            dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+        fi
 
-            # Only include Release if set
-            if [ $INCLUDE_RELEASE = true ]; then
-                dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-            fi
-        done
+        # Only include Release if set
+        if [ $INCLUDE_RELEASE = true ]; then
+            dotnet publish MPF.UI/MPF.UI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
+        fi
     done
+done
 
-    # Build Check and CLI
-    for FRAMEWORK in "${CHECK_FRAMEWORKS[@]}"; do
-        for RUNTIME in "${CHECK_RUNTIMES[@]}"; do
-            # Output the current build
-            echo "===== Build Check and CLI - $FRAMEWORK, $RUNTIME ====="
+# Build Check and CLI
+for FRAMEWORK in "${CHECK_FRAMEWORKS[@]}"; do
+    for RUNTIME in "${CHECK_RUNTIMES[@]}"; do
+        # Output the current build
+        echo "===== Build Check and CLI - $FRAMEWORK, $RUNTIME ====="
 
-            # If we have an invalid combination of framework and runtime
-            if [[ ! $(echo ${VALID_CROSS_PLATFORM_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
-                if [[ $(echo ${VALID_CROSS_PLATFORM_RUNTIMES[@]} | fgrep -w $RUNTIME) ]]; then
-                    echo "Skipped due to invalid combination"
-                    continue
-                fi
+        # If we have an invalid combination of framework and runtime
+        if [[ ! $(echo ${VALID_CROSS_PLATFORM_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
+            if [[ $(echo ${VALID_CROSS_PLATFORM_RUNTIMES[@]} | fgrep -w $RUNTIME) ]]; then
+                echo "Skipped due to invalid combination"
+                continue
             fi
+        fi
 
-            # If we have Apple silicon but an unsupported framework
-            if [[ ! $(echo ${VALID_APPLE_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
-                if [ $RUNTIME = "osx-arm64" ]; then
-                    echo "Skipped due to no Apple Silicon support"
-                    continue
-                fi
+        # If we have Apple silicon but an unsupported framework
+        if [[ ! $(echo ${VALID_APPLE_FRAMEWORKS[@]} | fgrep -w $FRAMEWORK) ]]; then
+            if [ $RUNTIME = "osx-arm64" ]; then
+                echo "Skipped due to no Apple Silicon support"
+                continue
             fi
+        fi
 
-            # Only include Debug if set
-            if [ $INCLUDE_DEBUG = true ]; then
-                dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-                dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
-            fi
+        # Only include Debug if set
+        if [ $INCLUDE_DEBUG = true ]; then
+            dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+            dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Debug --version-suffix $COMMIT
+        fi
 
-            # Only include Release if set
-            if [ $INCLUDE_RELEASE = true ]; then
-                dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-                dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
-            fi
-        done
+        # Only include Release if set
+        if [ $INCLUDE_RELEASE = true ]; then
+            dotnet publish MPF.Check/MPF.Check.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
+            dotnet publish MPF.CLI/MPF.CLI.csproj -f $FRAMEWORK -r $RUNTIME -c Release --version-suffix $COMMIT
+        fi
     done
-fi
+done
 
 # Only create archives if requested
 if [ $NO_ARCHIVE = false ]; then

@@ -98,6 +98,7 @@
 - Only use git if available
 - Check for wget, clarify download requirements in scripts
 - Check for archiving programs in scripts
+- Builds gated by other flags now
 
 ### 3.12.0 (2026-11-23)
 
