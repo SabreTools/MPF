@@ -91,6 +91,7 @@
 - Remove "EXPERIMENTAL" from rolling description
 - Add newline before appending fixed security sector hashes
 - Fix XGD extras filesnames for Aaru and XBC
+- XBC only writes fixed security sector hashes
 
 ### 3.12.0 (2026-11-23)
 
