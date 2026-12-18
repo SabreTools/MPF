@@ -394,7 +394,7 @@ namespace MPF.Processors
                 {
                     if (HashTool.GetStandardHashes($"{basePath}_RawSS.bin", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
-                        string ssHashes = $"<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
+                        string ssHashes = $"\n<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
                         info.DumpMetadata.ExtrasDat += ssHashes;
                     }
                 }
@@ -435,7 +435,7 @@ namespace MPF.Processors
                 {
                     if (HashTool.GetStandardHashes($"{basePath}_RawSS.bin", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
-                        string ssHashes = $"<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
+                        string ssHashes = $"\n<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
                         info.DumpMetadata.ExtrasDat += ssHashes;
                     }
                 }

@@ -89,6 +89,7 @@
 - Update RedumpLib to 3.8.0
 - Update Redumper to build 780
 - Remove "EXPERIMENTAL" from rolling description
+- Add newline before appending fixed security sector hashes
 
 ### 3.12.0 (2026-11-23)
 
