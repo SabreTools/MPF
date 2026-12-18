@@ -4,7 +4,7 @@
 # - .NET 11.0 (or newer) SDK is installed and in PATH
 # - zip is installed and in PATH
 # - wget is installed an in PATH
-# - Git is installed and in PATH
+# - Git is installed and in PATH (optional for latest commit)
 # - The relevant commandline programs are already downloaded
 #   and put into their respective folders
 #
@@ -60,8 +60,12 @@ fi
 # Set the current directory as a variable
 BUILD_FOLDER=$PWD
 
-# Set the current commit hash
-COMMIT=$(git log --pretty=%H -1)
+# Set the current commit hash, if possible
+if command -v git >/dev/null 2>&1; then
+    COMMIT=$(git log --pretty=%H -1)
+else
+    COMMIT="dirty"
+fi
 
 # Output the selected options
 echo "Selected Options:"

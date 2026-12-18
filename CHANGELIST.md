@@ -95,6 +95,7 @@
 - Attempt to replace security sector hashes when possible
 - Handle nullable edge cases better
 - Check for dotnet in publish scripts
+- Only use git if available
 
 ### 3.12.0 (2026-11-23)
 
