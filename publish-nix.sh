@@ -67,8 +67,6 @@ if [ $NO_ARCHIVE = false ]; then
     fi
 fi
 
-exit 0
-
 # Set the current directory as a variable
 BUILD_FOLDER=$PWD
 

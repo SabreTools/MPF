@@ -99,6 +99,7 @@
 - Check for wget, clarify download requirements in scripts
 - Check for archiving programs in scripts
 - Builds gated by other flags now
+- Remove accidental early exit from debugging
 
 ### 3.12.0 (2026-11-23)
 
