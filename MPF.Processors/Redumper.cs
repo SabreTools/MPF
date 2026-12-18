@@ -324,7 +324,12 @@ namespace MPF.Processors
                     if (HashTool.GetStandardHashes($"{basePath}.fixed.ss", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
                         string ssHashes = $"<rom name=\"{baseFilename}.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
-                        info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*\.ss"" .*/>", ssHashes);
+                        if (info.DumpMetadata.ExtrasDat is null)
+                            info.DumpMetadata.ExtrasDat = ssHashes;
+                        else if (Regex.IsMatch(info.DumpMetadata.ExtrasDat, @"<rom name="".*\.ss"" .*/>"))
+                            info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*\.ss"" .*/>", ssHashes);
+                        else
+                            info.DumpMetadata.ExtrasDat += $"\n{ssHashes}";
                     }
                 }
 

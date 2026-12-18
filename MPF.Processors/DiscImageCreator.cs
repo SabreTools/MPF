@@ -395,7 +395,12 @@ namespace MPF.Processors
                     if (HashTool.GetStandardHashes($"{basePath}_RawSS.bin", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
                         string ssHashes = $"<rom name=\"{baseFilename}.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
-                        info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>", ssHashes);
+                        if (info.DumpMetadata.ExtrasDat is null)
+                            info.DumpMetadata.ExtrasDat = ssHashes;
+                        else if (Regex.IsMatch(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>"))
+                            info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>", ssHashes);
+                        else
+                            info.DumpMetadata.ExtrasDat += $"\n{ssHashes}";
                     }
                 }
             }
@@ -436,7 +441,12 @@ namespace MPF.Processors
                     if (HashTool.GetStandardHashes($"{basePath}_RawSS.bin", out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
                     {
                         string ssHashes = $"<rom name=\"{baseFilename}.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />\n";
-                        info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>", ssHashes);
+                        if (info.DumpMetadata.ExtrasDat is null)
+                            info.DumpMetadata.ExtrasDat = ssHashes;
+                        else if (Regex.IsMatch(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>"))
+                            info.DumpMetadata.ExtrasDat = Regex.Replace(info.DumpMetadata.ExtrasDat, @"<rom name="".*_SS\.bin"" .*/>", ssHashes);
+                        else
+                            info.DumpMetadata.ExtrasDat += $"\n{ssHashes}";
                     }
                 }
             }
