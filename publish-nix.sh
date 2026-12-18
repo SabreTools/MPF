@@ -51,6 +51,12 @@ if ! command -v dotnet >/dev/null 2>&1; then
     exit 127
 fi
 
+# Report and exit if no build type has been selected
+if [[ $INCLUDE_DEBUG = false && $INCLUDE_RELEASE = false ]]; then
+    echo "No build type(s) were selected"
+    exit 2
+fi
+
 # Unset download programs flag if wget is not installed
 if [ $INCLUDE_PROGRAMS = true ]; then
     if ! command -v wget >/dev/null 2>&1; then

@@ -39,6 +39,12 @@ if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue)) {
     exit 127
 }
 
+# Report and exit if no build type has been selected
+if (!$INCLUDE_DEBUG && !$INCLUDE_RELEASE) {
+    Write-Host "No build type(s) were selected"
+    exit 2
+}
+
 # Set the no archive flag if 7-zip is not installed
 if (!$NO_ARCHIVE && !(Get-Command -Name 7z -ErrorAction SilentlyContinue)) {
     Write-Host "7-zip not found, enabling no archive flag"
