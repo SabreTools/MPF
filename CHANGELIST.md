@@ -94,6 +94,7 @@
 - XBC only writes fixed security sector hashes
 - Attempt to replace security sector hashes when possible
 - Handle nullable edge cases better
+- Check for dotnet in publish scripts
 
 ### 3.12.0 (2026-11-23)
 
