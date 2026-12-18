@@ -2,7 +2,7 @@
 
 # This batch file assumes the following:
 # - .NET 11.0 (or newer) SDK is installed and in PATH
-# - zip is installed and in PATH
+# - zip is installed and in PATH (required for archiving)
 # - wget is installed an in PATH (optional to download programs)
 # - Git is installed and in PATH (optional for latest commit)
 #
@@ -60,6 +60,14 @@ if [ $INCLUDE_PROGRAMS = true ]; then
     if ! command -v wget >/dev/null 2>&1; then
         echo "wget not found, disabling download programs flag"
         INCLUDE_PROGRAMS=false
+    fi
+fi
+
+# Set the no archive flag if zip is not installed
+if [ $NO_ARCHIVE = false ]; then
+    if ! command -v zip >/dev/null 2>&1; then
+        echo "zip not found, enabling no archive flag"
+        NO_ARCHIVE=true
     fi
 fi
 

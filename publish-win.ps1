@@ -1,6 +1,6 @@
 # This batch file assumes the following:
 # - .NET 11.0 (or newer) SDK is installed and in PATH
-# - 7-zip commandline (7z.exe) is installed and in PATH
+# - 7-zip commandline (7z.exe) is installed and in PATH (required for archiving)
 # - Git is installed and in PATH (optional for latest commit)
 #
 # If any of these are not satisfied, the operation may fail
@@ -42,6 +42,12 @@ if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue))
 {
     Write-Host "The .NET 11 (or greater) SDK needs to be installed and in PATH"
     exit 127
+}
+
+# Set the no archive flag if 7-zip is not installed
+if (!$NO_ARCHIVE && !(Get-Command -Name 7z -ErrorAction SilentlyContinue)) {
+    Write-Host "7-zip not found, enabling no archive flag"
+    $NO_ARCHIVE = $true
 }
 
 # Set the current directory as a variable
