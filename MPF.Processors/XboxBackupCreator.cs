@@ -94,12 +94,13 @@ namespace MPF.Processors
                 }
             }
 
+            string baseFilename = Path.GetFileName(basePath);
             info.DumpMetadata.ExtrasDat = string.Empty;
             if (HashTool.GetStandardHashes(Path.Combine(outputDirectory, "DMI.bin"), out long dmiSize, out string? dmiCrc, out string? dmiMd5, out string? dmiSha1))
-                info.DumpMetadata.ExtrasDat += $"<rom name=\"DMI.bin\" size=\"{dmiSize}\" crc=\"{dmiCrc}\" md5=\"{dmiMd5}\" sha1=\"{dmiSha1}\" />";
+                info.DumpMetadata.ExtrasDat += $"<rom name=\"{baseFilename}.dmi\" size=\"{dmiSize}\" crc=\"{dmiCrc}\" md5=\"{dmiMd5}\" sha1=\"{dmiSha1}\" />";
 
             if (HashTool.GetStandardHashes(Path.Combine(outputDirectory, "PFI.bin"), out long pfiSize, out string? pfiCrc, out string? pfiMd5, out string? pfiSha1))
-                info.DumpMetadata.ExtrasDat += $"<rom name=\"PFI.bin\" size=\"{pfiSize}\" crc=\"{pfiCrc}\" md5=\"{pfiMd5}\" sha1=\"{pfiSha1}\" />";
+                info.DumpMetadata.ExtrasDat += $"<rom name=\"{baseFilename}.pfi\" size=\"{pfiSize}\" crc=\"{pfiCrc}\" md5=\"{pfiMd5}\" sha1=\"{pfiSha1}\" />";
 
             // Only record SS hash if it is valid
             if (ProcessingTool.IsFixedSS(Path.Combine(outputDirectory, "SS.bin")))
@@ -110,7 +111,7 @@ namespace MPF.Processors
                     info.DumpMetadata.SectorRanges = ranges;
 
                 if (HashTool.GetStandardHashes(Path.Combine(outputDirectory, "SS.bin"), out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
-                    info.DumpMetadata.ExtrasDat += $"<rom name=\"SS.bin\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />";
+                    info.DumpMetadata.ExtrasDat += $"<rom name=\"{baseFilename}.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />";
             }
             else if (ProcessingTool.FixSS(Path.Combine(outputDirectory, "SS.bin"), Path.Combine(outputDirectory, "SS.fixed.bin")))
             {
@@ -120,7 +121,7 @@ namespace MPF.Processors
                     info.DumpMetadata.SectorRanges = ranges;
 
                 if (HashTool.GetStandardHashes(Path.Combine(outputDirectory, "SS.fixed.bin"), out long ssSize, out string? ssCrc, out string? ssMd5, out string? ssSha1))
-                    info.DumpMetadata.ExtrasDat += $"<rom name=\"SS.bin\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />";
+                    info.DumpMetadata.ExtrasDat += $"<rom name=\"{baseFilename}.fixed.ss\" size=\"{ssSize}\" crc=\"{ssCrc}\" md5=\"{ssMd5}\" sha1=\"{ssSha1}\" />";
             }
         }
 

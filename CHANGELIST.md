@@ -90,6 +90,7 @@
 - Update Redumper to build 780
 - Remove "EXPERIMENTAL" from rolling description
 - Add newline before appending fixed security sector hashes
+- Fix XGD extras filesnames for Aaru and XBC
 
 ### 3.12.0 (2026-11-23)
 
