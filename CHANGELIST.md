@@ -101,6 +101,7 @@
 - Builds gated by other flags now
 - Remove accidental early exit from debugging
 - Report if no build type selected in publish script
+- Fix errantly-modified string in Avalonia
 
 ### 3.12.0 (2026-11-23)
 
