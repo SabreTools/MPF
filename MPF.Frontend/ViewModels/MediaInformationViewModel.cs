@@ -778,11 +778,11 @@ namespace MPF.Frontend.ViewModels
         {
             get
             {
-#pragma warning disable IDE0010
                 switch (SubmissionInfo?.DiscIdentity?.Media)
                 {
                     case MediaType.CD:
                     case MediaType.GDROM:
+                    case MediaType.MILCD:
                         return true;
 
                     case MediaType.DVD5:
@@ -805,6 +805,9 @@ namespace MPF.Frontend.ViewModels
                     case MediaType.UMDDL:
                         return true;
 
+                    case MediaType.XGD:
+                        return true;
+
                     // Allow all possible fields for unknown media types
                     case MediaType.NONE:
                         return true;
@@ -813,7 +816,6 @@ namespace MPF.Frontend.ViewModels
                     default:
                         return false;
                 }
-#pragma warning restore IDE0010
             }
         }
 
@@ -855,11 +857,11 @@ namespace MPF.Frontend.ViewModels
         {
             get
             {
-#pragma warning disable IDE0010
                 switch (SubmissionInfo?.DiscIdentity?.Media)
                 {
                     case MediaType.CD:
                     case MediaType.GDROM:
+                    case MediaType.MILCD:
                         return false;
 
                     case MediaType.DVD5:
@@ -896,6 +898,9 @@ namespace MPF.Frontend.ViewModels
                     case MediaType.UMDDL:
                         return true;
 
+                    case MediaType.XGD:
+                        return true;
+
                     // Allow all possible fields for unknown media types
                     case MediaType.NONE:
                         return true;
@@ -904,7 +909,6 @@ namespace MPF.Frontend.ViewModels
                     default:
                         return false;
                 }
-#pragma warning restore IDE0010
             }
         }
 
@@ -934,11 +938,11 @@ namespace MPF.Frontend.ViewModels
         {
             get
             {
-#pragma warning disable IDE0010
                 switch (SubmissionInfo?.DiscIdentity?.Media)
                 {
                     case MediaType.CD:
                     case MediaType.GDROM:
+                    case MediaType.MILCD:
                         return false;
 
                     case MediaType.DVD5:
@@ -975,6 +979,9 @@ namespace MPF.Frontend.ViewModels
                     case MediaType.UMDDL:
                         return false;
 
+                    case MediaType.XGD:
+                        return false;
+
                     // Allow all possible fields for unknown media types
                     case MediaType.NONE:
                         return true;
@@ -983,7 +990,6 @@ namespace MPF.Frontend.ViewModels
                     default:
                         return false;
                 }
-#pragma warning restore IDE0010
             }
         }
 
@@ -1013,11 +1019,11 @@ namespace MPF.Frontend.ViewModels
         {
             get
             {
-#pragma warning disable IDE0010
                 switch (SubmissionInfo?.DiscIdentity?.Media)
                 {
                     case MediaType.CD:
                     case MediaType.GDROM:
+                    case MediaType.MILCD:
                         return false;
 
                     case MediaType.DVD5:
@@ -1054,6 +1060,9 @@ namespace MPF.Frontend.ViewModels
                     case MediaType.UMDDL:
                         return false;
 
+                    case MediaType.XGD:
+                        return false;
+
                     // Allow all possible fields for unknown media types
                     case MediaType.NONE:
                         return true;
@@ -1062,7 +1071,6 @@ namespace MPF.Frontend.ViewModels
                     default:
                         return false;
                 }
-#pragma warning restore IDE0010
             }
         }
 
@@ -1092,11 +1100,11 @@ namespace MPF.Frontend.ViewModels
         {
             get
             {
-#pragma warning disable IDE0010
                 switch (SubmissionInfo?.DiscIdentity?.Media)
                 {
                     case MediaType.CD:
                     case MediaType.GDROM:
+                    case MediaType.MILCD:
                         return true;
 
                     case MediaType.DVD5:
@@ -1119,6 +1127,9 @@ namespace MPF.Frontend.ViewModels
                     case MediaType.UMDDL:
                         return true;
 
+                    case MediaType.XGD:
+                        return true;
+
                     // Allow all possible fields for unknown media types
                     case MediaType.NONE:
                         return true;
@@ -1127,7 +1138,6 @@ namespace MPF.Frontend.ViewModels
                     default:
                         return false;
                 }
-#pragma warning restore IDE0010
             }
         }
 

@@ -102,6 +102,7 @@
 - Remove accidental early exit from debugging
 - Report if no build type selected in publish script
 - Fix errantly-modified string in Avalonia
+- Ensure XGD show ringcodes in media information window
 
 ### 3.12.0 (2026-11-23)
 
