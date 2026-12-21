@@ -33,6 +33,7 @@ namespace MPF.ExecutionContexts.Redumper
         public const string DrivePregapStart = "--drive-pregap-start";
         public const string DriveReadMethod = "--drive-read-method";
         public const string DriveSectorOrder = "--drive-sector-order";
+        public const string AutoDetect = "--auto-detect";
 
         #endregion
 
@@ -65,8 +66,8 @@ namespace MPF.ExecutionContexts.Redumper
 
         public const string ForceSplit = "--force-split";
         public const string LeaveUnchanged = "--leave-unchanged";
-        public const string AutoDetect = "--auto-detect";
         public const string ForceQTOC = "--force-qtoc";
+        public const string LegacySubs = "--legacy-subs";
         public const string SkipFill = "--skip-fill";
         public const string FilesystemTrim = "--filesystem-trim";
 
@@ -76,6 +77,17 @@ namespace MPF.ExecutionContexts.Redumper
 
         public const string DriveTestSkipPlextorLeadin = "--drive-test-skip-plextor-leadin";
         public const string DriveTestSkipCacheRead = "--drive-test-skip-cache-read";
+
+        #endregion
+
+        #region SpiralDrive
+
+        public const string SpiralDriveDreamcast = "--spiraldrive-dreamcast";
+        public const string SpiralDriveDreamcastDisable = "--spiraldrive-dreamcast-disable";
+        public const string SpiralDriveLeadoutSectors = "--spiraldrive-leadout-sectors";
+        public const string SpiralDriveBatchSize = "--spiraldrive-batch-size";
+        public const string SpiralDriveCapture = "--spiraldrive-capture";
+        public const string SpiralDrivePositional = "--spiraldrive-positional";
 
         #endregion
 
@@ -90,12 +102,6 @@ namespace MPF.ExecutionContexts.Redumper
         public const string Skip = "--skip";
         public const string DumpWriteOffset = "--dump-write-offset";
         public const string DumpReadSize = "--dump-read-size";
-        public const string SpiralDriveDreamcast = "--spiraldrive-dreamcast";
-        public const string SpiralDriveDreamcastDisable = "--spiraldrive-dreamcast-disable";
-        public const string SpiralDriveLeadoutSectors = "--spiraldrive-leadout-sectors";
-        public const string SpiralDriveBatchSize = "--spiraldrive-batch-size";
-        public const string SpiralDriveCapture = "--spiraldrive-capture";
-        public const string SpiralDrivePositional = "--spiraldrive-positional";
         public const string OverreadLeadout = "--overread-leadout";
         public const string ForceUnscrambled = "--force-unscrambled";
         public const string ForceRefine = "--force-refine";
@@ -111,7 +117,8 @@ namespace MPF.ExecutionContexts.Redumper
         #region Undocumented
 
         public const string Debug = "--debug";
-        public const string LegacySubs = "--legacy-subs";
+        public const string HostCertificate = "--host-certificate";
+        public const string HostPrivateKey = "--host-private-key";
 
         #endregion
     }

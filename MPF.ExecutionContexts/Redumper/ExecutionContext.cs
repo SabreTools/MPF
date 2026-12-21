@@ -78,6 +78,7 @@ namespace MPF.ExecutionContexts.Redumper
             [FlagStrings.DrivePregapStart] = new Int32Input(FlagStrings.DrivePregapStart),
             [FlagStrings.DriveReadMethod] = new StringInput(FlagStrings.DriveReadMethod),
             [FlagStrings.DriveSectorOrder] = new StringInput(FlagStrings.DriveSectorOrder),
+            [FlagStrings.AutoDetect] = new FlagInput(FlagStrings.AutoDetect),
 
             // Drive Specific
             [FlagStrings.PlextorSkipLeadin] = new FlagInput(FlagStrings.PlextorSkipLeadin),
@@ -101,14 +102,22 @@ namespace MPF.ExecutionContexts.Redumper
             // Split
             [FlagStrings.ForceSplit] = new FlagInput(FlagStrings.ForceSplit),
             [FlagStrings.LeaveUnchanged] = new FlagInput(FlagStrings.LeaveUnchanged),
-            [FlagStrings.AutoDetect] = new FlagInput(FlagStrings.AutoDetect),
             [FlagStrings.ForceQTOC] = new FlagInput(FlagStrings.ForceQTOC),
+            [FlagStrings.LegacySubs] = new FlagInput(FlagStrings.LegacySubs),
             [FlagStrings.SkipFill] = new UInt8Input(FlagStrings.SkipFill),
             [FlagStrings.FilesystemTrim] = new FlagInput(FlagStrings.FilesystemTrim),
 
             // Drive Test
             [FlagStrings.DriveTestSkipPlextorLeadin] = new FlagInput(FlagStrings.DriveTestSkipPlextorLeadin),
             [FlagStrings.DriveTestSkipCacheRead] = new FlagInput(FlagStrings.DriveTestSkipCacheRead),
+
+            // SpiralDrive
+            [FlagStrings.SpiralDriveDreamcast] = new FlagInput(FlagStrings.SpiralDriveDreamcast),
+            [FlagStrings.SpiralDriveDreamcastDisable] = new FlagInput(FlagStrings.SpiralDriveDreamcastDisable),
+            [FlagStrings.SpiralDriveLeadoutSectors] = new Int32Input(FlagStrings.SpiralDriveLeadoutSectors),
+            [FlagStrings.SpiralDriveBatchSize] = new Int32Input(FlagStrings.SpiralDriveBatchSize),
+            [FlagStrings.SpiralDriveCapture] = new StringInput(FlagStrings.SpiralDriveCapture),
+            [FlagStrings.SpiralDrivePositional] = new FlagInput(FlagStrings.SpiralDrivePositional),
 
             // Miscellaneous
             [FlagStrings.Continue] = new StringInput(FlagStrings.Continue),
@@ -120,12 +129,6 @@ namespace MPF.ExecutionContexts.Redumper
             [FlagStrings.Skip] = new StringInput(FlagStrings.Skip),
             [FlagStrings.DumpWriteOffset] = new Int32Input(FlagStrings.DumpWriteOffset),
             [FlagStrings.DumpReadSize] = new Int32Input(FlagStrings.DumpReadSize),
-            [FlagStrings.SpiralDriveDreamcast] = new FlagInput(FlagStrings.SpiralDriveDreamcast),
-            [FlagStrings.SpiralDriveDreamcastDisable] = new FlagInput(FlagStrings.SpiralDriveDreamcastDisable),
-            [FlagStrings.SpiralDriveLeadoutSectors] = new Int32Input(FlagStrings.SpiralDriveLeadoutSectors),
-            [FlagStrings.SpiralDriveBatchSize] = new Int32Input(FlagStrings.SpiralDriveBatchSize),
-            [FlagStrings.SpiralDriveCapture] = new StringInput(FlagStrings.SpiralDriveCapture),
-            [FlagStrings.SpiralDrivePositional] = new FlagInput(FlagStrings.SpiralDrivePositional),
             [FlagStrings.OverreadLeadout] = new FlagInput(FlagStrings.OverreadLeadout),
             [FlagStrings.ForceUnscrambled] = new FlagInput(FlagStrings.ForceUnscrambled),
             [FlagStrings.ForceRefine] = new FlagInput(FlagStrings.ForceRefine),
@@ -138,7 +141,8 @@ namespace MPF.ExecutionContexts.Redumper
 
             // Undocumented
             [FlagStrings.Debug] = new FlagInput(FlagStrings.Debug),
-            [FlagStrings.LegacySubs] = new FlagInput(FlagStrings.LegacySubs),
+            [FlagStrings.HostCertificate] = new StringInput(FlagStrings.HostCertificate),
+            [FlagStrings.HostPrivateKey] = new StringInput(FlagStrings.HostPrivateKey),
         };
 
         #endregion
@@ -191,6 +195,7 @@ namespace MPF.ExecutionContexts.Redumper
                     FlagStrings.DrivePregapStart,
                     FlagStrings.DriveReadMethod,
                     FlagStrings.DriveSectorOrder,
+                    FlagStrings.AutoDetect,
 
                     // Drive Specific
                     FlagStrings.PlextorSkipLeadin,
@@ -214,14 +219,22 @@ namespace MPF.ExecutionContexts.Redumper
                     // Split
                     FlagStrings.ForceSplit,
                     FlagStrings.LeaveUnchanged,
-                    FlagStrings.AutoDetect,
                     FlagStrings.ForceQTOC,
+                    FlagStrings.LegacySubs,
                     FlagStrings.SkipFill,
                     FlagStrings.FilesystemTrim,
 
                     // Drive Test
                     FlagStrings.DriveTestSkipPlextorLeadin,
                     FlagStrings.DriveTestSkipCacheRead,
+
+                    // SpiralDrive
+                    FlagStrings.SpiralDriveDreamcast,
+                    FlagStrings.SpiralDriveDreamcastDisable,
+                    FlagStrings.SpiralDriveLeadoutSectors,
+                    FlagStrings.SpiralDriveBatchSize,
+                    FlagStrings.SpiralDriveCapture,
+                    FlagStrings.SpiralDrivePositional,
 
                     // Miscellaneous
                     FlagStrings.Continue,
@@ -233,12 +246,6 @@ namespace MPF.ExecutionContexts.Redumper
                     FlagStrings.Skip,
                     FlagStrings.DumpWriteOffset,
                     FlagStrings.DumpReadSize,
-                    FlagStrings.SpiralDriveDreamcast,
-                    FlagStrings.SpiralDriveDreamcastDisable,
-                    FlagStrings.SpiralDriveLeadoutSectors,
-                    FlagStrings.SpiralDriveBatchSize,
-                    FlagStrings.SpiralDriveCapture,
-                    FlagStrings.SpiralDrivePositional,
                     FlagStrings.OverreadLeadout,
                     FlagStrings.ForceUnscrambled,
                     FlagStrings.ForceRefine,
@@ -251,7 +258,8 @@ namespace MPF.ExecutionContexts.Redumper
 
                     // Undocumented
                     FlagStrings.Debug,
-                    FlagStrings.LegacySubs,
+                    FlagStrings.HostCertificate,
+                    FlagStrings.HostPrivateKey,
                 ],
             };
         }
