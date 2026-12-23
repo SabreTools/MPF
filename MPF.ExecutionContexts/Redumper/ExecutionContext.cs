@@ -492,6 +492,8 @@ namespace MPF.ExecutionContexts.Redumper
                     case CommandStrings.Rings:
                     case CommandStrings.Dump:
                     case CommandStrings.SpiralDump:
+                    case CommandStrings.SpiralTages:
+                    case CommandStrings.SpiralTagesExtract:
                     case CommandStrings.SpiralWobble:
                     case CommandStrings.SpiralDreamcast:
                     case CommandStrings.SpiralRefine:

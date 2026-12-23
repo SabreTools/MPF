@@ -540,6 +540,7 @@ namespace MPF.Processors
                     new($"{outputFilename}.state.zst", OutputFileFlags.Zippable),
                     new($"{outputFilename}.subcode", OutputFileFlags.Zippable),
                     new($"{outputFilename}.subcode.zst", OutputFileFlags.Zippable),
+                    new($"{outputFilename}.tages.bin", OutputFileFlags.Zippable),
                     new($"{outputFilename}.toc", OutputFileFlags.Required | OutputFileFlags.Zippable),
                 ];
 

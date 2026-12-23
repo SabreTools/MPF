@@ -10,6 +10,8 @@ namespace MPF.ExecutionContexts.Redumper
         public const string Rings = "rings";
         public const string Dump = "dump";
         public const string SpiralDump = "spiral::dump";
+        public const string SpiralTages = "spiral::tages";
+        public const string SpiralTagesExtract = "spiral::tages::extract";
         public const string SpiralWobble = "spiral::wobble";
         public const string SpiralDreamcast = "spiral::dreamcast";
         public const string SpiralRefine = "spiral::refine";

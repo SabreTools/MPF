@@ -103,7 +103,7 @@ namespace MPF.Processors.Test
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
 
             var actual = processor.GetOutputFiles(PhysicalMediaType.CDROM, outputDirectory, outputFilename);
-            Assert.Equal(20, actual.Count);
+            Assert.Equal(21, actual.Count);
         }
 
         [Fact]
@@ -253,7 +253,7 @@ namespace MPF.Processors.Test
             string outputFilename = "test.cue";
             var processor = new Redumper(PhysicalSystem.IBMPCcompatible);
             var actual = processor.GetZippableFilePaths(PhysicalMediaType.CDROM, outputDirectory, outputFilename);
-            Assert.Equal(11, actual.Count);
+            Assert.Equal(12, actual.Count);
         }
 
         #endregion
