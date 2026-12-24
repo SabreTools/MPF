@@ -1418,32 +1418,6 @@ namespace MPF.Frontend.ViewModels
 
         public bool VolumeLabelVisible => VolumeLabel is not null;
 
-        public string? XeMID
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.XeMID, out var value))
-                    return value;
-
-                return null;
-            }
-        }
-
-        public bool XeMIDVisible => XeMID is not null;
-
-        public string? XMID
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.XMID, out var value))
-                    return value;
-
-                return null;
-            }
-        }
-
-        public bool XMIDVisible => XMID is not null;
-
         #endregion
 
         #region Dumping Info (Moderation-only)
