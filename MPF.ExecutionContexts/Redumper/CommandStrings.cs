@@ -17,6 +17,8 @@ namespace MPF.ExecutionContexts.Redumper
         public const string SpiralRefine = "spiral::refine";
         public const string DumpExtra = "dump::extra";
         public const string Refine = "refine";
+        public const string Repair = "repair";
+        public const string RepairReset = "repair::reset";
         public const string DVDKey = "dvdkey";
         public const string Eject = "eject";
         public const string DVDIsoKey = "dvdisokey";

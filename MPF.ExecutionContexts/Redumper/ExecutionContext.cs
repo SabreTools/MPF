@@ -110,6 +110,7 @@ namespace MPF.ExecutionContexts.Redumper
             // Drive Test
             [FlagStrings.DriveTestSkipPlextorLeadin] = new FlagInput(FlagStrings.DriveTestSkipPlextorLeadin),
             [FlagStrings.DriveTestSkipCacheRead] = new FlagInput(FlagStrings.DriveTestSkipCacheRead),
+            [FlagStrings.DriveTestReference] = new StringInput(FlagStrings.DriveTestReference),
 
             // SpiralDrive
             [FlagStrings.SpiralDriveDreamcast] = new FlagInput(FlagStrings.SpiralDriveDreamcast),
@@ -227,6 +228,7 @@ namespace MPF.ExecutionContexts.Redumper
                     // Drive Test
                     FlagStrings.DriveTestSkipPlextorLeadin,
                     FlagStrings.DriveTestSkipCacheRead,
+                    FlagStrings.DriveTestReference,
 
                     // SpiralDrive
                     FlagStrings.SpiralDriveDreamcast,
@@ -499,6 +501,8 @@ namespace MPF.ExecutionContexts.Redumper
                     case CommandStrings.SpiralRefine:
                     case CommandStrings.DumpExtra:
                     case CommandStrings.Refine:
+                    case CommandStrings.Repair:
+                    case CommandStrings.RepairReset:
                     case CommandStrings.DVDKey:
                     case CommandStrings.Eject:
                     case CommandStrings.DVDIsoKey:

@@ -77,6 +77,7 @@ namespace MPF.ExecutionContexts.Redumper
 
         public const string DriveTestSkipPlextorLeadin = "--drive-test-skip-plextor-leadin";
         public const string DriveTestSkipCacheRead = "--drive-test-skip-cache-read";
+        public const string DriveTestReference = "--drive-test-reference";
 
         #endregion
 

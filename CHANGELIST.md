@@ -106,6 +106,7 @@
 - Update Redumper to build 783
 - Update Redumper to build 786
 - Deprecate XMID/XeMID pseudo-tags
+- Update Redumper to build 789
 
 ### 3.12.0 (2026-11-23)
 
