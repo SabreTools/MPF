@@ -878,14 +878,6 @@
                                                     IsReadOnly="True"
                                                     Text="{Binding VolumeLabel, Mode=OneWay}"
                                                     Visibility="{Binding Path=VolumeLabelVisible, Converter={StaticResource BoolToVis}}"/>
-                                <controls:UserInput Label="XeMID"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding XeMID, Mode=OneWay}"
-                                                    Visibility="{Binding Path=XeMIDVisible, Converter={StaticResource BoolToVis}}"/>
-                                <controls:UserInput Label="XMID"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding XMID, Mode=OneWay}"
-                                                    Visibility="{Binding Path=XMIDVisible, Converter={StaticResource BoolToVis}}"/>
                             </StackPanel>
                         </GroupBox>
                     </ScrollViewer>

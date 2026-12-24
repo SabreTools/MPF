@@ -359,19 +359,6 @@ namespace MPF.Processors
             }
             else if (System == PhysicalSystem.MicrosoftXbox)
             {
-                string xmidString = ProcessingTool.GetXMID($"{basePath}_DMI.bin");
-                var xmid = SabreTools.Wrappers.XMID.Create(xmidString);
-                if (xmid is not null)
-                {
-                    info.DumpMetadata.CommentsSpecialFields[SiteCode.XMID] = xmidString?.TrimEnd('\0') ?? string.Empty;
-                    info.DiscIdentifiers.DiscSerials = xmid.Serial ?? string.Empty;
-                    if (!redumpCompat)
-                    {
-                        info.DiscIdentifiers.Version = xmid.Version ?? string.Empty;
-                        info.RegionsAndLanguages.Regions = ProcessingTool.GetXGDRegions(xmid.Model.RegionIdentifier);
-                    }
-                }
-
                 // If we have the new, external DAT
                 if (File.Exists($"{basePath}_suppl.dat"))
                 {
@@ -406,18 +393,6 @@ namespace MPF.Processors
             }
             else if (System == PhysicalSystem.MicrosoftXbox360)
             {
-                string xemidString = ProcessingTool.GetXeMID($"{basePath}_DMI.bin");
-                var xemid = SabreTools.Wrappers.XeMID.Create(xemidString);
-                if (xemid is not null)
-                {
-                    info.DumpMetadata.CommentsSpecialFields[SiteCode.XeMID] = xemidString?.TrimEnd('\0') ?? string.Empty;
-                    info.DiscIdentifiers.DiscSerials = xemid.Serial ?? string.Empty;
-                    if (!redumpCompat)
-                        info.DiscIdentifiers.Version = xemid.Version ?? string.Empty;
-
-                    info.RegionsAndLanguages.Regions = ProcessingTool.GetXGDRegions(xemid.Model.RegionIdentifier);
-                }
-
                 // If we have the new, external DAT
                 if (File.Exists($"{basePath}_suppl.dat"))
                 {

@@ -664,14 +664,6 @@
                                                     IsReadOnly="True"
                                                     Text="{Binding VolumeLabel, Mode=OneWay}"
                                                     IsVisible="{Binding VolumeLabelVisible}" />
-                                <controls:UserInput Label="XeMID"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding XeMID, Mode=OneWay}"
-                                                    IsVisible="{Binding XeMIDVisible}" />
-                                <controls:UserInput Label="XMID"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding XMID, Mode=OneWay}"
-                                                    IsVisible="{Binding XMIDVisible}" />
                             </StackPanel>
                         </Border>
                     </ScrollViewer>

@@ -292,32 +292,6 @@ namespace MPF.Processors
                 if (!File.Exists($"{basePath}.ss"))
                     ProcessingTool.FixSS($"{basePath}.security", $"{basePath}.ss");
 
-                string xmidString = ProcessingTool.GetXMID($"{basePath}.dmi").Trim('\0');
-                if (!string.IsNullOrEmpty(xmidString))
-                {
-                    info.DumpMetadata.CommentsSpecialFields[SiteCode.XMID] = xmidString;
-                    var xmid = SabreTools.Wrappers.XMID.Create(xmidString);
-                    info.DiscIdentifiers.DiscSerials = xmid?.Serial ?? string.Empty;
-                    if (!redumpCompat)
-                    {
-                        info.DiscIdentifiers.Version = xmid?.Version ?? string.Empty;
-                        info.RegionsAndLanguages.Regions = ProcessingTool.GetXGDRegions(xmid?.Model.RegionIdentifier);
-                    }
-                }
-
-                string xemidString = ProcessingTool.GetXeMID($"{basePath}.dmi").Trim('\0');
-                if (!string.IsNullOrEmpty(xemidString))
-                {
-                    info.DumpMetadata.CommentsSpecialFields[SiteCode.XeMID] = xemidString;
-                    var xemid = SabreTools.Wrappers.XeMID.Create(xemidString);
-                    info.DiscIdentifiers.DiscSerials = xemid?.Serial ?? string.Empty;
-                    if (!redumpCompat)
-                    {
-                        info.DiscIdentifiers.Version = xemid?.Version ?? string.Empty;
-                        info.RegionsAndLanguages.Regions = ProcessingTool.GetXGDRegions(xemid?.Model.RegionIdentifier);
-                    }
-                }
-
                 string baseFilename = Path.GetFileName(basePath);
                 if (!ProcessingTool.IsFixedSS($"{basePath}.ss") && ProcessingTool.FixSS($"{basePath}.ss", $"{basePath}.fixed.ss"))
                 {
