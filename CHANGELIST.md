@@ -1,4 +1,4 @@
-### WIP (xxxx-xx-xx)
+### 4.0.0 (2026-12-25)
 
 - Trim trailing directory separator when building output paths
 - Remove placeholder from submission comment
