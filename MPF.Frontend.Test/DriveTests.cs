@@ -485,6 +485,51 @@ namespace MPF.Frontend.Test
 
         #endregion
 
+        #region GetDiscSize
+
+        [Fact]
+        public void GetDiscSize_MountPoint_TotalSize()
+        {
+            // Mounted discs are also listed with their mount point as the device path on Linux
+            var drive = Drive.Create(InternalDriveType.Optical, Path.GetTempPath());
+
+            Assert.NotNull(drive);
+            Assert.NotEqual(0L, drive.TotalSize);
+            Assert.Equal(drive.TotalSize, drive.GetDiscSize());
+        }
+
+        #endregion
+
+        #region ReadUnixOpticalSize
+
+        [Theory]
+        [InlineData("/dev/sr0", 970512L * 512L)]
+        [InlineData("/dev/sg4", 970512L * 512L)]
+        [InlineData("/dev/sr1", 0L)]
+        [InlineData("/dev/sg5", 0L)]
+        [InlineData("", 0L)]
+        [InlineData(null, 0L)]
+        public void ReadUnixOpticalSizeTest(string? devicePath, long expected)
+        {
+            string sysfs = Path.Combine(Path.GetTempPath(), $"mpf-test-sys-{Guid.NewGuid():N}");
+            string sysBlock = Path.Combine(sysfs, "block");
+            string mappedBlock = Path.Combine(sysfs, "class", "scsi_generic", "sg4", "device", "block");
+            Directory.CreateDirectory(sysfs);
+            try
+            {
+                WriteSysBlockDevice(sysBlock, "sr0", removable: "1", sizeSectors: "970512");
+                WriteSysBlockDevice(mappedBlock, "sr0", removable: "1", sizeSectors: "970512");
+
+                Assert.Equal(expected, Drive.ReadUnixOpticalSize(sysfs, devicePath));
+            }
+            finally
+            {
+                Directory.Delete(sysfs, recursive: true);
+            }
+        }
+
+        #endregion
+
         #region ReadLinuxFirstSector
 
         [Theory]
