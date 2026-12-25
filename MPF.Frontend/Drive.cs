@@ -272,6 +272,23 @@ namespace MPF.Frontend
         }
 
         /// <summary>
+        /// Get the size of the disc in the drive
+        /// </summary>
+        /// <returns>Size in bytes, 0 if it is unknown</returns>
+        /// <remarks>
+        /// The total size is not set for the devices of optical drives on Linux. It is not filled in
+        /// from sysfs, since media type and system detection expect the size of the filesystem
+        /// </remarks>
+        public long GetDiscSize()
+        {
+            long size = 0;
+            if (SystemEnvironment.IsLinux() && InternalDriveType == Frontend.InternalDriveType.Optical)
+                size = ReadUnixOpticalSize("/sys", DevicePath);
+
+            return size > 0 ? size : TotalSize;
+        }
+
+        /// <summary>
         /// Refresh the current drive information based on path
         /// </summary>
         public void RefreshDrive()

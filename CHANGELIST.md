@@ -107,6 +107,7 @@
 - Update Redumper to build 786
 - Deprecate XMID/XeMID pseudo-tags
 - Update Redumper to build 789
+- Check free space against the disc size on Linux (gmipf)
 
 ### 3.12.0 (2026-11-23)
 
