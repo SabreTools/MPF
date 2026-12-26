@@ -2607,11 +2607,8 @@ namespace MPF.Frontend.ViewModels
 
             // Get both free space and expected disc size, defaulting to 1GiB otherwise
             long freeSpace = FrontendTool.GetAvailableFreeSpace(fullPath) ?? 0;
-            long driveSize = CurrentDrive?.GetDiscSize() ?? 0;
-            if (driveSize <= 0)
-                driveSize = (long)Math.Pow(2, 30);
-
-            if (freeSpace < driveSize && _displayUserMessage is not null)
+            long neededSpace = FrontendTool.GetNeededSpace(CurrentDrive?.InternalDriveType, CurrentDrive?.GetDiscSize() ?? 0);
+            if (freeSpace < neededSpace && _displayUserMessage is not null)
             {
                 bool? mbresult = _displayUserMessage("Low Space", "There may not be enough space left on the target drive. Are you sure you want to continue?", 2, true);
                 if (mbresult != true)

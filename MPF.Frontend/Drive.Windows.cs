@@ -43,6 +43,27 @@ namespace MPF.Frontend
         }
 
         /// <summary>
+        /// Read the size of the disc in an optical drive on Windows
+        /// </summary>
+        /// <param name="letter">Letter of the drive</param>
+        /// <returns>Size in bytes, 0 if it is unknown</returns>
+        internal static long ReadWindowsOpticalSize(char letter)
+        {
+            try
+            {
+                // Open the drive as a raw device, even if another program has it open for writing
+                // The length of a device is only supported by .NET 7 and above
+                using var driveStream = new FileStream($"\\\\.\\{letter}:", FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                return driveStream.Length;
+            }
+            catch
+            {
+                // Absorb the exception
+                return 0;
+            }
+        }
+
+        /// <summary>
         /// Read the first sector of the disc in a drive on Windows
         /// </summary>
         /// <param name="letter">Letter of the drive</param>

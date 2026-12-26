@@ -495,7 +495,19 @@ namespace MPF.Frontend.Test
 
             Assert.NotNull(drive);
             Assert.NotEqual(0L, drive.TotalSize);
-            Assert.Equal(drive.TotalSize, drive.GetDiscSize());
+
+            // The size of the whole partition is read on Windows with admin rights, which is larger
+            Assert.InRange(drive.GetDiscSize(), drive.TotalSize, long.MaxValue);
+        }
+
+        #endregion
+
+        #region ReadWindowsOpticalSize
+
+        [Fact]
+        public void ReadWindowsOpticalSize_InvalidLetter_Zero()
+        {
+            Assert.Equal(0L, Drive.ReadWindowsOpticalSize('?'));
         }
 
         #endregion
