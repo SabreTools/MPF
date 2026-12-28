@@ -332,7 +332,7 @@ namespace MPF.Processors
                 if (GetGameCubeWiiInfo($"{basePath}.log", out string? gcVersion, out string? gcSerial, out string? gcTitle, out _))
                 {
                     info.DiscIdentifiers.InternalSerial = gcSerial ?? string.Empty;
-                    info.DumpMetadata.CommentsSpecialFields[SiteCode.InternalName] = gcTitle ?? string.Empty;
+                    info.DiscIdentifiers.VolumeLabel = gcTitle ?? string.Empty;
 
                     if (!redumpCompat)
                         info.DiscIdentifiers.Version = gcVersion ?? info.DiscIdentifiers.Version;
