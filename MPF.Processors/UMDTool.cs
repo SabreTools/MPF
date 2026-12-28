@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using MPF.Processors.OutputFiles;
-using SabreTools.Data.Models.Logiqx;
 using SabreTools.RedumpLib.Data;
 
 namespace MPF.Processors
@@ -48,6 +47,7 @@ namespace MPF.Processors
                     ? $"PSP {pspModel} (firmware {pspFirmware})"
                     : $"PSP {pspModel}";
             }
+
             if (values.TryGetValue("Drive Firmware", out var driveFirmware))
                 info.DumpingInfo.Firmware = driveFirmware;
 
@@ -57,7 +57,7 @@ namespace MPF.Processors
 
             // Get the internal title and category from the game PARAM.SFO
             if (values.TryGetValue("PARAM.TITLE", out var title))
-                info.DumpMetadata.CommentsSpecialFields[SiteCode.InternalName] = title;
+                info.DiscIdentity.Title = title;
             if (values.TryGetValue("PARAM.CATEGORY", out var category))
             {
                 // Game categories contain "G", video categories contain "V"
@@ -66,6 +66,7 @@ namespace MPF.Processors
                 else if (category.Contains("V"))
                     info.DiscIdentity.Category = DiscCategory.Video;
             }
+
             if (values.TryGetValue("PARAM.DISC_ID", out var serial))
                 info.DiscIdentifiers.InternalSerial = FormatSerial(serial);
             if (values.TryGetValue("PARAM.DISC_VERSION", out var version))

@@ -1,4 +1,10 @@
-### WIP (xxxx-xx-xx)
+### WIP (XXXX-XX-XX)
+
+- Move internal name to volume label
+- Remove remaining uses of InternalName
+- Check free space against the disc size on Linux (gmipf)
+
+### 4.0.0 (2026-12-25)
 
 - Trim trailing directory separator when building output paths
 - Remove placeholder from submission comment
@@ -107,7 +113,6 @@
 - Update Redumper to build 786
 - Deprecate XMID/XeMID pseudo-tags
 - Update Redumper to build 789
-- Check free space against the disc size on Linux (gmipf)
 
 ### 3.12.0 (2026-11-23)
 

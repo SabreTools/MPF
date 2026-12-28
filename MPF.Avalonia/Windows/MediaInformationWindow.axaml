@@ -601,10 +601,6 @@
                                 <controls:UserInput Label="Internal Disc ID"
                                                     Text="{Binding InternalDiscID, Mode=OneWay}"
                                                     IsVisible="{Binding InternalDiscIDVisible}" />
-                                <controls:UserInput Label="Internal Names"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding InternalName, Mode=OneWay}"
-                                                    IsVisible="{Binding InternalNameVisible}" />
                                 <controls:UserInput Label="Internal Serial"
                                                     IsReadOnly="True"
                                                     Text="{Binding InternalSerialName, Mode=OneWay}"
