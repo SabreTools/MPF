@@ -278,7 +278,8 @@ namespace MPF.Frontend
         /// <remarks>
         /// The total size is not set for the devices of optical drives on Linux. On Windows it is not
         /// set for audio CDs, and it only covers the last session of multisession discs. It is not
-        /// changed here, since media type and system detection expect the size of the filesystem
+        /// changed here, since media type and system detection expect the size of the filesystem.
+        /// CDs are counted in raw sectors on all systems, as macOS already does
         /// </remarks>
         public long GetDiscSize()
         {
@@ -288,7 +289,13 @@ namespace MPF.Frontend
             else if (SystemEnvironment.IsWindows() && InternalDriveType == Frontend.InternalDriveType.Optical)
                 size = ReadWindowsOpticalSize(Letter!.Value);
 
-            return size > 0 ? size : TotalSize;
+            if (size <= 0)
+                size = TotalSize;
+
+            if (InternalDriveType == Frontend.InternalDriveType.Optical && !SystemEnvironment.IsMacOS())
+                size = GetRawCDSize(size);
+
+            return size;
         }
 
         /// <summary>
@@ -375,6 +382,18 @@ namespace MPF.Frontend
             }
 
             return [.. drives];
+        }
+
+        /// <summary>
+        /// Get the size of a CD in raw sectors, which is what dumps of CDs contain
+        /// </summary>
+        /// <param name="size">Size of the disc in bytes, counted in sectors of 2048 bytes</param>
+        /// <returns>Size counted in sectors of 2352 bytes, the same size if the disc is too large for a CD</returns>
+        internal static long GetRawCDSize(long size)
+        {
+            // No CD is larger than 1GiB, even if raw sectors are counted
+            long rawSize = size / 2048 * SabreTools.Data.Models.CDROM.Constants.CDROMSectorSize;
+            return rawSize <= 1024 * 1024 * 1024 ? rawSize : size;
         }
 
         /// <summary>
