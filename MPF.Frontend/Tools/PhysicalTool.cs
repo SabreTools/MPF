@@ -203,11 +203,11 @@ namespace MPF.Frontend.Tools
         {
             // If there's no mounted filesystem path, we can't get any sis files
             if (string.IsNullOrEmpty(drive?.MountedPath))
-                return null;
+                return "[DEBUG] Mounted filesystem path is not set";
 
             // If the folder no longer exists, we can't get any information
             if (!Directory.Exists(drive!.MountedPath))
-                return null;
+                return "[DEBUG] Mounted filesystem path does not exist";
 
             try
             {
@@ -255,14 +255,14 @@ namespace MPF.Frontend.Tools
                 steamDepotIdList.Sort();
                 string steamInfo = string.Join("\n", [.. steamDepotIdList.ConvertAll(l => l.ToString()).Distinct()]);
                 if (string.IsNullOrEmpty(steamInfo))
-                    return null;
+                    return "[DEBUG] No Steam depot IDs found";
 
                 return steamInfo;
             }
-            catch
+            catch (Exception ex)
             {
                 // Absorb the exception
-                return null;
+                return $"[DEBUG] {ex}";
             }
         }
 
@@ -275,11 +275,11 @@ namespace MPF.Frontend.Tools
         {
             // If there's no mounted filesystem path, we can't get exe name
             if (string.IsNullOrEmpty(drive?.MountedPath))
-                return null;
+                return "[DEBUG] Mounted filesystem path is not set";
 
             // If the folder no longer exists, we can't get any information
             if (!Directory.Exists(drive!.MountedPath))
-                return null;
+                return "[DEBUG] Mounted filesystem path does not exist";
 
             try
             {
@@ -336,14 +336,14 @@ namespace MPF.Frontend.Tools
                 }
 
                 if (string.IsNullOrEmpty(steamInfo))
-                    return null;
+                    return "[DEBUG] No Steam depot IDs found";
 
                 return steamInfo;
             }
-            catch
+            catch (Exception ex)
             {
                 // Absorb the exception
-                return null;
+                return $"[DEBUG] {ex}";
             }
         }
 
@@ -356,11 +356,11 @@ namespace MPF.Frontend.Tools
         {
             // If there's no mounted filesystem path, we can't get exe name
             if (string.IsNullOrEmpty(drive?.MountedPath))
-                return null;
+                return "[DEBUG] Mounted filesystem path is not set";
 
             // If the folder no longer exists, we can't get any information
             if (!Directory.Exists(drive!.MountedPath))
-                return null;
+                return "[DEBUG] Mounted filesystem path does not exist";
 
             try
             {
@@ -407,14 +407,14 @@ namespace MPF.Frontend.Tools
                 steamAppIdList.Sort();
                 string steamInfo = string.Join(", ", [.. steamAppIdList.ConvertAll(l => l.ToString()).Distinct()]);
                 if (string.IsNullOrEmpty(steamInfo))
-                    return null;
+                    return "[DEBUG] No Steam depot IDs found";
 
                 return steamInfo;
             }
-            catch
+            catch (Exception ex)
             {
                 // Absorb the exception
-                return null;
+                return $"[DEBUG] {ex}";
             }
         }
 
