@@ -805,10 +805,6 @@
                                 <controls:UserInput Label="Internal Disc ID"
                                                     Text="{Binding InternalDiscID, Mode=TwoWay}"
                                                     Visibility="{Binding Path=InternalDiscIDVisible, Converter={StaticResource BoolToVis}}"/>
-                                <controls:UserInput Label="Internal Names"
-                                                    IsReadOnly="True"
-                                                    Text="{Binding InternalName, Mode=OneWay}"
-                                                    Visibility="{Binding Path=InternalNameVisible, Converter={StaticResource BoolToVis}}"/>
                                 <controls:UserInput Label="Internal Serial"
                                                     IsReadOnly="True"
                                                     Text="{Binding InternalSerialName, Mode=OneWay}"

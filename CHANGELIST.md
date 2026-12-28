@@ -1,3 +1,8 @@
+### WIP (XXXX-XX-XX)
+
+- Move internal name to volume label
+- Remove remaining uses of InternalName
+
 ### 4.0.0 (2026-12-25)
 
 - Trim trailing directory separator when building output paths

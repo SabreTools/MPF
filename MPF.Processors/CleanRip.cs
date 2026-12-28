@@ -59,8 +59,9 @@ namespace MPF.Processors
             // Get internal information
             if (GetGameCubeWiiInformation($"{basePath}-dumpinfo.txt", out RegionCode? region, out var version, out var internalName, out var serial))
             {
-                info.DiscIdentifiers.VolumeLabel = internalName ?? string.Empty;
                 info.DiscIdentifiers.InternalSerial = serial ?? string.Empty;
+                info.DiscIdentifiers.VolumeLabel = internalName ?? string.Empty;
+
                 if (!redumpCompat)
                 {
                     info.DiscIdentifiers.Version = version ?? info.DiscIdentifiers.Version;

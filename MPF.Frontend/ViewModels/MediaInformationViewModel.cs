@@ -1308,21 +1308,6 @@ namespace MPF.Frontend.ViewModels
             set => SubmissionInfo.DiscIdentifiers.DiscID = value;
         }
 
-        public bool InternalDiscIDVisible => SubmissionInfo.DiscIdentity.System == PhysicalSystem.SonyPlayStation3;
-
-        public string? InternalName
-        {
-            get
-            {
-                if (SubmissionInfo.DumpMetadata.CommentsSpecialFields.TryGetValue(SiteCode.InternalName, out var value))
-                    return value;
-
-                return null;
-            }
-        }
-
-        public bool InternalNameVisible => InternalName is not null;
-
         public string? InternalSerialName
         {
             get => SubmissionInfo.DiscIdentifiers.InternalSerial;
