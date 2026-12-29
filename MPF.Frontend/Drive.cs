@@ -261,11 +261,12 @@ namespace MPF.Frontend
             }
 
             // Handle optical media by size and filesystem
-            if (TotalSize >= 0 && TotalSize <= 800_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
+            long totalSize = GetDiscSize();
+            if (totalSize >= 0 && totalSize <= 800_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
                 return PhysicalMediaType.CDROM;
-            else if (TotalSize > 800_000_000 && TotalSize <= 8_540_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
+            else if (totalSize > 800_000_000 && totalSize <= 8_540_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
                 return PhysicalMediaType.DVD;
-            else if (TotalSize > 8_540_000_000)
+            else if (totalSize > 8_540_000_000)
                 return PhysicalMediaType.BluRay;
 
             return null;
@@ -276,21 +277,36 @@ namespace MPF.Frontend
         /// </summary>
         /// <returns>Size in bytes, 0 if it is unknown</returns>
         /// <remarks>
-        /// The total size is not set for the devices of optical drives on Linux. On Windows it is not
-        /// set for audio CDs, and it only covers the last session of multisession discs. It is not
-        /// changed here, since media type and system detection expect the size of the filesystem.
-        /// CDs are counted in raw sectors on all systems, as macOS already does
+        /// The total size is not set for the devices of optical drives on Linux. It is not filled in
+        /// from sysfs, since media type and system detection expect the size of the filesystem
         /// </remarks>
         public long GetDiscSize()
         {
             long size = 0;
             if (SystemEnvironment.IsLinux() && InternalDriveType == Frontend.InternalDriveType.Optical)
                 size = ReadUnixOpticalSize(DevicePath);
-            else if (SystemEnvironment.IsWindows() && InternalDriveType == Frontend.InternalDriveType.Optical)
+
+            return size > 0 ? size : TotalSize;
+        }
+
+        /// <summary>
+        /// Get the size of the whole disc in the drive, with CDs counted in raw sectors
+        /// </summary>
+        /// <returns>Size in bytes, 0 if it is unknown</returns>
+        /// <remarks>
+        /// On Windows, the total size is not set for audio CDs, and it only covers the last session
+        /// of multisession discs, so the size is read from the drive. macOS already counts CDs in
+        /// raw sectors. This is not used for media type detection, since raw sectors can make a CD
+        /// larger than the limit there.
+        /// </remarks>
+        public long GetRawDiscSize()
+        {
+            long size = 0;
+            if (SystemEnvironment.IsWindows() && InternalDriveType == Frontend.InternalDriveType.Optical)
                 size = ReadWindowsOpticalSize(Letter!.Value);
 
             if (size <= 0)
-                size = TotalSize;
+                size = GetDiscSize();
 
             if (InternalDriveType == Frontend.InternalDriveType.Optical && !SystemEnvironment.IsMacOS())
                 size = GetRawCDSize(size);

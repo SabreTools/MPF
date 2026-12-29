@@ -134,7 +134,7 @@ namespace MPF.Frontend.Test
                 Drive sda = byPath[Path.Combine("/dev", "sda")];
                 Assert.Equal(InternalDriveType.HardDisk, sda.InternalDriveType);
                 Assert.Equal(2048L * 512L, sda.TotalSize);
-                Assert.Equal(2048L * 512L, sda.GetDiscSize());
+                Assert.Equal(2048L * 512L, sda.GetRawDiscSize());
 
                 Drive sdb = byPath[Path.Combine("/dev", "sdb")];
                 Assert.Equal(InternalDriveType.Removable, sdb.InternalDriveType);
@@ -496,10 +496,24 @@ namespace MPF.Frontend.Test
 
             Assert.NotNull(drive);
             Assert.NotEqual(0L, drive.TotalSize);
+            Assert.Equal(drive.TotalSize, drive.GetDiscSize());
+        }
+
+        #endregion
+
+        #region GetRawDiscSize
+
+        [Fact]
+        public void GetRawDiscSize_MountPoint_TotalSize()
+        {
+            var drive = Drive.Create(InternalDriveType.Optical, Path.GetTempPath());
+
+            Assert.NotNull(drive);
+            Assert.NotEqual(0L, drive.TotalSize);
 
             // The temp folder is on a hard disk. With admin rights, Windows returns the size of
             // the whole partition, which is larger than the filesystem
-            Assert.InRange(drive.GetDiscSize(), drive.TotalSize, long.MaxValue);
+            Assert.InRange(drive.GetRawDiscSize(), drive.TotalSize, long.MaxValue);
         }
 
         [Theory]
