@@ -2,6 +2,7 @@
 
 - Move internal name to volume label
 - Remove remaining uses of InternalName
+- Temporarily make Steam scans output debug results
 - Check free space against the disc size on Linux (gmipf)
 
 ### 4.0.0 (2026-12-25)
