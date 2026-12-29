@@ -4,6 +4,8 @@
 - Remove remaining uses of InternalName
 - Check free space against the disc size on Linux (gmipf)
 - Use mounted file path and drive size helper in more places
+- Include intermediate files and logs in the free space check (gmipf)
+- Check free space against the whole disc on Windows (gmipf)
 
 ### 4.0.0 (2026-12-25)
 

@@ -134,6 +134,7 @@ namespace MPF.Frontend.Test
                 Drive sda = byPath[Path.Combine("/dev", "sda")];
                 Assert.Equal(InternalDriveType.HardDisk, sda.InternalDriveType);
                 Assert.Equal(2048L * 512L, sda.TotalSize);
+                Assert.Equal(2048L * 512L, sda.GetRawDiscSize());
 
                 Drive sdb = byPath[Path.Combine("/dev", "sdb")];
                 Assert.Equal(InternalDriveType.Removable, sdb.InternalDriveType);
@@ -496,6 +497,49 @@ namespace MPF.Frontend.Test
             Assert.NotNull(drive);
             Assert.NotEqual(0L, drive.TotalSize);
             Assert.Equal(drive.TotalSize, drive.GetDiscSize());
+        }
+
+        #endregion
+
+        #region GetRawDiscSize
+
+        [Fact]
+        public void GetRawDiscSize_MountPoint_TotalSize()
+        {
+            var drive = Drive.Create(InternalDriveType.Optical, Path.GetTempPath());
+
+            Assert.NotNull(drive);
+            Assert.NotEqual(0L, drive.TotalSize);
+
+            // The temp folder is on a hard disk. With admin rights, Windows returns the size of
+            // the whole partition, which is larger than the filesystem
+            Assert.InRange(drive.GetRawDiscSize(), drive.TotalSize, long.MaxValue);
+        }
+
+        [Theory]
+        // Unknown size
+        [InlineData(0, 0)]
+        // CDs with one sector, 74 minutes, and the most raw sectors in 1GiB
+        [InlineData(2048, 2352)]
+        [InlineData(681984000, 783216000)]
+        [InlineData(934957056, 1073739744)]
+        // Larger discs
+        [InlineData(934959104, 934959104)]
+        [InlineData(4707319808, 4707319808)]
+        public void GetRawCDSizeTest(long size, long expected)
+        {
+            long actual = Drive.GetRawCDSize(size);
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
+        #region ReadWindowsOpticalSize
+
+        [Fact]
+        public void ReadWindowsOpticalSize_InvalidLetter_Zero()
+        {
+            Assert.Equal(0L, Drive.ReadWindowsOpticalSize('?'));
         }
 
         #endregion

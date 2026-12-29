@@ -44,6 +44,36 @@ namespace MPF.Frontend.Test.Tools
 
         #endregion
 
+        #region GetNeededSpace
+
+        [Theory]
+        // Unknown size
+        [InlineData(null, 0, 1073741824)]
+        [InlineData(InternalDriveType.Optical, 0, 1073741824)]
+        [InlineData(InternalDriveType.HardDisk, -1, 1073741824)]
+        // CDs, including an 80 minute CD in raw sectors
+        [InlineData(InternalDriveType.Optical, 2899968, 1082441728)]
+        [InlineData(InternalDriveType.Optical, 846720000, 3613901824)]
+        [InlineData(InternalDriveType.Optical, 1073741824, 4294967296)]
+        // DVDs
+        [InlineData(InternalDriveType.Optical, 1073743872, 3221229568)]
+        [InlineData(InternalDriveType.Optical, 8543666176, 18161074176)]
+        [InlineData(InternalDriveType.Optical, 8589934592, 18253611008)]
+        // Larger discs
+        [InlineData(InternalDriveType.Optical, 8589936640, 9663678464)]
+        [InlineData(InternalDriveType.Optical, 50050629632, 51124371456)]
+        // Other drives
+        [InlineData(InternalDriveType.Floppy, 1474560, 1474560)]
+        [InlineData(InternalDriveType.Removable, 512110592, 512110592)]
+        [InlineData(InternalDriveType.HardDisk, 500107862016, 500107862016)]
+        public void GetNeededSpaceTest(InternalDriveType? driveType, long size, long expected)
+        {
+            long actual = FrontendTool.GetNeededSpace(driveType, size);
+            Assert.Equal(expected, actual);
+        }
+
+        #endregion
+
         #region GetPhysicalSystemFromVolumeLabel
 
         [Theory]

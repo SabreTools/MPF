@@ -290,6 +290,31 @@ namespace MPF.Frontend
         }
 
         /// <summary>
+        /// Get the size of the whole disc in the drive, with CDs counted in raw sectors
+        /// </summary>
+        /// <returns>Size in bytes, 0 if it is unknown</returns>
+        /// <remarks>
+        /// On Windows, the total size is not set for audio CDs, and it only covers the last session
+        /// of multisession discs, so the size is read from the drive. macOS already counts CDs in
+        /// raw sectors. This is not used for media type detection, since raw sectors can make a CD
+        /// larger than the limit there.
+        /// </remarks>
+        public long GetRawDiscSize()
+        {
+            long size = 0;
+            if (SystemEnvironment.IsWindows() && InternalDriveType == Frontend.InternalDriveType.Optical)
+                size = ReadWindowsOpticalSize(Letter!.Value);
+
+            if (size <= 0)
+                size = GetDiscSize();
+
+            if (InternalDriveType == Frontend.InternalDriveType.Optical && !SystemEnvironment.IsMacOS())
+                size = GetRawCDSize(size);
+
+            return size;
+        }
+
+        /// <summary>
         /// Refresh the current drive information based on path
         /// </summary>
         public void RefreshDrive()
@@ -373,6 +398,18 @@ namespace MPF.Frontend
             }
 
             return [.. drives];
+        }
+
+        /// <summary>
+        /// Get the size of a CD in raw sectors, which is what dumps of CDs contain
+        /// </summary>
+        /// <param name="size">Size of the disc in bytes, counted in sectors of 2048 bytes</param>
+        /// <returns>Size counted in sectors of 2352 bytes, the same size if the disc is too large for a CD</returns>
+        internal static long GetRawCDSize(long size)
+        {
+            // No CD is larger than 1GiB, even if raw sectors are counted
+            long rawSize = size / 2048 * SabreTools.Data.Models.CDROM.Constants.CDROMSectorSize;
+            return rawSize <= 1024 * 1024 * 1024 ? rawSize : size;
         }
 
         /// <summary>

@@ -80,6 +80,37 @@ namespace MPF.Frontend.Tools
         }
 
         /// <summary>
+        /// Get the free space needed to dump a disc or drive
+        /// </summary>
+        /// <param name="driveType">Type of the drive</param>
+        /// <param name="size">Size of the disc or drive in bytes, 0 if unknown</param>
+        /// <returns>Needed space in bytes, 1GiB if the size is unknown</returns>
+        /// <remarks>
+        /// Dumping a disc can write more than the image: scrambled data, subchannels, and error data
+        /// for CDs, an uncompressed skeleton for CDs and DVDs, and logs for all discs. This only
+        /// depends on the size, since the media type is a guess.
+        /// </remarks>
+        public static long GetNeededSpace(InternalDriveType? driveType, long size)
+        {
+            const long oneGiB = 1024 * 1024 * 1024;
+
+            if (size <= 0)
+                return oneGiB;
+            else if (driveType != InternalDriveType.Optical)
+                return size;
+
+            // No CD is larger than 1GiB, even if raw sectors are counted
+            if (size <= oneGiB)
+                return (3 * size) + oneGiB;
+
+            // No DVD is larger than 8GiB
+            if (size <= 8 * oneGiB)
+                return (2 * size) + oneGiB;
+
+            return size + oneGiB;
+        }
+
+        /// <summary>
         /// Get the current system from the drive volume label
         /// </summary>
         /// <returns>The system based on volume label, null if none detected</returns>
