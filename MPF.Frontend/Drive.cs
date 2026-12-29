@@ -261,11 +261,12 @@ namespace MPF.Frontend
             }
 
             // Handle optical media by size and filesystem
-            if (TotalSize >= 0 && TotalSize <= 800_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
+            long totalSize = GetDiscSize();
+            if (totalSize >= 0 && totalSize <= 800_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
                 return PhysicalMediaType.CDROM;
-            else if (TotalSize > 800_000_000 && TotalSize <= 8_540_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
+            else if (totalSize > 800_000_000 && totalSize <= 8_540_000_000 && (DriveFormat == "CDFS" || DriveFormat == "UDF"))
                 return PhysicalMediaType.DVD;
-            else if (TotalSize > 8_540_000_000)
+            else if (totalSize > 8_540_000_000)
                 return PhysicalMediaType.BluRay;
 
             return null;

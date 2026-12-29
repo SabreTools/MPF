@@ -754,6 +754,8 @@ namespace MPF.Frontend
             // Validate that the output path isn't on the dumping drive
             if (_drive?.DevicePath is not null && OutputPath.StartsWith(_drive.DevicePath))
                 return ResultEventArgs.Failure("Error! Cannot output to same drive that is being dumped!");
+            else if (!string.IsNullOrEmpty(_drive?.MountedPath) && OutputPath.StartsWith(_drive!.MountedPath))
+                return ResultEventArgs.Failure("Error! Cannot output to same drive that is being dumped!");
 
             // Validate that the required program exists
             if (!File.Exists(_executionContext.ExecutablePath))
@@ -762,6 +764,8 @@ namespace MPF.Frontend
             // Validate that the dumping drive doesn't contain the executable
             string fullExecutablePath = Path.GetFullPath(_executionContext.ExecutablePath!);
             if (_drive?.DevicePath is not null && fullExecutablePath.StartsWith(_drive.DevicePath))
+                return ResultEventArgs.Failure("Error! Cannot dump same drive that executable resides on!");
+            if (!string.IsNullOrEmpty(_drive?.MountedPath) && fullExecutablePath.StartsWith(_drive!.MountedPath))
                 return ResultEventArgs.Failure("Error! Cannot dump same drive that executable resides on!");
 
             // Validate that the current configuration is supported
