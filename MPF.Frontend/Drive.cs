@@ -285,7 +285,7 @@ namespace MPF.Frontend
         {
             long size = 0;
             if (SystemEnvironment.IsLinux() && InternalDriveType == Frontend.InternalDriveType.Optical)
-                size = ReadUnixOpticalSize("/sys", DevicePath);
+                size = ReadUnixOpticalSize(DevicePath);
             else if (SystemEnvironment.IsWindows() && InternalDriveType == Frontend.InternalDriveType.Optical)
                 size = ReadWindowsOpticalSize(Letter!.Value);
 

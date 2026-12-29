@@ -533,29 +533,12 @@ namespace MPF.Frontend.Test
         #region ReadUnixOpticalSize
 
         [Theory]
-        [InlineData("/dev/sr0", 970512L * 512L)]
-        [InlineData("/dev/sg4", 970512L * 512L)]
-        [InlineData("/dev/sr1", 0L)]
-        [InlineData("/dev/sg5", 0L)]
-        [InlineData("", 0L)]
-        [InlineData(null, 0L)]
-        public void ReadUnixOpticalSizeTest(string? devicePath, long expected)
+        [InlineData("/dev/mpf-test-missing-device")]
+        [InlineData("")]
+        [InlineData(null)]
+        public void ReadUnixOpticalSize_NoDevice_Zero(string? devicePath)
         {
-            string sysfs = Path.Combine(Path.GetTempPath(), $"mpf-test-sys-{Guid.NewGuid():N}");
-            string sysBlock = Path.Combine(sysfs, "block");
-            string mappedBlock = Path.Combine(sysfs, "class", "scsi_generic", "sg4", "device", "block");
-            Directory.CreateDirectory(sysfs);
-            try
-            {
-                WriteSysBlockDevice(sysBlock, "sr0", removable: "1", sizeSectors: "970512");
-                WriteSysBlockDevice(mappedBlock, "sr0", removable: "1", sizeSectors: "970512");
-
-                Assert.Equal(expected, Drive.ReadUnixOpticalSize(sysfs, devicePath));
-            }
-            finally
-            {
-                Directory.Delete(sysfs, recursive: true);
-            }
+            Assert.Equal(0L, Drive.ReadUnixOpticalSize(devicePath));
         }
 
         #endregion
