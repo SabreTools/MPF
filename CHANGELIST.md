@@ -2,7 +2,6 @@
 
 - Move internal name to volume label
 - Remove remaining uses of InternalName
-- Temporarily make Steam scans output debug results
 
 ### 4.0.0 (2026-12-25)
 
