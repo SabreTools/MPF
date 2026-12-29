@@ -485,6 +485,34 @@ namespace MPF.Frontend.Test
 
         #endregion
 
+        #region GetDiscSize
+
+        [Fact]
+        public void GetDiscSize_MountPoint_TotalSize()
+        {
+            // Mounted discs are also listed with their mount point as the device path on Linux
+            var drive = Drive.Create(InternalDriveType.Optical, Path.GetTempPath());
+
+            Assert.NotNull(drive);
+            Assert.NotEqual(0L, drive.TotalSize);
+            Assert.Equal(drive.TotalSize, drive.GetDiscSize());
+        }
+
+        #endregion
+
+        #region ReadUnixOpticalSize
+
+        [Theory]
+        [InlineData("/dev/mpf-test-missing-device")]
+        [InlineData("")]
+        [InlineData(null)]
+        public void ReadUnixOpticalSize_NoDevice_Zero(string? devicePath)
+        {
+            Assert.Equal(0L, Drive.ReadUnixOpticalSize(devicePath));
+        }
+
+        #endregion
+
         #region ReadLinuxFirstSector
 
         [Theory]

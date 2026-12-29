@@ -283,6 +283,32 @@ namespace MPF.Frontend
         }
 
         /// <summary>
+        /// Read the size of the disc in an optical drive from sysfs
+        /// </summary>
+        /// <param name="devicePath">Block or generic SCSI device path of the drive (e.g. "/dev/sr0", "/dev/sg0")</param>
+        /// <returns>Size in bytes, 0 if it is unknown</returns>
+        internal static long ReadUnixOpticalSize(string? devicePath)
+        {
+            string sysBlockRoot = "/sys/block";
+            string sysfsScsiGenericRoot = "/sys/class/scsi_generic";
+            string name = Path.GetFileName(devicePath) ?? string.Empty;
+
+            // Try to process the drive as a block device
+            long size = DeviceExtensions.ReadUnixBlockDeviceSize(Path.Combine(sysBlockRoot, name));
+            if (size > 0)
+                return size;
+
+            // Try to process the drive as generic SCSI, which lists its block device
+#if NET20 || NET35
+            string blockPath = Path.Combine(Path.Combine(Path.Combine(sysfsScsiGenericRoot, name), "device"), "block");
+#else
+            string blockPath = Path.Combine(sysfsScsiGenericRoot, name, "device", "block");
+#endif
+            string[] entries = IOExtensions.SafeGetFileSystemEntries(blockPath);
+            return entries.Length > 0 ? DeviceExtensions.ReadUnixBlockDeviceSize(entries[0]) : 0;
+        }
+
+        /// <summary>
         /// Read the first sector of the disc in an optical drive on Linux
         /// </summary>
         /// <param name="devicePath">Block device path of the drive (e.g. "/dev/sr0")</param>
