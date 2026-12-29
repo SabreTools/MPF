@@ -2,6 +2,7 @@
 
 - Move internal name to volume label
 - Remove remaining uses of InternalName
+- Temporarily add specific debug statements to SIS parsing code
 
 ### 4.0.0 (2026-12-25)
 
