@@ -4,7 +4,6 @@
 - Remove remaining uses of InternalName
 - Check free space against the disc size on Linux (gmipf)
 - Use mounted file path and drive size helper in more places
-- Temporarily add specific debug statements to SIS parsing code
 
 ### 4.0.0 (2026-12-25)
 
