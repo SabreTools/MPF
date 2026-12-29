@@ -255,7 +255,7 @@ namespace MPF.Frontend.Tools
                 steamDepotIdList.Sort();
                 string steamInfo = string.Join("\n", [.. steamDepotIdList.ConvertAll(l => l.ToString()).Distinct()]);
                 if (string.IsNullOrEmpty(steamInfo))
-                    return sisPaths.Length == 0 ? "[DEBUG] No paths were found" : "[DEBUG] Paths were found but could not be deserialized";
+                    return null;
 
                 return steamInfo;
             }
@@ -336,7 +336,7 @@ namespace MPF.Frontend.Tools
                 }
 
                 if (string.IsNullOrEmpty(steamInfo))
-                    return sisPaths.Length == 0 ? "[DEBUG] No paths were found" : "[DEBUG] Paths were found but could not be deserialized";
+                    return null;
 
                 return steamInfo;
             }
@@ -407,7 +407,7 @@ namespace MPF.Frontend.Tools
                 steamAppIdList.Sort();
                 string steamInfo = string.Join(", ", [.. steamAppIdList.ConvertAll(l => l.ToString()).Distinct()]);
                 if (string.IsNullOrEmpty(steamInfo))
-                    return sisPaths.Length == 0 ? "[DEBUG] No paths were found" : "[DEBUG] Paths were found but could not be deserialized";
+                    return null;
 
                 return steamInfo;
             }
