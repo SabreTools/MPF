@@ -127,14 +127,14 @@ function Download-Programs {
         "Dreamdump_win-x64"     = "https://codeberg.org/MoriGM/dreamdump/releases/download/0.6.2/dreamdump-_win_amd64.exe"
 
         # Redumper
-        "Redumper_linux-arm64"  = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-linux-arm64.zip"
-        "Redumper_linux-x64"    = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-linux-x64.zip"
-        #"Redumper_linux-x86"   = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-linux-x86.zip"
-        "Redumper_osx-arm64"    = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-macos-arm64.zip"
-        "Redumper_osx-x64"      = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-macos-x64.zip"
-        "Redumper_win-arm64"    = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-windows-arm64.zip"
-        "Redumper_win-x86"      = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-windows-x86.zip"
-        "Redumper_win-x64"      = "https://github.com/superg/redumper/releases/download/b789/redumper-b789-windows-x64.zip"
+        "Redumper_linux-arm64"  = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-linux-arm64.zip"
+        "Redumper_linux-x64"    = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-linux-x64.zip"
+        #"Redumper_linux-x86"   = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-linux-x86.zip"
+        "Redumper_osx-arm64"    = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-macos-arm64.zip"
+        "Redumper_osx-x64"      = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-macos-x64.zip"
+        "Redumper_win-arm64"    = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-windows-arm64.zip"
+        "Redumper_win-x86"      = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-windows-x86.zip"
+        "Redumper_win-x64"      = "https://github.com/superg/redumper/releases/download/b794/redumper-b794-windows-x64.zip"
     }
 
     # Download and extract files
